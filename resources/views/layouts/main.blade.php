@@ -225,7 +225,7 @@
 
 
 		</header>
-		
+
 		<!-- /.theme-main-menu -->
 
 		@yield('content')

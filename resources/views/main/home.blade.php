@@ -29,10 +29,10 @@
 
 @section('content')
 
-<!-- 
+<!--
 		=============================================
 			Hero Banner
-		============================================== 
+		==============================================
 		-->
 <div class="hero-banner-one bg-blue z-1 pt-225 xl-pt-200 pb-250 xl-pb-150 lg-pb-100 position-relative">
 	<div class="container position-relative">
@@ -81,13 +81,13 @@
                 @foreach($featured_properties as $prop)
                 @php
                     $prop->incrementImpression();
-                    
+
                     // 🟢 FIX: Reorder gallery array to lead with the "caught" thumbnail
                     $gallery = getMediaByType($prop->id, 'image');
                     $cover = $prop->thumbnail;
                     if($cover && in_array($cover, $gallery)){
-                        $gallery = array_diff($gallery, [$cover]); 
-                        array_unshift($gallery, $cover); 
+                        $gallery = array_diff($gallery, [$cover]);
+                        array_unshift($gallery, $cover);
                     }
                     $gallery = array_values($gallery); // Reset keys to 0, 1, 2... for indicators
 
@@ -107,10 +107,10 @@
                                 <div id="carousel{{ $j }}" class="carousel slide" data-bs-ride="false">
                                     <div class="carousel-indicators custom-dots">
                                         @foreach($gallery as $index => $g)
-                                        <button type="button" 
-                                                data-bs-target="#carousel{{ $j }}" 
-                                                data-bs-slide-to="{{ $index }}" 
-                                                class="{{ $index == 0 ? 'active' : '' }}" 
+                                        <button type="button"
+                                                data-bs-target="#carousel{{ $j }}"
+                                                data-bs-slide-to="{{ $index }}"
+                                                class="{{ $index == 0 ? 'active' : '' }}"
                                                 aria-current="{{ $index == 0 ? 'true' : 'false' }}">
                                         </button>
                                         @endforeach
@@ -134,7 +134,7 @@
                             </a>
                             @php $full_address = ($commune->{'name_'.app()->getLocale()} ?? '').", ".($district->{'name_'.app()->getLocale()} ?? '').", ".($province->{'name_'.app()->getLocale()} ?? ''); @endphp
                             <div class="address">{{ strlen($full_address) > 35 ? substr($full_address, 0, 34) . '...' : $full_address }}</div>
-                            
+
                             <ul class="style-none feature d-flex align-items-center justify-content-between" style="flex-wrap: nowrap; gap: 14px;">
                                 @if(!empty($info->bedrooms))
                                 <li class="d-flex align-items-center"><img src="{{ asset('main/images/icon/icon_05.svg') }}" alt="" class="icon me-2"><span class="fs-16">{{ $info->bedrooms }}</span></li>
@@ -481,10 +481,10 @@
 @endif
 
 
-<!-- 
+<!--
 		=============================================
 			BLock Feature Ten
-		============================================== 
+		==============================================
 		-->
 <div class="block-feature-ten mt-80 xl-mt-160 lg-mt-120 md-mt-100">
 	<div class="container container-large">
@@ -630,7 +630,7 @@
             loop: true,
             spaceBetween: 30,
             // បន្ថែមបន្ទាត់ខាងក្រោមនេះ
-            pagination: false, 
+            pagination: false,
             navigation: {
                 nextEl: '.agent-next',
                 prevEl: '.agent-prev',
