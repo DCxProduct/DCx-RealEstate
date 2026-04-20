@@ -1,0 +1,11 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 268" width="236" height="268">
+	<title>shape_29-svg</title>
+	<style>
+		.s0 { fill: none;stroke: #1d3a8c;stroke-width: 6 } 
+	</style>
+	<g id="Layer 1">
+		<path class="s0" d="m118 0v268"/>
+		<path class="s0" d="m2 67l232.1 134"/>
+		<path class="s0" d="m234.1 67l-232.1 134"/>
+	</g>
+</svg>

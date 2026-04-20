@@ -1,0 +1,1278 @@
+@extends('layouts.admin')
+@section('title') {{ __('contents.editRental') }} @endsection
+@section('style')
+<style>
+    #map { height: 400px; width: 100%; }
+    .dash-btn-two.disabled {
+        opacity: 0.6; /* Decreased opacity */
+        pointer-events: none; /* Prevent interaction */
+        cursor: no-drop;
+    }
+    .btn.icon-center {
+	  display: inline-flex;
+	  align-items: center;
+	  justify-content: center;
+	}
+
+	.close-btn {
+	  position: absolute;
+	  top: -10px;
+	  left: -10px;
+	  background-color: #000;
+	  color: #fff;
+	  border: none;
+	  border-radius: 50%;
+	  width: 30px;
+	  height: 30px;
+	  font-size: 16px;
+	  display: flex;
+	  align-items: center;
+	  justify-content: center;
+	  cursor: pointer;
+	  z-index: 10;
+	  transition: background-color 0.3s ease;
+	}
+
+	.close-btn:hover {
+	  background-color: #333;
+	}
+</style>
+@endsection
+@section('content')
+@php
+$village = "";
+if(!empty($property->village)){
+	$village = \App\Models\Village::where('code',$property->village)->first();
+}
+$commune = \App\Models\Commune::where('code',$property->commune)->first();
+$district = \App\Models\District::where('code',$property->district)->first();
+$province = \App\Models\Province::where('code',$property->province)->first();
+
+$prop_info = json_decode($property->Info);
+$prop_utilites = json_decode($property->utilities);
+$prop_others = json_decode($property->others);
+$prop_variations = json_decode($property->variations);
+$variationData = $property->variations ? json_decode($property->variations, true) : [];
+
+@endphp
+<h2 class="main-title d-block d-lg-none">{{ __('contents.newRental') }}</h2>
+<form method="post" enctype="multipart/form-data"  action="{{ route('admin.update-rental') }}">
+	@csrf
+	<input type="hidden" name="rental" value="{{ $property->id }}">
+	<div class="bg-white card-box border-20">
+		<h4 class="dash-title-three">Address & Location</h4>
+		<input type="hidden" name="latitude" id="latitude" value="{{ $property->latitude }}">
+		<input type="hidden" name="longitude" id="longitude" value="{{$property->longitude}}" >
+		<div class="row">
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.province') }}*</label>
+	                <select name="province" id="province" class="select2" >
+	                	<option value=" "disabled> {{ __('contents.selectProvince') }}</option>
+	                	@foreach($provinces as $p)
+						<option value="{{ $p->code }}" <?= ($property->province == $p->code)?'selected':''; ?> >{{ $p->{'name_'.app()->getLocale() } }}</option>
+						@endforeach
+					</select>
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30" id="district_div">
+	                <label for="">{{ __('contents.district') }}*</label>
+	                <select name="district" id="district" class="select2" >
+	                	<option value=" " disabled> {{ __('contents.select') }}</option>
+	                	@foreach($districts as $d)
+						<option value="{{ $d->code }}" <?= ($property->district == $d->code)?'selected':''; ?> >{{ $d->{'name_'.app()->getLocale() } }}</option>
+						@endforeach
+					</select>
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30" id="commune_div">
+	                <label for="">{{ __('contents.commune') }}*</label>
+	                <select name="commune" id="commune" class="select2">
+	                	<option value=" " disabled> {{ __('contents.select') }}</option>
+	                	@foreach($communes as $c)
+						<option value="{{ $c->code }}" <?= ($property->commune == $c->code)?'selected':''; ?> >{{ $c->{'name_'.app()->getLocale() } }}</option>
+						@endforeach
+					</select>
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30" id="village_div">
+	                <label for="">{{ __('contents.village') }}</label>
+	                <select name="village" id="village" class="select2">
+	                	<option value=" " disabled> {{ __('contents.select') }}</option>
+	                	@foreach($villages as $v)
+						<option value="{{ $v->code }}" <?= ($property->village == $v->code)?'selected':''; ?> >{{ $v->{'name_'.app()->getLocale() } }}</option>
+						@endforeach
+					</select>
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+			<div class="col-12">
+	            <div class="dash-input-wrapper mb-25">
+	                <label for="">Address*</label>
+	                <input type="text" name="address" value="{{ $property->address }}" id="address" placeholder="145/A, Ranchview">
+	            </div>
+	        </div>
+		</div>
+		<br>
+		<label id="map-label" >Drag and Drop the Marker to Select the Location:</label>
+		<div id="map"></div>
+	</div>
+	<!-- /.card-box -->
+
+	<div class="bg-white card-box border-20 mt-40">
+	    <h4 class="dash-title-three">{{ __('contents.overview') }}</h4>
+	    <ul class="nav nav-tabs w-100" role="tablist">
+			<li class="nav-item" role="presentation">
+				<button type="button" class="nav-link active" data-bs-toggle="tab" data-bs-target="#fc1" role="tab">English</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#fc2" role="tab">Khmer</button>
+			</li>
+		</ul>
+		<div class="tab-content mt-30">
+			<div class="tab-pane show active" role="tabpanel" id="fc1">
+				<div class="dash-input-wrapper mb-30">
+			        <label for="">{{ __('contents.propTitleEN') }}*</label>
+			        <input type="text" name="title_en" value="{{ $property->title_en }}"  placeholder="Your Property Name" required>
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			    <div class="dash-input-wrapper mb-30">
+			        <label for="">{{ __('contents.descEN') }}</label>
+			        <textarea name="description_en" class="size-lg" placeholder="Write about property...">{!! $property->description_en !!}</textarea>
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			</div>
+			<!-- /.tab-pane -->
+			<div class="tab-pane" role="tabpanel" id="fc2">
+				<div class="dash-input-wrapper mb-30">
+			        <label for="">{{ __('contents.propTitleKM') }}</label>
+			        <input type="text" name="title_km" value="{{ $property->title_km }}"  placeholder="Your Property Name">
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			    <div class="dash-input-wrapper mb-30">
+			        <label for="">{{ __('contents.descKM') }}</label>
+			        <textarea name="description_km" class="size-lg" placeholder="Write about property...">{!! $property->description_km !!}</textarea>
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			</div>
+			<!-- /.tab-pane -->
+		</div>
+	    
+	    <div class="row align-items-end">
+	    	<input type="hidden" name="property_type" id="type" value="{{ $type->id }}">
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+					<label for="">Price*<span class="d-none" id="avrPrice"><br><small>{{ __('contents.avrPrice') }}</small></span></label>
+	                <input  name="price" id="price" type="number" min="0.01" step="0.01" placeholder="Your Price" value="{{ $property->price }}" required>
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+					<label for="">Contact No.*</label>
+	                <input  name="contact" type="tel" value="{{ $property->contact }}" placeholder="Your Contact Number." required>
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	    </div>
+	</div>
+	<!-- /.card-box -->
+	@if(!empty($property->gallery))
+	@php
+	$gallery = json_decode($property->gallery);
+	$imgs = getMediaByType($property->id,'image');
+	$videos = getMediaByType($property->id,'video');
+	@endphp
+	@endif
+	<div class="bg-white card-box border-20 mt-40">
+	    <h4 class="dash-title-three">Photo & Video Attachment</h4>
+	    <!-- <div class="dash-input-wrapper mb-20">
+	        <label for="">File Attachment*</label>
+	        <div id="file-list"></div>
+	    </div> -->
+	    <!-- /.dash-input-wrapper -->
+	    <input type="file" id="file-upload" name="gallery[]"  multiple />
+	    <!-- <div class="dash-btn-one d-inline-block position-relative me-3">
+	        <i class="bi bi-plus"></i>
+	        Upload File
+	        
+	    </div> -->
+	    <small>Upload file .jpg, .png, .mp4</small>
+	</div>
+	<!-- /.card-box -->
+	
+	@php $varitaions = json_decode($type->variations); @endphp
+	@if(!empty($varitaions))
+	 <template id="unit-template">
+        <div class="bg-blue border-20 mt-20 position-relative unit-block">
+            <button type="button" class="close-btn" style="position:absolute;top:10px;right:10px;">
+                <i class="fa fa-times"></i>
+            </button>
+            <div class="row">
+                <div class="col-12">
+                    <div class="card-box">
+                        <div class="row justify-content-center">
+                            @if(in_array("ID", $varitaions))
+                            <div class="col-md-3">
+                                <div class="dash-input-wrapper mb-30">
+                                    <label>ID*</label>
+                                    <input name="variations_id_%%INDEX%%" required>
+                                </div>
+                            </div>
+                            @endif
+                            @if(in_array("Price", $varitaions))
+                            <div class="col-md-3">
+                                <div class="dash-input-wrapper mb-30">
+                                    <label>Price*</label>
+                                    <input type="number" min="0" name="variations_price_%%INDEX%%" required>
+                                </div>
+                            </div>
+                            @endif
+                            @if(in_array("Floor", $varitaions))
+                            <div class="col-md-3">
+                                <div class="dash-input-wrapper mb-30">
+                                    <label>Floor</label>
+                                    <input type="number" min="0" name="variations_floor_%%INDEX%%">
+                                </div>
+                            </div>
+                            @endif
+                            @if(in_array("Width", $varitaions))
+                            <div class="col-md-3">
+                                <div class="dash-input-wrapper mb-30">
+                                    <label>Width</label>
+                                    <input type="number" min="0" name="variations_width_%%INDEX%%">
+                                </div>
+                            </div>
+                            @endif
+                            @if(in_array("Length", $varitaions))
+                            <div class="col-md-3">
+                                <div class="dash-input-wrapper mb-30">
+                                    <label>Length</label>
+                                    <input type="number" min="0" name="variations_length_%%INDEX%%">
+                                </div>
+                            </div>
+                            @endif
+                            @if(in_array("Area", $varitaions))
+                            <div class="col-md-3">
+                                <div class="dash-input-wrapper mb-30">
+                                    <label>Area</label>
+                                    <input type="number" min="0" name="variations_area_%%INDEX%%">
+                                </div>
+                            </div>
+                            @endif
+                            @if(in_array("Bedroom", $varitaions))
+                            <div class="col-md-3">
+                                <div class="dash-input-wrapper mb-30">
+                                    <label>Bedroom #</label>
+                                    <input type="number" min="0" name="variations_bedroom_%%INDEX%%">
+                                </div>
+                            </div>
+                            @endif
+                            @if(in_array("Bathroom", $varitaions))
+                            <div class="col-md-3">
+                                <div class="dash-input-wrapper mb-30">
+                                    <label>Bathroom #</label>
+                                    <input type="number" min="0" name="variations_bathroom_%%INDEX%%">
+                                </div>
+                            </div>
+                            @endif
+                            @if(in_array("Car Parking", $varitaions))
+                            <div class="col-md-3">
+                                <div class="dash-input-wrapper mb-30">
+                                    <label>Car Parking</label>
+                                    <input type="number" min="0" name="variations_carParking_%%INDEX%%">
+                                </div>
+                            </div>
+                            @endif
+                            @if(in_array("Motor Parking", $varitaions))
+                            <div class="col-md-3">
+                                <div class="dash-input-wrapper mb-30">
+                                    <label>Motor Parking</label>
+                                    <input type="number" min="0" name="variations_motorParking_%%INDEX%%">
+                                </div>
+                            </div>
+                            @endif
+                            @if(in_array("Availability", $varitaions))
+                            <div class="col-md-3">
+                                <div class="dash-input-wrapper mb-30">
+                                    <label>Availability</label><br>
+									<center>
+										<input name="variations_Availability_%%INDEX%%" value="active" type="checkbox" data-toggle="switchbutton" data-onlabel="<i class='fa-regular fa-check text-white'></i> Yes" data-offlabel="<i class='fa-regular fa-multiply text-danger'></i> No">
+									</center>
+                                </div>
+                            </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+	<div class="bg-white card-box border-20 mt-40">
+		<h4 class="dash-title-three">{{ __('contents.variationHeading') }}</h4>
+		<div class="price-div d-none" id="price-div">
+			<p>{{ __('contents.startingFrom') }}</p>
+			<h5> {{$settings->currency_symbol }} <span id="price-heading"></span> {{ $settings->currency_code }} </h5>
+			{{ __('contents.avrPrice') }}
+		</div>
+		<div class="row align-items-end" id="varitaion_div">
+			
+	    </div>
+	    <div class="d-grid mt-40">
+	    	<div class="btn btn-dark btn-lg" id="add-unit" ><i class="fa-regular fa-plus me-2"></i>Add Unit</div>
+	    </div>
+	     <input type="hidden" name="variation_data" id="variation_data">
+	</div>
+	@endif
+
+	<?php $info = json_decode($type->info); ?>
+	@if(!empty($info))
+	<div class="bg-white card-box border-20 mt-40">
+		<h4 class="dash-title-three">{{ __('contents.Pinfo') }}</h4>
+		<div class="row align-items-end">
+			@if(in_array("Container Truck Access",$info))
+			<div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.containerAccess') }}</label>
+	            	<input type="number"  min="0" name="info_container_access" value="{{ !empty($prop_info->container_access)?$prop_info->container_access:'' }}" placeholder="Enter the Number of Container">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Rooms",$info))
+			<div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.rooms') }}</label>
+	            	<input type="number"  min="0" name="info_rooms" value="{{ !empty($prop_info->rooms)?$prop_info->rooms:'' }}" placeholder="Number of Rooms">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+			@if(in_array("Number of Story",$info))
+			<div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.storyNumber') }}</label>
+	            	<input type="number"  min="0" name="info_story_number" value="{{ !empty($prop_info->story_number)?$prop_info->story_number:'' }}" placeholder="Enter the Number of Story">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Bedrooms",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.bedrooms') }}</label>
+	                <input type="number"  min="0" value="{{ !empty($prop_info->bedrooms)?$prop_info->bedrooms:'' }}" name="info_bedrooms" placeholder="Number of Bedrooms">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Bathrooms",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.bathrooms') }}</label>
+	                <input type="number" min="0" value="{{ !empty($prop_info->bathrooms)?$prop_info->bathrooms:'' }}" name="info_bathrooms" placeholder="Number of Bathrooms">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Living Rooms",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.livingrooms') }}</label>
+	                <input type="number" min="0" value="{{ !empty($prop_info->livingrooms)?$prop_info->livingrooms:'' }}" name="info_livingrooms" placeholder="Number of Living rooms">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Kitchen",$info))
+	        <div class="col-md-4">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.kitchen') }}</label>
+	                <select name="info_kitchen" class="nice-select">
+	                	<option value=" "> {{ __('contents.select') }}</option>
+	                	<option <?= (!empty($prop_info->kitchen) && $prop_info->kitchen == 'YES')?'selected':'';?> >YES</option>
+	                	<option <?= (!empty($prop_info->kitchen) && $prop_info->kitchen == 'NO')?'selected':'';?> >NO</option>
+					</select>
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Balcony",$info))
+	        <div class="col-md-4">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.balcony') }}</label>
+	                <select name="info_balcony" class="nice-select">
+	                	<option value=" "> {{ __('contents.select') }}</option>
+	                	<option <?= (!empty($prop_info->balcony) && $prop_info->balcony == 'YES')?'selected':'';?> >YES</option>
+	                	<option <?= (!empty($prop_info->balcony) && $prop_info->balcony == 'NO')?'selected':'';?> >NO</option>
+					</select>
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Furnished",$info))
+	        <div class="col-md-4">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.furnished') }}</label>
+	                <select name="info_furnished" class="nice-select">
+	                	<option value=" "> {{ __('contents.select') }}</option>
+	                	<option <?= (!empty($prop_info->furnished) && $prop_info->furnished == 'Fully Furnished')?'selected':'';?> >Fully Furnished</option>
+	                	<option <?= (!empty($prop_info->furnished) && $prop_info->furnished == 'Semi Furnished')?'selected':'';?> >Semi Furnished</option>
+	                	<option <?= (!empty($prop_info->furnished) && $prop_info->furnished == 'Unfurnished')?'selected':'';?> >Unfurnished</option>
+					</select>
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Car Parking",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.carParking') }}</label>
+	                <input type="number" min="0" value="{{ !empty($prop_info->car_parking)?$prop_info->car_parking:'' }}" name="info_car_parking" placeholder="Number of Cars">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Motor Parking",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.motorParking') }}</label>
+	                <input type="number" min="0" value="{{ !empty($prop_info->motor_parking)?$prop_info->motor_parking:'' }}" name="info_motor_parking" placeholder="Number of Motors">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Buliding Width (m)",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.bulidingWidth') }}</label>
+	                <input type="number" min="0" value="{{ !empty($prop_info->building_width)?$prop_info->building_width:'' }}" name="info_building_width" placeholder="Building Width in Meters">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Buliding Length (m)",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.bulidingLength') }}</label>
+	                <input type="number" min="0" value="{{ !empty($prop_info->building_length)?$prop_info->building_length:'' }}" name="info_building_length" placeholder="Building Length in Meters">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Buliding Total Area (sqm)",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.bulidingArea') }}</label>
+	                <input type="number" min="0" value="{{ !empty($prop_info->building_area)?$prop_info->building_area:'' }}" name="info_building_area" placeholder="Building Total Area in Meters">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Land Width (m)",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.landWidth') }}</label>
+	                <input type="number" min="0" value="{{ !empty($prop_info->land_width)?$prop_info->land_width:'' }}" name="info_land_width" placeholder="Land Width in Meters">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Land Length (m)",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.landLength') }}</label>
+	                <input type="number" min="0" value="{{ !empty($prop_info->land_length)?$prop_info->land_length:'' }}" name="info_land_length" placeholder="Land Length in Meters">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Land Total Area (sqm)",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.landArea') }}</label>
+	                <input type="number" min="0" value="{{ !empty($prop_info->land_area)?$prop_info->land_area:'' }}" name="info_land_area" placeholder="Land Total Area in Meters">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Land Zone",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.landZone') }}</label>
+	                <select name="info_land_zone" class="nice-select">
+	                	<option value=" "> {{ __('contents.select') }}</option>
+	                	<option <?= (!empty($prop_info->land_zone) && $prop_info->land_zone == 'Residential')?'selected':'';?> >Residential</option>
+	                	<option <?= (!empty($prop_info->land_zone) && $prop_info->land_zone == 'Commercial')?'selected':'';?> >Commercial</option>
+	                	<option <?= (!empty($prop_info->land_zone) && $prop_info->land_zone == 'Agriculture')?'selected':'';?> >Agriculture</option>
+	                	<option <?= (!empty($prop_info->land_zone) && $prop_info->land_zone == 'Development')?'selected':'';?> >Development</option>
+	                	<option <?= (!empty($prop_info->land_zone) && $prop_info->land_zone == 'Industrial')?'selected':'';?> >Industrial</option>
+					</select>
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Access Road",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.accessRoad') }}</label>
+	                <select name="info_access_road" class="nice-select">
+	                	<option value=" "> {{ __('contents.select') }}</option>
+	                	<option <?= (!empty($prop_info->access_road) && $prop_info->access_road == 'YES')?'selected':'';?> >YES</option>
+	                	<option <?= (!empty($prop_info->access_road) && $prop_info->access_road == 'NO')?'selected':'';?> >NO</option>
+					</select>
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Space Width (m)",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.spaceWidth') }}</label>
+	                <input type="number" min="0" value="{{ !empty($prop_info->space_width)?$prop_info->space_width:'' }}" name="info_space_width" placeholder="Space Width in Meters">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Space Length (m)",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.spaceLength') }}</label>
+	                <input type="number" min="0" value="{{ !empty($prop_info->space_length)?$prop_info->space_length:'' }}" name="info_space_length" placeholder="Space Length in Meters">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Space Total Area (sqm)",$info))
+	        <div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	                <label for="">{{ __('contents.spaceArea') }}</label>
+	                <input type="number" min="0" value="{{ !empty($prop_info->space_area)?$prop_info->space_area:'' }}" name="info_space_area" placeholder="Space Area in SQM">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	    </div>
+	</div>
+	@endif
+	<!-- /.card-box -->
+
+	@if(count($aminites) > 0 && $type->allow_amenities == 'yes' )
+	<div class="bg-white card-box border-20 mt-40">
+		<h4 class="dash-title-three m0 pb-5">Select Amenities</h4>
+		<ul class="style-none d-flex flex-wrap filter-input">
+			@php 
+			if(!empty($property->amenities)){
+				$as = json_decode($property->amenities);
+			}else{
+				$as = [];
+			}
+			@endphp
+			@foreach($aminites as $aminity)
+			<li>
+				<input type="checkbox" name="amenities[]" value="{{ $aminity->id }}" <?= (in_array($aminity->id, $as))?'checked':''; ?>  >
+				<label>{{ $aminity->{'title_'.app()->getLocale()} }}</label>
+			</li>
+			@endforeach
+		</ul>
+	</div>
+	@endif
+	<!-- /.card-box -->
+
+	<?php $utilities = json_decode($type->utilities); ?>
+
+	@if(!empty($utilities))
+	<div class="bg-white card-box border-20 mt-40">
+		<h4 class="dash-title-three">{{ __('contents.PU') }}</h4>
+		<div class="row align-items-end">
+			@if(in_array("Electricity (phase / Amperes)",$utilities))
+			<div class="col-md-12 mb-20">
+				<div class="row" style="border: 1px solid #ccc; border-radius: 20px;">
+					<div class="col-md-6 mb-10">
+					    <div class="dash-input-wrapper ">
+					        <label for="">{{ __('contents.Phase') }}</label>
+					        <select name="utilities_phase" class="nice-select">
+			                	<option value=" "> {{ __('contents.select') }}</option>
+			                	<option <?= (!empty($prop_utilites->phase) && $prop_utilites->phase == '1 Ph' )?'selected':''; ?> >1 Ph</option>
+			                	<option <?= (!empty($prop_utilites->phase) && $prop_utilites->phase == '3 Ph' )?'selected':''; ?> >3 Ph</option>
+							</select>
+					    </div>
+					    <!-- /.dash-input-wrapper -->
+					</div>
+					<div class="col-md-6 mb-10">
+					    <div class="dash-input-wrapper">
+					        <label for="">{{ __('contents.Amperes') }}</label>
+					        <div class="position-relative">
+					            <span class="position-absolute top-50 start-0 translate-middle-y ps-3">(A)</span>
+					            <input
+					            	type="number"
+					            	step="0.01"
+					            	min="0" 
+					            	name="utilities_amperes"
+					            	value="{{ !empty($prop_utilites->amperes) ? $prop_utilites->amperes : '' }}"
+					                class="form-control ps-1"
+					                style="padding-left: 3rem !important;"
+					            >
+					        </div>
+					    </div>
+					    <!-- /.dash-input-wrapper -->
+					</div>
+				</div>
+			</div>
+	        @endif
+			@if(in_array("Electricity price (per kWh)",$utilities))
+			<div class="col-md-6">
+			    <div class="dash-input-wrapper mb-30">
+			        <label for="">{{ __('contents.electricityPrice') }}</label>
+			        <div class="position-relative">
+			            <span class="position-absolute top-50 start-0 translate-middle-y ps-3">{{ $settings->currency_symbol }}</span>
+			            <input
+			            	type="number"
+			            	step="0.01"
+			            	min="0" 
+			            	name="utilities_electricity_price"
+			            	value="{{ !empty($prop_utilites->electricity_price) ? $prop_utilites->electricity_price : '' }}"
+			                class="form-control ps-4"
+			                style="padding-left: 1.5rem;"
+			            >
+			        </div>
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			</div>
+	        @endif
+	        @if(in_array("Garbage price (per month)",$utilities))
+	        <div class="col-md-6">
+			    <div class="dash-input-wrapper mb-30">
+			        <label for="">{{ __('contents.garbagePrice') }}</label>
+			        <div class="position-relative">
+			            <span class="position-absolute top-50 start-0 translate-middle-y ps-3">{{ $settings->currency_symbol }}</span>
+			            <input
+			            	type="number"
+			            	step="0.01"
+			            	min="0" 
+			            	name="utilities_garbage_price"
+			            	value="{{ !empty($prop_utilites->garbage_price) ? $prop_utilites->garbage_price : '' }}"
+			                class="form-control ps-4"
+			                style="padding-left: 1.5rem;"
+			            >
+			        </div>
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			</div>
+	        @endif
+	        @if(in_array("Water price (per month)",$utilities))
+	        <div class="col-md-6">
+			    <div class="dash-input-wrapper mb-30">
+			         <label for="">{{ __('contents.waterPrice') }}</label>
+			        <div class="position-relative">
+			            <span class="position-absolute top-50 start-0 translate-middle-y ps-3">{{ $settings->currency_symbol }}</span>
+			            <input
+			            	type="number"
+			            	step="0.01"
+			            	min="0" 
+			            	name="utilities_water_price" 
+			            	value="{{ !empty($prop_utilites->water_price) ? $prop_utilites->water_price : '' }}"
+			                class="form-control ps-4"
+			                style="padding-left: 1.5rem;"
+			            >
+			        </div>
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			</div>
+	        @endif
+	        @if(in_array("Internet / Cable Price (per month)",$utilities))
+	        <div class="col-md-6">
+			    <div class="dash-input-wrapper mb-30">
+			         <label for="">{{ __('contents.cablePrice') }}</label>
+			        <div class="position-relative">
+			            <span class="position-absolute top-50 start-0 translate-middle-y ps-3">{{ $settings->currency_symbol }}</span>
+			            <input
+			            	type="number"
+			            	step="0.01"
+			            	min="0" 
+			            	name="utilities_cable_price" 
+			            	value="{{ !empty($prop_utilites->cable_price)?$prop_utilites->cable_price:'' }}"
+			                class="form-control ps-4"
+			                style="padding-left: 1.5rem;"
+			            >
+			        </div>
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			</div>
+	        @endif
+	        @if(in_array("Cleaning (per month)",$utilities))
+	        <div class="col-md-6">
+			    <div class="dash-input-wrapper mb-30">
+			         <label for="">{{ __('contents.cleaningPrice') }}</label>
+			        <div class="position-relative">
+			            <span class="position-absolute top-50 start-0 translate-middle-y ps-3">{{ $settings->currency_symbol }}</span>
+			            <input
+			            	type="number"
+			            	step="0.01"
+			            	min="0" 
+			            	name="utilities_cleaning_price" 
+			            	value="{{ !empty($prop_utilites->cleaning_price)?$prop_utilites->cleaning_price:'' }}"
+			                class="form-control ps-4"
+			                style="padding-left: 1.5rem;"
+			            >
+			        </div>
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			</div>
+	        @endif
+
+	        @if(in_array("Security (per month)",$utilities))
+	        <div class="col-md-6">
+			    <div class="dash-input-wrapper mb-30">
+			         <label for="">{{ __('contents.securityPrice') }}</label>
+			        <div class="position-relative">
+			            <span class="position-absolute top-50 start-0 translate-middle-y ps-3">{{ $settings->currency_symbol }}</span>
+			            <input
+			            	type="number"
+			            	step="0.01"
+			            	min="0" 
+			            	name="utilities_security_price" 
+			            	value="{{ !empty($prop_utilites->security_price)?$prop_utilites->security_price:'' }}"
+			                class="form-control ps-4"
+			                style="padding-left: 1.5rem;"
+			            >
+			        </div>
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			</div>
+	        @endif
+
+	        @if(in_array("Car / Motor Parking (per month)",$utilities))
+	        <div class="col-md-6">
+			    <div class="dash-input-wrapper mb-30">
+			         <label for="">{{ __('contents.parkingPrice') }}</label>
+			        <div class="position-relative">
+			            <span class="position-absolute top-50 start-0 translate-middle-y ps-3">{{ $settings->currency_symbol }}</span>
+			            <input
+			            	type="number"
+			            	step="0.01"
+			            	min="0" 
+			            	name="utilities_parking_price" 
+			            	value="{{ !empty($prop_utilites->parking_price)?$prop_utilites->parking_price:'' }}"
+			                class="form-control ps-4"
+			                style="padding-left: 1.5rem;"
+			            >
+			        </div>
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			</div>
+	        @endif
+	        @if(in_array("Management Fee (per month)",$utilities))
+			<div class="col-md-6">
+			    <div class="dash-input-wrapper mb-30">
+			        <label for="">{{ __('contents.managementFee') }}</label>
+			        <div class="position-relative">
+			            <span class="position-absolute top-50 start-0 translate-middle-y ps-3">{{ $settings->currency_symbol }}</span>
+			            <input 
+			                type="number" 
+			                step="0.01" 
+			                min="0" 
+			                name="utilities_management_price" 
+			                value="{{ !empty($prop_utilites->management_price)?$prop_utilites->management_price:'' }}" 
+			                class="form-control ps-4"
+			                style="padding-left: 1.5rem;"
+			            >
+			        </div>
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			</div>
+	        @endif
+	        @if(in_array("Other",$utilities))
+			<div class="col-md-6">
+			    <div class="dash-input-wrapper mb-30">
+			        <label for="">{{ __('contents.other') }}</label>
+			        <div class="position-relative">
+			            <span class="position-absolute top-50 start-0 translate-middle-y ps-3">{{ $settings->currency_symbol }}</span>
+			            <input 
+			                type="number" 
+			                step="0.01" 
+			                min="0" 
+			                name="utilities_other_price" 
+			                value="{{ !empty($prop_utilites->other_price)?$prop_utilites->other_price:'' }}" 
+			                class="form-control ps-4"
+			                style="padding-left: 1.5rem;"
+			            >
+			        </div>
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			</div>
+	        @endif
+	    </div>
+	</div>
+	@endif
+	<!-- /.card-box -->
+
+	<?php $others = json_decode($type->other_terms); ?>
+	@if(!empty($others))
+	<div class="bg-white card-box border-20 mt-40">
+		<h4 class="dash-title-three">{{ __('contents.otherTerms') }}</h4>
+		<div class="row align-items-end">
+			@if(in_array("Minimum Deposit",$others))
+			<div class="col-md-6">
+			    <div class="dash-input-wrapper mb-30">
+			        <label for="">{{ __('contents.minimumDeposit') }}</label>
+			        <div class="position-relative">
+			            <span class="position-absolute top-50 start-0 translate-middle-y ps-3">{{ $settings->currency_symbol }}</span>
+			            <input
+			            	type="number"
+			            	step="0.01"
+			            	min="0" 
+			            	name="others_minimum_deposit"
+			            	value="{{ !empty($prop_others->minimum_deposit)?$prop_others->minimum_deposit:'' }}"
+			                class="form-control ps-4"
+			                style="padding-left: 1.5rem;"
+			            >
+			        </div>
+			    </div>
+			    <!-- /.dash-input-wrapper -->
+			</div>
+	        @endif
+	        @if(in_array("Minimal Rental Contract",$others))
+		        @if(count($contract_types) > 0)
+		        <div class="col-md-6">
+		            <div class="dash-input-wrapper mb-30">
+		                <label for="">{{ __('contents.minimumRentalContract') }}*</label>
+		                <select name="others_contract_type" class="nice-select">
+		                	<option value=" "> Select Contract Period</option>
+		                	@foreach($contract_types as $cType)
+							<option value="{{ $cType->id }}" <?= (!empty($prop_others->contract_type) && $prop_others->contract_type == $cType->id)?'selected':''; ?> >{{ $cType->{'title_' . app()->getLocale()} }}</option>
+							@endforeach
+						</select>
+		            </div>
+		            <!-- /.dash-input-wrapper -->
+		        </div>
+		        @endif
+	        @endif
+	    </div>
+	</div>
+	@endif
+	<!-- /.card-box -->
+	
+	<div class="button-group d-inline-flex align-items-center mt-30">
+		<button type="submit" id="submit-btn" class="dash-btn-two tran3s me-3">Submit Property</button>
+		<a href="{{ route('admin.dashboard') }}" class="dash-cancel-btn tran3s">Cancel</a>
+	</div>	
+</form>
+@endsection
+@section('script')
+<script>
+	let existingUnits = @json($variationData);
+    let unitIndex = 0;
+
+    function addUnit(data = {}) {
+        unitIndex++;
+        let template = $('#unit-template').html();
+        let rendered = template.replaceAll('%%INDEX%%', unitIndex);
+        let $unit = $(rendered);
+        // Pre-fill inputs if data is passed
+        if (unitIndex === 1) {
+		   $unit.find('.close-btn').remove();
+		}
+		Object.keys(data).forEach(function (key) {
+		    let $input = $unit.find(`[name="variations_${key}_${unitIndex}"]`);
+		    
+		    if ($input.attr('type') === 'checkbox') {
+		        if (data[key] === 'active' || data[key] === true || data[key] === 1) {
+		            $input.prop('checked', true);
+		        } else {
+		            $input.prop('checked', false);
+		        }
+		    } else {
+		        $input.val(data[key]);
+		    }
+		});
+
+        $('#varitaion_div').append($unit);
+    }
+
+    $(document).ready(function () {
+        // Load existing units
+        if (typeof existingUnits !== 'undefined' && existingUnits.length) {
+            existingUnits.forEach(function (unit) {
+                addUnit(unit);
+            });
+        } else {
+            addUnit(); // Add empty unit by default
+        }
+
+        $('#add-unit').on('click', function () {
+            addUnit();
+        });
+
+        $(document).on('click', '.close-btn', function () {
+            $(this).closest('.unit-block').remove();
+        });
+
+        $('form').on('submit', function (e) {
+            const units = [];
+            let valid = true;
+
+            $('.unit-block').each(function () {
+                const unit = {};
+                $(this).find('input').each(function () {
+				    const name = $(this).attr('name');
+				    const key = name.split('_')[1];
+
+				    if ($(this).attr('type') === 'checkbox') {
+				        unit[key] = $(this).is(':checked') ? 'active' : 'inactive';
+				    } else {
+				        unit[key] = $(this).val();
+				    }
+
+				    // Required validation
+				    if ((key.toLowerCase() === 'id' || key.toLowerCase() === 'price') && !unit[key]) {
+				        valid = false;
+				        $(this).css('border', '1px solid red');
+				    } else {
+				        $(this).css('border', '');
+				    }
+				});
+
+                units.push(unit);
+            });
+
+            if (!valid) {
+                e.preventDefault();
+                Swal.fire({
+                    title: "Missing Info",
+                    text: "Please fill in all required fields (ID and Price).",
+                    icon: "error"
+                });
+                return false;
+            }
+
+            $('#variation_data').val(JSON.stringify(units));
+        });
+    });
+</script>
+
+<script>
+    $('.select2').select2({
+        width: '100%',
+        allowClear: true,
+        placeholder: "{{ __('contents.select') }}"
+    });
+
+    $('#province').on('change', function () {
+        let provinceCode = $(this).val();
+
+        $('#district').empty().append('<option></option>').prop('disabled', true).trigger('change');
+        $('#commune').empty().append('<option></option>').prop('disabled', true).trigger('change');
+        $('#village').empty().append('<option></option>').prop('disabled', true).trigger('change');
+        $('#address').val('');
+        $('#latitude, #longitude').val('');
+
+        if (provinceCode) {
+            $.ajax({
+                url: `{{ route('getDistricts', [':provinceCode']) }}`.replace(':provinceCode', provinceCode),
+                type: "GET",
+                success: function (res) {
+                    $.each(res, function (key, item) {
+                        $('#district').append('<option value="' + item.code + '">' + item.name + '</option>');
+                    });
+                    $('#district').prop('disabled', false).trigger('change');
+                }
+            });
+        }
+    });
+
+    $('#district').on('change', function () {
+        let districtCode = $(this).val();
+
+        $('#commune').empty().append('<option></option>').prop('disabled', true).trigger('change');
+        $('#village').empty().append('<option></option>').prop('disabled', true).trigger('change');
+        $('#address').val('');
+        $('#latitude, #longitude').val('');
+
+        if (districtCode) {
+            $.ajax({
+                url: `{{ route('getCommunes', [':districtCode']) }}`.replace(':districtCode', districtCode),
+                type: "GET",
+                success: function (res) {
+                    $.each(res, function (key, item) {
+                        $('#commune').append('<option value="' + item.code + '">' + item.name + '</option>');
+                    });
+                    $('#commune').prop('disabled', false).trigger('change');
+                }
+            });
+        }
+    });
+
+    
+    $('#commune').on('change', function () {
+    	let communeCode = $(this).val();
+        const provinceText = $('#province option:selected').text().trim();
+        const districtText = $('#district option:selected').text().trim();
+        const communeText = $('#commune option:selected').text().trim();
+
+        $('#village').empty().append('<option></option>').prop('disabled', true).trigger('change');
+
+        if (provinceText && districtText && communeText) {
+            const partialAddress = `${communeText}, ${districtText}, ${provinceText}, Cambodia`;
+            geocodeIfCambodia(partialAddress);
+        }
+        if (communeCode) {
+            $.ajax({
+                url: `{{ route('getVillages', [':communeCode']) }}`.replace(':communeCode', communeCode),
+                type: "GET",
+                success: function (res) {
+                    $.each(res, function (key, item) {
+                        $('#village').append('<option value="' + item.code + '">' + item.name + '</option>');
+                    });
+                    $('#village').prop('disabled', false).trigger('change');
+                    $('#map-label').removeClass('d-none').show();
+                }
+            });
+        }
+    });
+
+    // Handle Village input
+    $('#village').on('change', function () {
+        const villageText = $('#village option:selected').text().trim();
+        const communeText = $('#commune option:selected').text().trim();
+        const districtText = $('#district option:selected').text().trim();
+        const provinceText = $('#province option:selected').text().trim();
+        $('#address').val('');
+
+        if (villageText && communeText && districtText && provinceText) {
+            const partialAddress = `${villageText}, ${communeText}, ${districtText}, ${provinceText}, Cambodia`;
+            geocodeIfCambodia(partialAddress);
+        }
+    });
+
+    // Handle Address input
+    $('#address').on('blur', function () {
+        const addressText = $('#address').val().trim();
+        const villageText = $('#village option:selected').text().trim();
+        const communeText = $('#commune option:selected').text().trim();
+        const districtText = $('#district option:selected').text().trim();
+        const provinceText = $('#province option:selected').text().trim();
+
+        if (addressText && communeText && districtText && provinceText) {
+            const fullAddress = `${addressText}, ${villageText}, ${communeText}, ${districtText}, ${provinceText}, Cambodia`;
+            geocodeIfCambodia(fullAddress);
+        }
+        $.ajax({
+	        url: '/get-average-price',
+	        method: 'GET',
+	        data: {
+	            latitude: $('#latitude').val(),
+	            longitude: $('#longitude').val(),
+	            type: $('#type').val(),
+	        },
+	        success: function (response) {
+	        	if(response.starting_from == false ){
+	        		if(response.average_price > 0){
+			        	$('#price').val(response.average_price.toFixed(2));
+			        	$('#avrPrice').removeClass('d-none');
+	        		}else{
+			        	$('#avrPrice').addClass('d-none');
+	        		}
+	        	}
+	        	if(response.starting_from == true ){
+	        		if(response.average_price > 0){
+			        	$('#price-div').removeClass('d-none');
+			        	$('#price-heading').html(response.average_price.toFixed(2));
+	        		}else{
+	        			$('#price-div').addClass('d-none');
+	        		}
+	        	}
+	        },
+	        error: function (err) {
+	            console.error(err);
+	        }
+	    });
+        $('#submit-btn').removeClass('disabled').removeAttr('disabled');
+    });
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= $settings->map_api_key; ?>&callback=initMap" async defer></script>
+<script>
+	let map, marker;
+
+	function initMap() {
+	    const lat = parseFloat($('#latitude').val()) || 12.533911;
+	    const lng = parseFloat($('#longitude').val()) || 103.453864;
+	    const center = { lat, lng };
+
+	    map = new google.maps.Map(document.getElementById('map'), {
+	        zoom: 28,
+	        center: center
+	    });
+
+	    marker = new google.maps.Marker({
+	        position: center,
+	        map: map,
+	        draggable: true
+	    });
+
+	    google.maps.event.addListener(marker, 'dragend', function() {
+	        const position = marker.getPosition();
+	        $('#latitude').val(position.lat());
+	        $('#longitude').val(position.lng());
+	    });
+	}
+
+
+	function geocodeIfCambodia(address) {
+	    const geocoder = new google.maps.Geocoder();
+	    geocoder.geocode({ address }, function (results, status) {
+	        if (status === 'OK') {
+	            const location = results[0].geometry.location;
+	            const country = results[0].address_components.find(component => component.types.includes('country'));
+
+	            if (!country || country.short_name !== 'KH') {
+	                Swal.fire({
+	                    icon: 'error',
+	                    title: 'Invalid Location',
+	                    text: 'Please select an address from Cambodia.'
+	                });
+	                return;
+	            }
+
+	            map.setZoom(26);
+	            map.setCenter(location);
+	            marker.setPosition(location);
+	            $('#latitude').val(location.lat());
+	            $('#longitude').val(location.lng());
+	            $('#map').show();
+	        } else {
+	            Swal.fire({
+	                icon: 'error',
+	                title: 'Geocoding Error',
+	                text: 'Geocoding failed: ' + status
+	            });
+	        }
+	    });
+	}
+
+	/*$('#refresh-map').click(function() {
+		$('#map-label').removeClass('d-none').show();
+		$('#submit-btn').removeClass('disabled').removeAttr('disabled');
+	    const address = $('#address').val().trim();
+	    const city = $('#city').val().trim();
+	    const state = $('#state').val().trim();
+
+	    if (!address) {
+	        Swal.fire({
+	            icon: 'error',
+	            title: 'Validation Error',
+	            text: 'Address is empty'
+	        });
+	        return;
+	    }
+	    if (!city) {
+	        Swal.fire({
+	            icon: 'error',
+	            title: 'Validation Error',
+	            text: 'City is empty'
+	        });
+	        return;
+	    }
+	    if (!state) {
+	        Swal.fire({
+	            icon: 'error',
+	            title: 'Validation Error',
+	            text: 'State is empty'
+	        });
+	        return;
+	    }
+
+	    const fullAddress = `${address}, ${city}, ${state}`;
+	    geocodeAddress(fullAddress);
+	});*/
+</script>
+<script>
+	$("#file-upload").fileinput({
+	    showUpload: false,
+	    showRemove: false,
+	    showCaption: false,
+	    overwriteInitial: false,
+	    allowedFileExtensions: ['jpg', 'jpeg', 'png', 'gif', 'mp4'],
+	    previewFileType: 'image', // Preview type
+	    browseClass: 'btn btn-primary w-100 dash-btn-two',
+	    browseLabel: 'Upload File',
+	    initialPreview: [
+	        <?php
+	        if(!empty($property->gallery)){
+	        	foreach($gallery as $g){ 
+	        ?>
+	        "<?= asset("uploads/media/$g"); ?>",
+	    	<?php }  } ?>
+	    ],
+	    initialPreviewAsData: true,
+	    initialPreviewFileType: 'image',
+	    initialPreviewConfig: [
+	    	<?php
+	    	if(!empty($property->gallery)){
+	    		foreach($imgs as $img){
+	    	?>
+	        {
+	            caption: "<?= basename($img); ?>",
+	            key: "<?= basename($img); ?>", 
+	            url: "<?= route('admin.deleteFile'); ?>", 
+	            extra: { 
+	            	_token:'<?= csrf_token(); ?>',
+	                property_id: <?= $property->id; ?>,
+	                file_name: "<?= basename($img); ?>"
+	            }
+	        },
+	        <?php } } ?>
+	        <?php
+	        	if(!empty($property->gallery)){
+	        	foreach($videos as $v){
+	        ?>
+	        {
+	        	type: "video",
+	        	filetype: "video/mp4",
+	            caption: "<?= basename($v); ?>",
+	            key: "<?= basename($v); ?>", 
+	            url: "<?= route('admin.deleteFile'); ?>", 
+	            extra: { 
+	            	_token:'<?= csrf_token(); ?>',
+	                property_id: <?= $property->id; ?>, 
+	                file_name: "<?= basename($v); ?>"
+	            }
+	        },
+	        <?php } } ?>
+	    ],
+	    deleteUrl: "<?= route('admin.deleteFile'); ?>",
+	});
+
+	$('#file-upload').on('filedeleted', function(event, key, jqXHR, data) {
+	    toastr.success("File:"+key+" deleted From Gallery ");
+	});
+	// Prevent deleting the last file
+	/*$('#file-upload').on('filepredelete', function(event, key, jqXHR, data) {
+	    const remainingFiles = $('#file-upload').fileinput('getPreview').content.length;
+	    if (remainingFiles <= 1) {
+	    	toastr.error("The gallery must contain at least one file.");
+	    	return false;
+	    }
+	});*/
+	$('#file-upload').on('filepredelete', function(event, key, jqXHR, data) {
+	    const remainingFiles = $('#file-upload').fileinput('getPreview').content.length;
+
+	    if (remainingFiles <= 1) {
+	        toastr.error("The gallery must contain at least one file.");
+
+	        // Return a Promise that rejects to cancel the deletion
+	        return new Promise((resolve, reject) => {
+	            reject();
+	        });
+	    }
+	});
+
+</script>
+@endsection

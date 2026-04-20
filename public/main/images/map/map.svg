@@ -1,0 +1,11 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 70" width="52" height="70">
+	<title>map-svg</title>
+	<style>
+		.s0 { fill: #1d3a8c } 
+		.s1 { opacity: .3;fill: #ffffff } 
+	</style>
+	<g id="Layer 1">
+		<path fill-rule="evenodd" class="s0" d="m45.7 42.4c3.7-4.5 6-10.2 6-16.6 0-14.2-11.6-25.8-25.9-25.8-14.2 0-25.8 11.6-25.8 25.8 0 7 2.8 13.3 7.3 18l18.7 26.2 19.7-27.6z"/>
+		<path class="s1" d="m26 37c-6.6 0-12-5.4-12-12 0-6.6 5.4-12 12-12 6.6 0 12 5.4 12 12 0 6.6-5.4 12-12 12z"/>
+	</g>
+</svg>

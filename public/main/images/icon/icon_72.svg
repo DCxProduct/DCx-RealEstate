@@ -1,0 +1,15 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 106" width="114" height="106">
+	<title>icon_72-svg</title>
+	<style>
+		.s0 { fill: none;stroke: #000000;stroke-linecap: round;stroke-linejoin: round;stroke-width: 2 } 
+		.s1 { fill: #1d3a8c;stroke: #ffffff;stroke-width: 1.5 } 
+		.s2 { fill: none;stroke: #ffffff;stroke-linecap: round;stroke-width: 2 } 
+	</style>
+	<g id="Layer 1">
+		<path class="s0" d="m61.8 61.8h-40.5c-5.4 0-10.6 2.1-14.4 5.9-3.8 3.8-5.9 8.9-5.9 14.3v10.1"/>
+		<path class="s0" d="m41.5 41.5c11.2 0 20.3-9.1 20.3-20.3-0.1-11.1-9.1-20.2-20.3-20.2-11.2 0-20.3 9.1-20.3 20.3 0.1 11.1 9.1 20.2 20.3 20.2z"/>
+		<path class="s1" d="m112.8 79.8c0 14-11.7 25.5-26.1 25.5-14.4 0-26-11.5-26-25.5 0-14.1 11.6-25.5 26-25.5 14.4 0 26.1 11.4 26.1 25.5z"/>
+		<path class="s2" d="m87.3 67.4v23.6"/>
+		<path class="s2" d="m76 79.7h23.6"/>
+	</g>
+</svg>

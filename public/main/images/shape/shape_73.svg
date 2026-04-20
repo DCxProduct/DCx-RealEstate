@@ -1,0 +1,17 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 732" width="254" height="732">
+	<title>shape_73-svg</title>
+	<style>
+		.s0 { opacity: .3;fill: none;stroke: #1d3a8c } 
+	</style>
+	<g id="Layer 1">
+		<path class="s0" d="m119.3 365.6h120.9m0 0v366.4m0-366.4h13.6"/>
+		<path class="s0" d="m118.4 344.6l135-0.1v20.6"/>
+		<path class="s0" d="m202 366v366"/>
+		<path class="s0" d="m160 366v262.6 103.4"/>
+		<path class="s0" d="m1 730.6l39-439.9m0 0l17.2 441.2m-17.2-441.2h74.8m-23 441.2l23-441.2m0 0l32.9 441.2"/>
+		<path class="s0" d="m49.7 290.7v-7.3h54.7v7.3"/>
+		<path class="s0" d="m58.9 283.3v-7.4h37.2v7.4"/>
+		<path class="s0" d="m78.5 235l13.4 40.9h-27.9z"/>
+		<path class="s0" d="m131.3 16.9h-54.3c0-3.5 2.1-11.3 10.3-13.7 7.3-2 13.2 2.5 14.6 5.4 1.5-2.6 5.9-9.3 16.2-7.3 8.7 1.6 12 10.4 13.2 15.6z"/>
+	</g>
+</svg>

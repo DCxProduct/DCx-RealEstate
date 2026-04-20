@@ -1,0 +1,20 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 278 858" width="278" height="858">
+	<title>shape_56-svg</title>
+	<style>
+		.s0 { fill: none;stroke: #1d3a8c } 
+		.s1 { fill: none;stroke: #1d3a8c;stroke-width: 1.5 } 
+	</style>
+	<g id="Layer 1">
+		<path class="s0" d="m228 901.3v-481.5m0 0h-9.6v-31.5h171.1v31.5h-12.1m-149.4 0h149.4m0 0v476.5"/>
+		<path class="s0" d="m272.7 419.6v480.7"/>
+		<path class="s0" d="m228.2 474.4h-115.5v426.9"/>
+		<path class="s0" d="m228.2 453.8h-127.2v20.6h18.6"/>
+		<path class="s0" d="m149 900.3v-427"/>
+		<path class="s0" d="m192 900.3v-427"/>
+		<path class="s1" d="m33.2 241.2h-31.8c0.4-8.5 7.4-15.2 15.9-15.2 8.5 0 15.5 6.7 15.9 15.2z"/>
+		<path class="s1" d="m201.6 173.6c2.8 0.9 8.4 4.1 9 9.6 0.5-4.4 5.7-8.2 8.2-9.6"/>
+		<path class="s1" d="m201.6 173.6c2.8 0.9 8.4 4.1 9 9.6 0.5-4.4 5.7-8.2 8.2-9.6"/>
+		<path class="s1" d="m172.8 161.3c2.8 0.9 8.4 4.1 8.9 9.6 0.6-4.4 5.8-8.2 8.3-9.6"/>
+		<path class="s0" d="m108.3 22.4h-65.6c3-23.9 26.4-27.3 39.7-11.2 15.6-10.3 25.9 2 25.9 11.2z"/>
+	</g>
+</svg>
