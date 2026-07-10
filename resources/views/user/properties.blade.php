@@ -42,9 +42,9 @@
 						<td>
 							@if($p->status == 'verified')
 							<div class="badge bg-success text-white">Verified</div>
-							@elseif($p->status == 'pending')
+							@elseif($p->status == 'pending' || empty($p->status))
 							<div class="badge bg-warning text-white">Pending</div>
-							@elseif($aminity->status == 'unverified')
+							@elseif($p->status == 'unverified')
 							<div class="badge bg-danger text-white">Disaproved</div>
 							@endif
 						</td>

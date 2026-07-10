@@ -60,7 +60,7 @@
 						<td>
 							@if($p->status == 'verified')
 								<div class="badge bg-success text-white">Verified</div>
-							@elseif($p->status == 'pending')
+							@elseif($p->status == 'pending' || empty($p->status))
 								<div class="badge bg-warning text-white">Pending</div>
 							@elseif($p->status == 'unverified')
 								<div class="badge bg-danger text-white">Disapproved</div>
@@ -89,10 +89,10 @@
 	                <li><a class="dropdown-item " href="{{ route('admin.unfeature-rental',$p->id) }}"><i class="fa-regular fa-certificate"></i> Unfeature Property</a></li>
 	                @endif
 	                @if($settings->verified_properties_only == 'yes')
-		                @if($p->status == 'verified' || $p->status == 'pending')
+		                @if($p->status == 'verified' || $p->status == 'pending' || empty($p->status))
 		                <li><a class="dropdown-item " href="{{ route('admin.reject-rental',$p->id) }}"><i class="fa-regular fa-multiply"></i> Reject Property</a></li>
 		                @endif
-		                @if($p->status == 'unverified' || $p->status == 'pending')
+		                @if($p->status == 'unverified' || $p->status == 'pending' || empty($p->status))
 		                <li><a class="dropdown-item " href="{{ route('admin.verify-rental',$p->id) }}"><i class="fa-regular fa-check"></i> Verify Property</a></li>
 		                @endif
 		              @endif

@@ -58,6 +58,12 @@ $settings= \App\Models\Setting::first();
 		  min-height: auto !important;
 		  overflow: auto !important;
 		}
+		.dashboard-brand-logo {
+			width: 56px;
+			height: 56px;
+			object-fit: contain;
+			display: block;
+		}
 	</style>
 
 	@yield('style')
@@ -102,7 +108,7 @@ $settings= \App\Models\Setting::first();
 			<div class="position-relative">
 				<div class="logo d-md-block d-flex align-items-center justify-content-between plr bottom-line pb-30">
 					<a href="{{ route('admin.dashboard') }}">
-						<img src='{{ asset("uploads/media/$settings->header_logo") }}' alt="">
+						<img src='{{ asset("main/images/logo/logo_mark.svg") }}' alt="" class="dashboard-brand-logo">
 					</a>
 					<button class="close-btn d-block d-md-none"><i class="fa-light fa-circle-xmark"></i></button>
 				</div>

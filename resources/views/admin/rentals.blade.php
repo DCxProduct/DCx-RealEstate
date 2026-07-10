@@ -61,7 +61,7 @@
                 <td>
                     @if($p->status == 'verified')
                         <div class="badge bg-success text-white">Verified</div>
-                    @elseif($p->status == 'pending')
+                    @elseif($p->status == 'pending' || empty($p->status))
                         <div class="badge bg-warning text-white">Pending</div>
                     @elseif($p->status == 'unverified')
                         <div class="badge bg-danger text-white">Disapproved</div>
@@ -85,7 +85,19 @@
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" href="{{ route('main.view-rental',$p->slug) }}"><i class="fa-regular fa-eye"></i> View Property</a></li>
                             <li><a class="dropdown-item" href="{{ route('admin.edit-other-rental',$p->slug) }}"><i class="fa-regular fa-pencil"></i> Edit Property</a></li>
-                            {{-- ... rest of your action items ... --}}
+                            @if($p->is_featured == 'no')
+                            <li><a class="dropdown-item" href="{{ route('admin.feature-other-rental',$p->id) }}"><i class="fa-regular fa-certificate"></i> Feature Property</a></li>
+                            @elseif($p->is_featured == 'yes')
+                            <li><a class="dropdown-item" href="{{ route('admin.unfeature-other-rental',$p->id) }}"><i class="fa-regular fa-certificate"></i> Unfeature Property</a></li>
+                            @endif
+                            @if($settings->verified_properties_only == 'yes')
+                                @if($p->status == 'verified' || $p->status == 'pending' || empty($p->status))
+                                <li><a class="dropdown-item" href="{{ route('admin.reject-other-rental',$p->id) }}"><i class="fa-regular fa-multiply"></i> Reject Property</a></li>
+                                @endif
+                                @if($p->status == 'unverified' || $p->status == 'pending' || empty($p->status))
+                                <li><a class="dropdown-item" href="{{ route('admin.verify-other-rental',$p->id) }}"><i class="fa-regular fa-check"></i> Verify Property</a></li>
+                                @endif
+                            @endif
                             <li><a class="dropdown-item delete" href="javascript:void(0);" data-id="{{ $p->id }}"><i class="fa-regular fa-trash"></i> Delete Property</a></li>
                         </ul>
                     </div>

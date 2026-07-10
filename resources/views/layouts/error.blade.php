@@ -45,6 +45,12 @@
 		  min-height: auto !important;
 		  overflow: auto !important;
 		}
+		.public-mark-logo {
+			width: 56px;
+			height: 56px;
+			object-fit: contain;
+			display: block;
+		}
 	</style>
 
 	@yield('style')
@@ -103,7 +109,7 @@
 					<div class="d-flex align-items-center justify-content-between">
 						<div class="logo order-lg-0">
 							<a href="{{ route('main.home') }}" class="d-flex align-items-center">
-								<img src='{{ asset("uploads/media/$settings->header_logo") }}' alt="">
+								<img src='{{ asset("main/images/logo/logo_mark.svg") }}' alt="" class="public-mark-logo">
 							</a>
 						</div>
 						<!-- logo -->
@@ -135,7 +141,7 @@
 							</button>
 							<div class="collapse navbar-collapse" id="navbarNav">
 								<ul class="navbar-nav align-items-lg-center">
-									<li class="d-block d-lg-none"><div class="logo"><a href="{{ route('main.home') }}" class="d-block"><img src='{{ asset("uploads/media/$settings->header_logo") }}' alt=""></a></div></li>
+									<li class="d-block d-lg-none"><div class="logo"><a href="{{ route('main.home') }}" class="d-block"><img src='{{ asset("main/images/logo/logo_mark.svg") }}' alt="" class="public-mark-logo"></a></div></li>
 									<li class="nav-item">
 										<a class="nav-link" href="{{ route('main.home') }}">{{ __('contents.home') }}</a>
 									</li>

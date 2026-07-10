@@ -1169,11 +1169,7 @@ class AdminController extends Controller
 
     public function manageOtherRentals(){
         $settings = Setting::find(1);
-        if($settings->verified_properties_only == 'yes'){
-            $properties = OtherRental::where('status','verified')->orderBy('id','desc')->get();
-        }else{
-            $properties = OtherRental::orderBy('id','desc')->get();
-        }
+        $properties = OtherRental::orderBy('id','desc')->get();
         return view('admin.rentals',compact('properties','settings'));
     }
     public function deleteRentalFile(Request $request){
@@ -1359,6 +1355,7 @@ class AdminController extends Controller
         $rental = new OtherRental();
         $rental->user_id = $user->id;
         $rental->user_type = 'admin';
+        $rental->status = 'verified';
 
         // slug
         $slug = Str::slug($request->title);
@@ -1610,11 +1607,7 @@ class AdminController extends Controller
 
     public function manageRentals(){
         $settings = Setting::find(1);
-        if($settings->verified_properties_only == 'yes'){
-            $properties = Property::where('status','verified')->orderBy('id','desc')->get();
-        }else{
-            $properties = Property::orderBy('id','desc')->get();
-        }
+        $properties = Property::orderBy('id','desc')->get();
         return view('admin.properties',compact('properties','settings'));
     }
     public function deleteFile(Request $request){
@@ -1717,6 +1710,7 @@ class AdminController extends Controller
         $property->description_en = $request->description;
         $property->description_km = $request->description;
         $property->user_type = 'admin';
+        $property->status = 'verified';
         $property->property_type = $request->property_type;
 
         if ($request->has('variation_data')) {

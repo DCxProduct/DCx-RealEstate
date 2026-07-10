@@ -76,7 +76,7 @@
 							</div>
 							<!-- /.img-gallery -->
 							<div class="property-info p-25">
-								<a href="{{ ($w->type == 'property') ? route('main.view-property',$prop->slug) :  route('main.view-rental',$prop->slug) }}" class="title tran3s">{{ (strlen($prop->{'title_'.app()->getLocale()}) > 50)? substr($prop->{'title_'.app()->getLocale()}, 0,50)."...":$prop->{'title_'.app()->getLocale()}; }}</a>
+								<a href="{{ ($w->type == 'property') ? route('main.view-property',$prop->slug) :  route('main.view-rental',$prop->slug) }}" class="title tran3s">{{ (strlen($prop->{'title_'.app()->getLocale()}) > 50) ? substr($prop->{'title_'.app()->getLocale()}, 0, 50)."..." : $prop->{'title_'.app()->getLocale()} }}</a>
 								<div class="address">{{ $address }}</div>
 							
 								<ul class="style-none feature d-flex flex-wrap align-items-center justify-content-between">

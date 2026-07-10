@@ -448,6 +448,7 @@ class UserController extends Controller
     public function submitRental(Request $request){
         $user = auth()->user(); 
         $activeSubscription = \App\Models\Subscription::where('user_id',$user->id)->where('status','active')->first();
+        $settings = Setting::find(1);
 
         if(!empty($activeSubscription)){
 
@@ -506,6 +507,7 @@ class UserController extends Controller
             $property->description_en = $request->description;
             $property->description_km = $request->description;
             $property->user_type = 'user';
+            $property->status = $settings && $settings->verified_properties_only == 'yes' ? 'pending' : 'verified';
             $property->property_type = $request->property_type;
 
             if ($request->has('variation_data')){
@@ -593,7 +595,12 @@ class UserController extends Controller
             $property->save();
 
             return redirect('/user/manage-rentals')
-                ->with('success', 'Success, Property Added Successfully.');
+                ->with(
+                    'success',
+                    $property->status === 'pending'
+                        ? 'Success, property added and is now pending admin verification.'
+                        : 'Success, property added successfully.'
+                );
 
         } else {
             return redirect()->route('user.membership');
@@ -615,7 +622,13 @@ class UserController extends Controller
 
     public function manageOtherRentals(){
         $settings = Setting::find(1);
-        $rentals = OtherRental::where('user_type','user')->where('user_id',auth()->user()->id)->orderBy('id','desc')->get();
+        $rentals = OtherRental::where('user_id', auth()->user()->id)
+            ->where(function ($query) {
+                $query->where('user_type', 'user')
+                    ->orWhereNull('user_type');
+            })
+            ->orderBy('id','desc')
+            ->get();
         return view('user.rentals',compact('rentals','settings'));
     }
     public function deleteRentalFile(Request $request){
@@ -785,6 +798,7 @@ class UserController extends Controller
         $activeSubscription = Subscription::where('user_id', $user->id)
             ->where('status', 'active')
             ->first();
+        $settings = Setting::find(1);
 
         if (empty($activeSubscription)) {
             return redirect()->route('user.membership');
@@ -803,6 +817,8 @@ class UserController extends Controller
 
         $rental = new OtherRental();
         $rental->user_id = $user->id;
+        $rental->user_type = 'user';
+        $rental->status = $settings && $settings->verified_properties_only == 'yes' ? 'pending' : 'verified';
 
         $slug = Str::slug($request->title);
         if (empty($slug)) {
@@ -898,7 +914,12 @@ class UserController extends Controller
         $rental->save();
 
         return redirect('/user/manage-other-rentals')
-            ->with('success', 'Success, Rentaly Added Successfully.');
+            ->with(
+                'success',
+                $rental->status === 'pending'
+                    ? 'Success, rental added and is now pending admin verification.'
+                    : 'Success, rental added successfully.'
+            );
     }    
     public function deleteOtherRental(Request $request){
         $rental  = OtherRental::findorfail($request->id);

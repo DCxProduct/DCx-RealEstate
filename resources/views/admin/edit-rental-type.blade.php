@@ -59,8 +59,15 @@
 							<label>Feilds for Property Information:</label>
 							<select name="info[]" id="info" class="select2" multiple>
 			         			<option value=" " disabled> {{ __('contents.select') }}</option>
-			         	<option value="Body Type" <?= (in_array("Body Type", $info))?'selected':''; ?> >{{ __('contents.bodyType') }}</option>
+								<option value="Body Type" <?= (in_array("Body Type", $info))?'selected':''; ?> >{{ __('contents.bodyType') }}</option>
 								<option value="Brand" <?= (in_array("Brand", $info))?'selected':''; ?> >{{ __('contents.brand') }}</option>
+								<option value="Engine" <?= (in_array("Engine", $info))?'selected':''; ?> >Engine</option>
+								<option value="Seats" <?= (in_array("Seats", $info))?'selected':''; ?> >Seats</option>
+								<option value="Bedrooms" <?= (in_array("Bedrooms", $info))?'selected':''; ?> >{{ __('contents.bedrooms') }}</option>
+								<option value="Bathrooms" <?= (in_array("Bathrooms", $info))?'selected':''; ?> >{{ __('contents.bathrooms') }}</option>
+								<option value="Furnished" <?= (in_array("Furnished", $info))?'selected':''; ?> >{{ __('contents.furnished') }}</option>
+								<option value="Car Parking" <?= (in_array("Car Parking", $info))?'selected':''; ?> >{{ __('contents.carParking') }}</option>
+								<option value="Motor Parking" <?= (in_array("Motor Parking", $info))?'selected':''; ?> >{{ __('contents.motorParking') }}</option>
 								<option value="model"<?= (in_array("model", $info))?'selected':''; ?> >{{ __('contents.model') }}</option>
 								<option value="Year of manufacture"<?= (in_array("Year of manufacture", $info))?'selected':''; ?> >{{ __('contents.year') }}</option>
 								<option value="Fuel" <?= (in_array("Fuel", $info))?'selected':''; ?> >{{ __('contents.fuel') }}</option>

@@ -3,6 +3,138 @@
 @section('style')
 <style>
     #map { height: 400px; width: 100%; display: none; }
+    .other-rental-form-shell {
+        display: grid;
+        gap: 22px;
+    }
+    .other-rental-form-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 30px 32px;
+        border-radius: 28px;
+        background: linear-gradient(135deg, #f4f8ff 0%, #ffffff 60%, #eef6ff 100%);
+        border: 1px solid #dce6f2;
+    }
+    .other-rental-form-hero::after {
+        content: "";
+        position: absolute;
+        right: -40px;
+        top: -50px;
+        width: 220px;
+        height: 220px;
+        border-radius: 999px;
+        background: rgba(29, 77, 143, 0.08);
+    }
+    .other-rental-form-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: #e7f0fb;
+        color: #1d4d8f;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+    .other-rental-form-title {
+        margin: 18px 0 8px;
+        color: #0f172a;
+        font-size: 34px;
+        line-height: 1.08;
+        font-weight: 800;
+        max-width: 620px;
+    }
+    .other-rental-form-copy {
+        max-width: 680px;
+        margin: 0;
+        color: #667085;
+        font-size: 15px;
+        line-height: 1.75;
+    }
+    .other-rental-form-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+    }
+    .other-rental-form-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid #dce6f2;
+        color: #475467;
+        font-size: 13px;
+        font-weight: 700;
+    }
+    .other-rental-step-indicator {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+    .other-rental-step-pill {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: #ffffff;
+        border: 1px solid #dde5f0;
+    }
+    .other-rental-step-pill strong {
+        display: block;
+        color: #111827;
+        font-size: 14px;
+        line-height: 1.25;
+        font-weight: 800;
+    }
+    .other-rental-step-pill span {
+        display: block;
+        margin-top: 2px;
+        color: #6b7280;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+    .other-rental-step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background: #1d4d8f;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 800;
+        flex-shrink: 0;
+    }
+    .other-rental-progress-card {
+        padding: 18px 22px;
+        border-radius: 22px;
+        background: #ffffff;
+        border: 1px solid #dce6f2;
+    }
+    .other-rental-progress-copy {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 12px;
+    }
+    .other-rental-progress-copy strong {
+        color: #111827;
+        font-size: 18px;
+        font-weight: 800;
+    }
+    .other-rental-progress-copy span {
+        color: #6b7280;
+        font-size: 13px;
+        font-weight: 700;
+    }
     .dash-btn-two.disabled {
         opacity: 0.6; /* Decreased opacity */
         pointer-events: none; /* Prevent interaction */
@@ -88,16 +220,89 @@
         color: white;
         box-shadow: 0 2px 6px rgba(40, 167, 69, 0.4);
     }
+    @media (max-width: 991.98px) {
+        .other-rental-step-indicator {
+            grid-template-columns: 1fr;
+        }
+    }
+    @media (max-width: 767.98px) {
+        .other-rental-form-hero,
+        .other-rental-progress-card {
+            padding: 22px;
+            border-radius: 22px;
+        }
+        .other-rental-form-title {
+            font-size: 28px;
+        }
+        .other-rental-progress-copy {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
 </style>
 @endsection
 @section('content')
 <h2 class="main-title d-block d-lg-none">{{ __('contents.newOtherRental') }}</h2>
+<div class="other-rental-form-shell">
+    <section class="other-rental-form-hero">
+        <span class="other-rental-form-kicker">
+            <i class="fa-regular fa-layer-group"></i>
+            Listing Builder
+        </span>
+        <h1 class="other-rental-form-title">Create your {{ $type->{'title_'.app()->getLocale()} }} rental listing</h1>
+        <p class="other-rental-form-copy">Complete the guided steps below to publish a polished rental listing with a searchable location, clean gallery, cover image, pricing, and contact details.</p>
+        <div class="other-rental-form-meta">
+            <span class="other-rental-form-pill">
+                <i class="{{ (!empty($type->icon)) ? $type->icon : 'fa-thin fa-city' }}"></i>
+                {{ $type->{'title_'.app()->getLocale()} }}
+            </span>
+            <span class="other-rental-form-pill">
+                <i class="fa-regular fa-location-dot"></i>
+                Location + Map
+            </span>
+            <span class="other-rental-form-pill">
+                <i class="fa-regular fa-images"></i>
+                Minimum 5 photos
+            </span>
+        </div>
+    </section>
+
+    <section class="other-rental-step-indicator">
+        <div class="other-rental-step-pill">
+            <span class="other-rental-step-number">1</span>
+            <div>
+                <strong>Address & Location</strong>
+                <span>Choose the province and pin the place on the map.</span>
+            </div>
+        </div>
+        <div class="other-rental-step-pill">
+            <span class="other-rental-step-number">2</span>
+            <div>
+                <strong>Overview & Contact</strong>
+                <span>Add the title, description, price, and phone number.</span>
+            </div>
+        </div>
+        <div class="other-rental-step-pill">
+            <span class="other-rental-step-number">3</span>
+            <div>
+                <strong>Photos & Extra Details</strong>
+                <span>Upload the gallery, pick a cover, and finish the form.</span>
+            </div>
+        </div>
+    </section>
+</div>
 <form method="post" enctype="multipart/form-data"  action="{{ route('user.submit-other-rental') }}">
 	@csrf
 	<!-- Progress Bar -->
-    <div class="progress mb-4">
+    <div class="other-rental-progress-card">
+        <div class="other-rental-progress-copy">
+            <strong>Complete your listing</strong>
+            <span>Finish each step to unlock the next section</span>
+        </div>
+        <div class="progress mb-0">
         <div class="progress-bar" id="formProgress" role="progressbar" 
              style="width: 0%;" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
     </div>
     <div class="form-step active">
 		<div class="bg-white card-box border-20">
@@ -309,6 +514,78 @@
 		            <div class="dash-input-wrapper mb-30">
 		            	<label for="">{{ __('contents.brand') }}</label>
 		                <input  name="info_brand" value="{{ old('info_brand') }}" placeholder="Enter the Brand">
+		            </div>
+		            <!-- /.dash-input-wrapper -->
+		        </div>
+		        @endif
+		        @if(in_array("Engine",$info))
+				<div class="col-md-6">
+		            <div class="dash-input-wrapper mb-30">
+		            	<label for="">Engine</label>
+		                <input  name="info_engine" value="{{ old('info_engine') }}" placeholder="Enter engine size, e.g. 125cc">
+		            </div>
+		            <!-- /.dash-input-wrapper -->
+		        </div>
+		        @endif
+		        @if(in_array("Seats",$info))
+				<div class="col-md-6">
+		            <div class="dash-input-wrapper mb-30">
+		            	<label for="">Seats</label>
+		                <input  name="info_seats" value="{{ old('info_seats') }}" placeholder="Enter number of seats">
+		            </div>
+		            <!-- /.dash-input-wrapper -->
+		        </div>
+		        @endif
+		        @if(in_array("Bedrooms",$info))
+				<div class="col-md-6">
+		            <div class="dash-input-wrapper mb-30">
+		            	<label for="">{{ __('contents.bedrooms') }}</label>
+		                <input name="info_bedrooms" type="number" min="0" step="1" value="{{ old('info_bedrooms') }}" placeholder="Enter number of bedrooms">
+		            </div>
+		        </div>
+		        @endif
+		        @if(in_array("Bathrooms",$info))
+				<div class="col-md-6">
+		            <div class="dash-input-wrapper mb-30">
+		            	<label for="">{{ __('contents.bathrooms') }}</label>
+		                <input name="info_bathrooms" type="number" min="0" step="1" value="{{ old('info_bathrooms') }}" placeholder="Enter number of bathrooms">
+		            </div>
+		        </div>
+		        @endif
+		        @if(in_array("Furnished",$info))
+				<div class="col-md-6">
+		            <div class="dash-input-wrapper mb-30">
+		            	<label for="">{{ __('contents.furnished') }}</label>
+		                <select name="info_furnished" class="nice-select">
+		                	<option value=" ">{{ __('contents.select') }}</option>
+		                	<option value="No" {{ old('info_furnished') == 'No' ? 'selected' : '' }}>No</option>
+		                	<option value="Partial" {{ old('info_furnished') == 'Partial' ? 'selected' : '' }}>Partial</option>
+		                	<option value="Full" {{ old('info_furnished') == 'Full' ? 'selected' : '' }}>Full</option>
+						</select>
+		            </div>
+		        </div>
+		        @endif
+		        @if(in_array("Car Parking",$info))
+				<div class="col-md-6">
+		            <div class="dash-input-wrapper mb-30">
+		            	<label for="">{{ __('contents.carParking') }}</label>
+		                <input name="info_car_parking" type="number" min="0" step="1" value="{{ old('info_car_parking') }}" placeholder="Enter number of car parking spaces">
+		            </div>
+		        </div>
+		        @endif
+		        @if(in_array("Motor Parking",$info))
+				<div class="col-md-6">
+		            <div class="dash-input-wrapper mb-30">
+		            	<label for="">{{ __('contents.motorParking') }}</label>
+		                <input name="info_motor_parking" type="number" min="0" step="1" value="{{ old('info_motor_parking') }}" placeholder="Enter number of motor parking spaces">
+		            </div>
+		        </div>
+		        @endif
+		        @if(in_array("model",$info))
+				<div class="col-md-6">
+		            <div class="dash-input-wrapper mb-30">
+		            	<label for="">{{ __('contents.model') }}</label>
+		                <input  name="info_model" value="{{ old('info_model') }}" placeholder="Enter the Model">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>

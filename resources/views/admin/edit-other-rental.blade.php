@@ -350,6 +350,78 @@ $prop_others = json_decode($rental->others);
 	            <!-- /.dash-input-wrapper -->
 	        </div>
 	        @endif
+	        @if(in_array("Engine",$info))
+			<div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	            	<label for="">Engine</label>
+	                <input  name="info_engine" value="{{ $prop_info->engine ?? '' }}" placeholder="Enter engine size, e.g. 125cc">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Seats",$info))
+			<div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	            	<label for="">Seats</label>
+	                <input  name="info_seats" value="{{ $prop_info->seats ?? '' }}" placeholder="Enter number of seats">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
+	        @if(in_array("Bedrooms",$info))
+			<div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	            	<label for="">{{ __('contents.bedrooms') }}</label>
+	                <input name="info_bedrooms" type="number" min="0" step="1" value="{{ $prop_info->bedrooms ?? '' }}" placeholder="Enter number of bedrooms">
+	            </div>
+	        </div>
+	        @endif
+	        @if(in_array("Bathrooms",$info))
+			<div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	            	<label for="">{{ __('contents.bathrooms') }}</label>
+	                <input name="info_bathrooms" type="number" min="0" step="1" value="{{ $prop_info->bathrooms ?? '' }}" placeholder="Enter number of bathrooms">
+	            </div>
+	        </div>
+	        @endif
+	        @if(in_array("Furnished",$info))
+			<div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	            	<label for="">{{ __('contents.furnished') }}</label>
+	                <select name="info_furnished" class="nice-select">
+	                	<option value=" "> {{ __('contents.select') }}</option>
+	                	<option value="No" {{ ($prop_info->furnished ?? '') == 'No' ? 'selected' : '' }}>No</option>
+	                	<option value="Partial" {{ ($prop_info->furnished ?? '') == 'Partial' ? 'selected' : '' }}>Partial</option>
+	                	<option value="Full" {{ ($prop_info->furnished ?? '') == 'Full' ? 'selected' : '' }}>Full</option>
+					</select>
+	            </div>
+	        </div>
+	        @endif
+	        @if(in_array("Car Parking",$info))
+			<div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	            	<label for="">{{ __('contents.carParking') }}</label>
+	                <input name="info_car_parking" type="number" min="0" step="1" value="{{ $prop_info->car_parking ?? '' }}" placeholder="Enter number of car parking spaces">
+	            </div>
+	        </div>
+	        @endif
+	        @if(in_array("Motor Parking",$info))
+			<div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	            	<label for="">{{ __('contents.motorParking') }}</label>
+	                <input name="info_motor_parking" type="number" min="0" step="1" value="{{ $prop_info->motor_parking ?? '' }}" placeholder="Enter number of motor parking spaces">
+	            </div>
+	        </div>
+	        @endif
+	        @if(in_array("model",$info))
+			<div class="col-md-6">
+	            <div class="dash-input-wrapper mb-30">
+	            	<label for="">{{ __('contents.model') }}</label>
+	                <input  name="info_model" value="{{ $prop_info->model ?? '' }}" placeholder="Enter the Model">
+	            </div>
+	            <!-- /.dash-input-wrapper -->
+	        </div>
+	        @endif
 	        @if(in_array("Year of manufacture",$info))
 			<div class="col-md-6">
 	            <div class="dash-input-wrapper mb-30">

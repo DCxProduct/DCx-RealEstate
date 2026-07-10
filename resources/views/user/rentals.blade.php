@@ -1,9 +1,131 @@
 @extends('layouts.user')
 @section('title') {{ __('contents.MRental') }} @endsection
+@section('style')
+<style>
+    .other-rental-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    .other-rental-toolbar-copy h3 {
+        margin: 0;
+        color: #111827;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .other-rental-toolbar-copy p {
+        margin: 6px 0 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .other-rental-create-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 20px;
+        border-radius: 14px;
+        background: #1d4d8f;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .other-rental-create-btn:hover {
+        background: #173d72;
+        color: #ffffff;
+    }
+
+    .other-rental-empty {
+        padding: 52px 28px;
+        border: 1px dashed #cfd8e3;
+        border-radius: 24px;
+        background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+        text-align: center;
+    }
+
+    .other-rental-empty-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 72px;
+        height: 72px;
+        margin-bottom: 18px;
+        border-radius: 22px;
+        background: rgba(29, 77, 143, 0.1);
+        color: #1d4d8f;
+        font-size: 28px;
+    }
+
+    .other-rental-empty h4 {
+        margin-bottom: 10px;
+        color: #111827;
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .other-rental-empty p {
+        max-width: 520px;
+        margin: 0 auto 24px;
+        color: #6b7280;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    @media (max-width: 767.98px) {
+        .other-rental-toolbar {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .other-rental-toolbar-copy h3 {
+            font-size: 24px;
+        }
+
+        .other-rental-create-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .other-rental-empty {
+            padding: 40px 20px;
+        }
+    }
+</style>
+@endsection
 @section('content')
 <div class="row">
 	<div class="col-md-12 mt-5">
+        <div class="other-rental-toolbar">
+            <div class="other-rental-toolbar-copy">
+                <h3>Manage Other Rentals</h3>
+                <p>Create and manage the rental listings that appear on your Other Rental page.</p>
+            </div>
+            <a href="{{ route('user.post-other-rental') }}" class="other-rental-create-btn">
+                <i class="fa-regular fa-plus"></i>
+                <span>Add Other Rental</span>
+            </a>
+        </div>
+
 		<div class="bg-white card-box border-20">
+            @if(count($rentals) === 0)
+            <div class="other-rental-empty">
+                <div class="other-rental-empty-icon">
+                    <i class="fa-regular fa-building"></i>
+                </div>
+                <h4>Create your first Other Rental</h4>
+                <p>Add your title, location, contact, price, and photos from the user dashboard. Once you submit it, the listing will appear here and on the public rentals page.</p>
+                <a href="{{ route('user.post-other-rental') }}" class="other-rental-create-btn">
+                    <i class="fa-regular fa-plus"></i>
+                    <span>Create Other Rental</span>
+                </a>
+            </div>
+            @else
 			<table id="dataTable" class="table property-list-table">
 	            <thead>
 				  <tr>
@@ -42,7 +164,7 @@
 						<td>
 							@if($r->status == 'verified')
 								<div class="badge bg-success text-white">Verified</div>
-							@elseif($r->status == 'pending')
+							@elseif($r->status == 'pending' || empty($r->status))
 								<div class="badge bg-warning text-white">Pending</div>
 							@elseif($r->status == 'unverified')
 								<div class="badge bg-danger text-white">Disaproved</div>
@@ -67,26 +189,20 @@
 						@endforeach
 					@else
 					<tr>
-						<td></td>
-						<td></td>
-						<td></td>
-						<td>No Rentals Found</td>
-						<td></td>
-						@if($settings->verified_properties_only == 'yes')
-						<td></td>
-						@endif
-						<td></td>
+						<td colspan="{{ $settings->verified_properties_only == 'yes' ? 8 : 7 }}" class="text-center">No Rentals Found</td>
 					</tr>
 					@endif
 				</tbody>
 	        </table>
 	        <!-- /.table property-list-table -->
+            @endif
 		</div>
 	</div>
 </div>
 @endsection
 @section('script')
 <script type="text/javascript">
+    if ($('#dataTable').length) {
 	$('#dataTable').DataTable({
 		dom: "<'row'<'col-md-4 col-sm-12'f><'col-md-5 col-sm-12 text-center'B><'col-md-3 col-sm-12'l>>" +
            "<'row'<'col-12'tr>>" +
@@ -108,6 +224,7 @@
         { orderable: false, targets: 3 },
       ]
     });
+    }
     $('.delete').click(function(){
 		var dataId = $(this).attr("data-id");
 		Swal.fire({

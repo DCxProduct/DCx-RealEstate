@@ -23,7 +23,7 @@
 					<div class="d-flex align-items-center justify-content-between">
 						<div class="logo order-lg-0">
 							<a href="{{ route('main.home') }}" class="d-flex align-items-center">
-								<img src='{{ asset("uploads/media/$settings->header_logo") }}' alt="">
+								<img src='{{ asset("main/images/logo/logo_mark.svg") }}' alt="" style="width:56px;height:56px;object-fit:contain;display:block;">
 							</a>
 						</div>
 						<!-- logo -->
@@ -55,7 +55,7 @@
 							</button>
 							<div class="collapse navbar-collapse" id="navbarNav">
 								<ul class="navbar-nav align-items-lg-center">
-									<li class="d-block d-lg-none"><div class="logo"><a href="{{ route('main.home') }}" class="d-block"><img src='{{ asset("uploads/media/$settings->header_logo") }}' alt=""></a></div></li>
+									<li class="d-block d-lg-none"><div class="logo"><a href="{{ route('main.home') }}" class="d-block"><img src='{{ asset("main/images/logo/logo_mark.svg") }}' alt="" style="width:56px;height:56px;object-fit:contain;display:block;"></a></div></li>
 									<li class="nav-item">
 										<a class="nav-link" href="{{ route('main.home') }}">{{ __('contents.home') }}</a>
 									</li>
@@ -217,9 +217,8 @@
                                         </ul>
                                     </div>
                                     <!-- /.left-panel -->
-                                    <?php $i=1; ?>
                                     @foreach($plans as $plan)
-                                    <div class="pr-column-wrapper <?= ($i%2== 0)?'active':''; $i++; ?> ">
+                                    <div class="pr-column-wrapper {{ $loop->iteration % 2 == 0 ? 'active' : '' }}">
                                         <div class="pr-header text-center">
                                             <div class="plan text-uppercase">{{ $plan->{"title_".app()->getLocale() } }}</div>
                                             <strong class="price fw-500">{{ $settings->currency_symbol." ".$plan->monthly_price." ".$settings->currency_code }}</strong>
@@ -277,9 +276,8 @@
                                         </ul>
                                     </div>
                                     <!-- /.left-panel -->
-                                    <?php $i=1; ?>
                                     @foreach($plans as $plan)
-                                    <div class="pr-column-wrapper <?= ($i%2== 0)?'active':''; $i++; ?> ">
+                                    <div class="pr-column-wrapper {{ $loop->iteration % 2 == 0 ? 'active' : '' }}">
                                         <div class="pr-header text-center">
                                             <div class="plan text-uppercase">{{ $plan->{"title_".app()->getLocale() } }}</div>
                                             <strong class="price fw-500">{{ $settings->currency_symbol." ".$plan->yearly_price." ".$settings->currency_code }}</strong>
@@ -476,7 +474,7 @@
 								</div>
 								<!-- /.img-gallery -->
 								<div class="property-info p-25">
-									<a href="{{ route('main.view-property',$prop->slug) }}" class="title tran3s">{{ (strlen($prop->{'title_'.app()->getLocale() }) > 50)? substr($prop->{'title_'.app()->getLocale() }, 0,50)."...":$prop->{'title_'.app()->getLocale() }; }}</a>
+									<a href="{{ route('main.view-property',$prop->slug) }}" class="title tran3s">{{ (strlen($prop->{'title_'.app()->getLocale() }) > 50) ? substr($prop->{'title_'.app()->getLocale() }, 0, 50)."..." : $prop->{'title_'.app()->getLocale() } }}</a>
 									<div class="address"> {{ (!empty($village)) ? $village->{'name_'.app()->getLocale() }." , " :'' }} {{ $commune->{'name_'.app()->getLocale() }.",".$district->{'name_'.app()->getLocale() }." , ".$province->{'name_'.app()->getLocale() } }}</div>
 									@if(!empty($info->bedrooms) || !empty($info->car_parking) || !empty($info->motor_parking) || !empty($info->motor_parking) || !empty($info->building_area))
 									<ul class="style-none feature d-flex flex-wrap align-items-center justify-content-between">
@@ -581,7 +579,7 @@
 								</div>
 								<!-- /.img-gallery -->
 								<div class="property-info p-25">
-									<a href="{{ route('main.view-property',$prop->slug) }}" class="title tran3s">{{ (strlen($prop->{'title_'.app()->getLocale() }) > 50)? substr($prop->{'title_'.app()->getLocale() }, 0,50)."...":$prop->{'title_'.app()->getLocale() }; }}</a>
+									<a href="{{ route('main.view-property',$prop->slug) }}" class="title tran3s">{{ (strlen($prop->{'title_'.app()->getLocale() }) > 50) ? substr($prop->{'title_'.app()->getLocale() }, 0, 50)."..." : $prop->{'title_'.app()->getLocale() } }}</a>
 									<div class="address"> {{ (!empty($village)) ? $village->{'name_'.app()->getLocale() }." , " :'' }} {{ $commune->{'name_'.app()->getLocale() }.",".$district->{'name_'.app()->getLocale() }." , ".$province->{'name_'.app()->getLocale() } }}</div>
 									@if(!empty($info->bedrooms) || !empty($info->car_parking) || !empty($info->motor_parking) || !empty($info->motor_parking) || !empty($info->building_area))
 									<ul class="style-none feature d-flex flex-wrap align-items-center justify-content-between">

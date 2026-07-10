@@ -8,6 +8,1082 @@
 		background-color: #1d3a8c;
 	}
 
+	.home-flow-banner {
+		padding: 8px 0 18px;
+		background: #ffffff;
+	}
+
+	.home-flow-banner-label {
+		padding: 6px 18px 0 42px;
+		background: #ffffff;
+		color: #1d5f86;
+		font-size: 25px;
+		line-height: 1.2;
+		font-weight: 500;
+	}
+
+	.popular-location-strip {
+		background: #ffffff;
+		padding: 8px 28px 30px;
+	}
+
+	.popular-location-strip .popular-location-shell {
+		max-width: 100%;
+		margin: 0 auto;
+	}
+
+	.popular-location-strip .popularLocationSwiper {
+		padding-bottom: 6px;
+	}
+
+	.popular-location-strip .popular-location-top {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 10px;
+		margin-bottom: 16px;
+	}
+
+	.popular-location-strip .popular-location-viewall {
+		font-size: 14px;
+		font-weight: 600;
+		color: #1d5f86;
+	}
+
+	.popular-location-strip .popular-location-nav {
+		width: 34px;
+		height: 34px;
+		border: 0;
+		border-radius: 50%;
+		background: #eef2f7;
+		color: #394a5f;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		transition: all 0.25s ease;
+	}
+
+	.popular-location-strip .popular-location-nav:hover {
+		background: #dce7f5;
+		color: #1d5f86;
+	}
+
+	.popular-location-strip .popular-location-card {
+		position: relative;
+		display: block;
+		min-height: 258px;
+		border-radius: 28px;
+		overflow: hidden;
+		background-size: cover;
+		background-position: center;
+		box-shadow: 0 16px 36px rgba(19, 35, 67, 0.12);
+	}
+
+	.popular-location-strip .swiper-slide {
+		height: auto;
+	}
+
+	.popular-location-strip .popular-location-card::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, rgba(10, 22, 42, 0.02) 0%, rgba(10, 22, 42, 0.18) 40%, rgba(10, 22, 42, 0.8) 100%);
+	}
+
+	.popular-location-strip .popular-location-card-content {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 1;
+		padding: 14px 14px 12px;
+		color: #ffffff;
+	}
+
+	.popular-location-strip .popular-location-card-title {
+		display: block;
+		font-size: 17px;
+		font-weight: 700;
+		line-height: 1.1;
+		margin-bottom: 4px;
+		text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+	}
+
+	.popular-location-strip .popular-location-card-meta {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 13px;
+		font-weight: 500;
+		color: rgba(255, 255, 255, 0.92);
+		text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+	}
+
+	.popular-location-strip .popular-location-card-meta i {
+		font-size: 12px;
+	}
+
+	.feature-offer-section {
+		background: #ffffff;
+		padding: 16px 0 20px;
+	}
+
+	.feature-offer-section .feature-offer-shell {
+		display: grid;
+		grid-template-columns: minmax(0, 1.18fr) minmax(0, 1.42fr);
+		gap: 14px;
+		align-items: center;
+		max-width: 1360px;
+		margin: 0 auto;
+	}
+
+	.feature-offer-section .feature-offer-banner {
+		position: relative;
+		overflow: hidden;
+		border-radius: 18px;
+		min-height: 184px;
+		padding: 18px 20px 18px 16px;
+		background:
+			linear-gradient(90deg, rgba(6, 23, 49, 0.96) 0%, rgba(8, 29, 58, 0.86) 45%, rgba(8, 29, 58, 0.18) 100%),
+			url('{{ asset("main/images/banner/banner_01.png") }}') center/cover no-repeat;
+		box-shadow: 0 14px 28px rgba(14, 41, 73, 0.1);
+	}
+
+	.feature-offer-section .feature-offer-banner::before,
+	.feature-offer-section .feature-offer-banner::after {
+		content: "";
+		position: absolute;
+		border-radius: 999px;
+		background: rgba(39, 97, 176, 0.14);
+	}
+
+	.feature-offer-section .feature-offer-banner::before {
+		width: 132px;
+		height: 132px;
+		top: -34px;
+		right: 155px;
+	}
+
+	.feature-offer-section .feature-offer-banner::after {
+		width: 154px;
+		height: 154px;
+		right: -36px;
+		bottom: -58px;
+	}
+
+	.feature-offer-section .feature-offer-content {
+		position: relative;
+		z-index: 1;
+		max-width: 48%;
+		color: #ffffff;
+	}
+
+	.feature-offer-section .feature-offer-kicker {
+		display: inline-block;
+		font-size: 14px;
+		font-weight: 700;
+		color: #ffcc32;
+		margin-bottom: 6px;
+	}
+
+	.feature-offer-section .feature-offer-kicker::after {
+		content: "";
+		display: block;
+		width: 24px;
+		height: 2px;
+		margin-top: 5px;
+		background: #ffcc32;
+	}
+
+	.feature-offer-section .feature-offer-title {
+		font-size: 24px;
+		line-height: 1.08;
+		font-weight: 700;
+		margin: 0 0 6px;
+		color: #ffffff;
+	}
+
+	.feature-offer-section .feature-offer-title .highlight {
+		color: #ffc530;
+	}
+
+	.feature-offer-section .feature-offer-text {
+		font-size: 14px;
+		line-height: 1.3;
+		color: rgba(255, 255, 255, 0.95);
+		margin-bottom: 14px;
+	}
+
+	.feature-offer-section .feature-offer-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		padding: 9px 16px;
+		border-radius: 8px;
+		background: #ffc530;
+		color: #10223e;
+		font-size: 14px;
+		font-weight: 700;
+	}
+
+	.feature-offer-section .feature-offer-stats {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 8px;
+	}
+
+	.feature-offer-section .feature-offer-stat {
+		border: 1px solid #bcc4cf;
+		border-radius: 14px;
+		background: #ffffff;
+		min-height: 142px;
+		padding: 14px 8px 12px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+	}
+
+	.feature-offer-section .feature-offer-icon {
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: #98c5da;
+		color: #245e7d;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 16px;
+		margin-bottom: 8px;
+	}
+
+	.feature-offer-section .feature-offer-value {
+		font-size: 15px;
+		line-height: 1;
+		font-weight: 700;
+		color: #1d5f86;
+		margin-bottom: 4px;
+	}
+
+	.feature-offer-section .feature-offer-label {
+		font-size: 12px;
+		line-height: 1.3;
+		color: #6e655e;
+	}
+
+	.app-download-section {
+		background: #ffffff;
+		padding: 30px 0 0;
+	}
+
+	.app-download-section .container.container-large {
+		max-width: 1320px;
+		padding-left: 18px;
+		padding-right: 18px;
+	}
+
+	.app-download-section .app-download-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 34px;
+		align-items: stretch;
+		width: 100%;
+		max-width: none;
+		margin: 0 auto;
+	}
+
+	.app-download-section .app-download-shell {
+		display: grid;
+		grid-template-columns: minmax(220px, 290px) minmax(240px, 1fr);
+		align-items: center;
+		gap: 18px;
+		min-height: 452px;
+		padding: 34px 28px 18px;
+		border-radius: 22px;
+		border: 1px solid rgba(188, 205, 230, 0.45);
+		background:
+			radial-gradient(circle at top left, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0) 42%),
+			linear-gradient(135deg, #eef3fb 0%, #f7faff 100%);
+		box-shadow: 0 18px 40px rgba(30, 62, 112, 0.07);
+		overflow: hidden;
+	}
+
+	.app-download-section .app-download-copy {
+		max-width: 285px;
+		padding-bottom: 0;
+	}
+
+	.app-download-section .app-download-kicker {
+		display: inline-block;
+		margin-bottom: 18px;
+		color: #204fd0;
+		font-size: 16px;
+		line-height: 1.25;
+		font-weight: 700;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+	}
+
+	.app-download-section .app-download-title {
+		margin: 0 0 18px;
+		color: #152033;
+		font-size: 29px;
+		line-height: 1.35;
+		font-weight: 700;
+	}
+
+	.app-download-section .app-download-title .line {
+		display: block;
+	}
+
+	.app-download-section .app-download-text {
+		margin: 0 0 24px;
+		color: #6f7d94;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+	.app-download-section .app-download-badges {
+		display: grid;
+		gap: 16px;
+		max-width: 218px;
+	}
+
+	.app-download-section .app-download-badge img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.app-download-section .app-download-visual {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		align-self: center;
+		height: 100%;
+		overflow: visible;
+	}
+
+	.app-download-section .app-download-phone {
+		width: min(100%, 332px);
+		height: auto;
+		object-fit: contain;
+		filter: drop-shadow(0 18px 32px rgba(32, 54, 102, 0.16));
+		transform: none;
+	}
+
+	.app-download-section .app-feedback-card {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: flex-start;
+		min-height: 452px;
+		padding: 22px 28px 18px;
+		border-radius: 22px;
+		border: 1px solid rgba(188, 205, 230, 0.45);
+		background:
+			radial-gradient(circle at top center, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0) 44%),
+			linear-gradient(135deg, #eef3fb 0%, #f7faff 100%);
+		box-shadow: 0 18px 40px rgba(30, 62, 112, 0.07);
+		text-align: center;
+		overflow: hidden;
+	}
+
+	.app-download-section .app-feedback-kicker {
+		display: inline-block;
+		margin-bottom: 18px;
+		color: #204fd0;
+		font-size: 16px;
+		line-height: 1.25;
+		font-weight: 700;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+		text-align: center;
+	}
+
+	.app-download-section .app-feedback-badge {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		flex: 1 1 auto;
+		padding-top: 0;
+	}
+
+	.app-download-section .app-feedback-sticker {
+		position: relative;
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		width: min(100%, 300px);
+		padding: 0;
+		transform: none;
+		transform-origin: top center;
+	}
+
+	.app-download-section .app-feedback-sticker-main {
+		position: relative;
+		padding: 16px 18px 14px;
+		border: 8px solid #ffffff;
+		border-radius: 34px;
+		background: #091834;
+		box-shadow: 0 16px 30px rgba(8, 23, 49, 0.14);
+		transform: none;
+	}
+
+	.app-download-section .app-feedback-sticker-main::before,
+	.app-download-section .app-feedback-sticker-main::after,
+	.app-download-section .app-feedback-sticker::before,
+	.app-download-section .app-feedback-sticker::after {
+		content: "";
+		position: absolute;
+		background: #ffc530;
+	}
+
+	.app-download-section .app-feedback-sticker-main::before {
+		left: -12px;
+		top: 54%;
+		width: 18px;
+		height: 5px;
+		border-radius: 999px;
+		transform: rotate(-28deg);
+	}
+
+	.app-download-section .app-feedback-sticker-main::after {
+		left: -9px;
+		top: 60%;
+		width: 14px;
+		height: 5px;
+		border-radius: 999px;
+		transform: rotate(18deg);
+	}
+
+	.app-download-section .app-feedback-sticker::before {
+		right: -2px;
+		top: 90px;
+		width: 20px;
+		height: 5px;
+		border-radius: 999px;
+		transform: rotate(32deg);
+	}
+
+	.app-download-section .app-feedback-sticker::after {
+		right: -8px;
+		top: 118px;
+		width: 14px;
+		height: 5px;
+		border-radius: 999px;
+		transform: rotate(-16deg);
+	}
+
+	.app-download-section .app-feedback-title {
+		margin: 0;
+		color: #ffffff;
+		font-size: 30px;
+		line-height: 0.98;
+		font-weight: 800;
+		letter-spacing: -0.03em;
+	}
+
+	.app-download-section .app-feedback-title .accent {
+		color: #f5b423;
+	}
+
+	.app-download-section .app-feedback-review {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		width: 100%;
+		margin-top: -2px;
+		z-index: 1;
+	}
+
+	.app-download-section .app-feedback-chip {
+		width: 50px;
+		height: 50px;
+		border: 6px solid #091834;
+		border-radius: 50%;
+		background: #ffc530;
+		color: #091834;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 22px;
+		box-shadow: 0 10px 24px rgba(8, 23, 49, 0.12);
+	}
+
+	.app-download-section .app-feedback-review-card {
+		flex: 0 1 232px;
+		padding: 14px 16px 12px;
+		border: 6px solid #091834;
+		border-radius: 24px;
+		background: #ffffff;
+		box-shadow: 0 14px 26px rgba(8, 23, 49, 0.12);
+	}
+
+	.app-download-section .app-feedback-stars {
+		color: #f5b423;
+		font-size: 22px;
+		letter-spacing: 0.12em;
+		line-height: 1;
+		margin-bottom: 8px;
+	}
+
+	.app-download-section .app-feedback-lines {
+		display: grid;
+		gap: 6px;
+		margin: 0 auto 10px;
+		width: 100%;
+	}
+
+	.app-download-section .app-feedback-lines span {
+		display: block;
+		height: 4px;
+		border-radius: 999px;
+		background: #8f9aaf;
+	}
+
+	.app-download-section .app-feedback-lines span:first-child {
+		width: 100%;
+	}
+
+	.app-download-section .app-feedback-lines span:last-child {
+		width: 72%;
+	}
+
+	.app-download-section .app-feedback-people {
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
+		gap: 7px;
+	}
+
+	.app-download-section .app-feedback-person {
+		position: relative;
+		display: block;
+		width: 21px;
+		height: 16px;
+		border-radius: 14px 14px 10px 10px;
+		background: #ffc530;
+	}
+
+	.app-download-section .app-feedback-person::before {
+		content: "";
+		position: absolute;
+		left: 50%;
+		bottom: 12px;
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		background: inherit;
+		transform: translateX(-50%);
+	}
+
+	.app-download-section .app-feedback-person.is-main {
+		width: 31px;
+		height: 22px;
+		background: #2f7af0;
+	}
+
+	.app-download-section .app-feedback-person.is-main::before {
+		width: 18px;
+		height: 18px;
+		bottom: 15px;
+	}
+
+	.app-download-section .app-feedback-note {
+		margin: 4px 0 0;
+		color: #091834;
+		font-size: 10px;
+		line-height: 1.3;
+		font-weight: 800;
+		text-transform: uppercase;
+		padding: 9px 16px 8px;
+		border: 6px solid #ffffff;
+		border-radius: 999px;
+		background: #ffc530;
+		box-shadow: 0 8px 18px rgba(245, 180, 35, 0.18);
+		transform: rotate(-5deg);
+	}
+
+	.app-download-newsletter-wrap {
+		padding: 44px 0 0;
+	}
+
+	.app-download-newsletter-wrap .container.container-large {
+		max-width: none;
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	.app-download-newsletter {
+		display: grid;
+		grid-template-columns: minmax(260px, 340px) minmax(420px, 460px);
+		align-items: center;
+		justify-content: space-between;
+		gap: 90px;
+		padding: 12px 88px 12px 90px;
+		border-top: 1px solid #73c8ef;
+		border-bottom: 0;
+		background: #37a8e0;
+	}
+
+	.app-download-newsletter-copy {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-width: 0;
+	}
+
+	.app-download-newsletter-icon {
+		flex: 0 0 42px;
+		width: 42px;
+		height: 42px;
+		border: 1px solid rgba(11, 77, 112, 0.7);
+		border-radius: 50%;
+		color: #15577a;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 18px;
+		background: transparent;
+	}
+
+	.app-download-newsletter-title {
+		margin: 0 0 2px;
+		color: #0f2740;
+		font-size: 16px;
+		line-height: 1.1;
+		font-weight: 700;
+	}
+
+	.app-download-newsletter-text {
+		margin: 0;
+		color: rgba(15, 39, 64, 0.62);
+		font-size: 12px;
+		line-height: 1.35;
+	}
+
+	.app-download-newsletter-form {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 122px;
+		align-items: stretch;
+		min-height: 34px;
+		background: #ffffff;
+		border-radius: 10px;
+		overflow: hidden;
+		max-width: 460px;
+		width: 100%;
+		justify-self: center;
+	}
+
+	.app-download-newsletter-form input {
+		width: 100%;
+		border: 0;
+		background: transparent;
+		padding: 0 26px;
+		font-size: 15px;
+		color: #525252;
+	}
+
+	.app-download-newsletter-form input::placeholder {
+		color: #8e8e8e;
+	}
+
+	.app-download-newsletter-form button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 100%;
+		border: 0;
+		background: #ffc53a;
+		color: #171717;
+		font-size: 14px;
+		font-weight: 600;
+		padding: 0 16px;
+		transition: background 0.25s ease;
+	}
+
+	.app-download-newsletter-form button:hover {
+		background: #f3b317;
+	}
+
+	.home-flow-banner-outer {
+		width: 100%;
+		padding: 0;
+	}
+
+	.home-flow-banner .home-flow-shell {
+		position: relative;
+		min-height: 640px;
+		border-radius: 0;
+		overflow: hidden;
+		box-shadow: 0 25px 60px rgba(14, 41, 73, 0.18);
+	}
+
+	.home-flow-banner .home-flow-bg-swiper {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.home-flow-banner .home-flow-bg-swiper .swiper-wrapper,
+	.home-flow-banner .home-flow-bg-swiper .swiper-slide {
+		width: 100%;
+		height: 100%;
+	}
+
+	.home-flow-banner .home-flow-bg-image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		opacity: 0;
+		transition: opacity 0.9s ease;
+		animation: slowBannerZoom 16s ease-in-out infinite alternate;
+	}
+
+	.home-flow-banner .home-flow-shell.is-ready .home-flow-bg-image {
+		opacity: 1;
+	}
+
+	.home-flow-banner .home-flow-overlay {
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(90deg, rgba(8, 19, 42, 0.54) 0%, rgba(8, 19, 42, 0.12) 48%, rgba(8, 19, 42, 0.03) 100%),
+			linear-gradient(180deg, rgba(10, 19, 37, 0.03) 0%, rgba(10, 19, 37, 0.18) 100%);
+		z-index: 1;
+	}
+
+	.home-flow-banner .home-flow-content {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		display: flex;
+		align-items: flex-end;
+		padding: 56px 38px 28px;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition: opacity 0.35s ease, visibility 0.35s ease;
+	}
+
+	.home-flow-banner .home-flow-content.has-bg-layer {
+		overflow: hidden;
+	}
+
+	.home-flow-banner .home-flow-content.has-bg-layer::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-image: var(--banner-image);
+		background-repeat: no-repeat;
+		background-position: center center;
+		background-size: cover;
+		animation: slowBannerZoom 16s ease-in-out infinite alternate;
+		transform-origin: center center;
+		z-index: 0;
+	}
+
+	.home-flow-banner .home-flow-content.has-bg-layer > .container-fluid {
+		position: relative;
+		z-index: 1;
+	}
+
+	.home-flow-banner .home-flow-content.is-visible {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+	}
+
+	.home-flow-banner .home-flow-copy {
+		color: #ffffff;
+		padding: 0 12px 54px 0;
+		max-width: 540px;
+		text-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+	}
+
+	.home-flow-banner .home-flow-copy .flow-mini {
+		display: inline-block;
+		padding: 7px 14px;
+		margin-bottom: 18px;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.12);
+		color: #f2f6fb;
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	.home-flow-banner .home-flow-copy h1 {
+		font-size: clamp(62px, 8vw, 96px);
+		line-height: 0.96;
+		font-weight: 600;
+		letter-spacing: -0.04em;
+		color: #f1dcab;
+		margin: 0 0 16px;
+	}
+
+	.home-flow-banner .home-flow-copy h1.flow-muted {
+		color: rgba(22, 25, 46, 0.82);
+	}
+
+	.home-flow-banner .home-flow-copy.copy-bright .flow-mini {
+		background: rgba(9, 25, 56, 0.34);
+	}
+
+	.home-flow-banner .home-flow-copy.copy-bright h1,
+	.home-flow-banner .home-flow-copy.copy-bright h1.flow-muted {
+		color: #ffffff;
+		text-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+	}
+
+	.home-flow-banner .home-flow-search-wrap {
+		display: flex;
+		justify-content: center;
+	}
+
+	.home-flow-banner .home-flow-search-panel {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		display: flex;
+		align-items: flex-end;
+		justify-content: flex-end;
+		padding: 56px 38px 28px;
+		pointer-events: none;
+	}
+
+	.home-flow-banner .home-flow-search-panel .home-flow-search-wrap {
+		pointer-events: auto;
+	}
+
+	.home-flow-banner .home-flow-search-card {
+		width: min(100%, 430px);
+		border: 1px solid rgba(255, 255, 255, 0.16);
+		background: rgba(80, 105, 140, 0.34);
+		backdrop-filter: blur(10px);
+		box-shadow: 0 20px 45px rgba(7, 26, 61, 0.24);
+		padding: 18px 14px 14px;
+	}
+
+	.home-flow-banner .home-flow-search-title {
+		text-align: center;
+		color: #ffffff;
+		font-size: clamp(34px, 3vw, 54px);
+		line-height: 1.02;
+		font-weight: 700;
+		margin-bottom: 16px;
+	}
+
+	@if(session('locale', app()->getLocale()) === 'en')
+	.home-flow-banner .home-flow-copy h1,
+	.home-flow-banner .home-flow-search-title {
+		font-family: "Roboto", sans-serif;
+		font-optical-sizing: auto;
+		font-style: normal;
+		font-variation-settings: "wdth" 100;
+	}
+	@endif
+
+	.home-flow-banner .home-flow-mode-tabs {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		margin-bottom: 10px;
+		border: 1px solid rgba(255, 255, 255, 0.18);
+	}
+
+	.home-flow-banner .search-mode-btn {
+		border: 0;
+		background: rgba(65, 89, 121, 0.92);
+		color: #f2f6fb;
+		font-size: 14px;
+		font-weight: 500;
+		padding: 10px 8px;
+		transition: 0.25s ease;
+	}
+
+	.home-flow-banner .search-mode-btn + .search-mode-btn {
+		border-left: 1px solid rgba(255, 255, 255, 0.16);
+	}
+
+	.home-flow-banner .search-mode-btn.active {
+		background: #2c78ea;
+		color: #ffffff;
+	}
+
+	.home-flow-banner .home-flow-search-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px;
+		margin-bottom: 8px;
+	}
+
+	.home-flow-banner .flow-field {
+		background: rgba(255, 255, 255, 0.98);
+		padding: 7px 12px 9px;
+	}
+
+	.home-flow-banner .flow-field label {
+		display: block;
+		font-size: 11px;
+		line-height: 1;
+		color: #98a4b3;
+		margin-bottom: 7px;
+	}
+
+	.home-flow-banner .flow-field .form-control,
+	.home-flow-banner .flow-field .form-select {
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		padding: 0;
+		height: auto;
+		font-size: 14px;
+		color: #445266;
+		background: transparent;
+	}
+
+	.home-flow-banner .flow-field .form-control::placeholder {
+		color: #a3aebb;
+	}
+
+	.home-flow-banner .home-flow-location-row {
+		display: grid;
+		grid-template-columns: 50px 1fr 58px;
+		align-items: center;
+		background: #ffffff;
+		border: 3px solid #2f7af0;
+	}
+
+	.home-flow-banner .home-flow-location-row .flow-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 22px;
+		color: #5b6270;
+	}
+
+	.home-flow-banner .home-flow-location-input {
+		border: 0;
+		box-shadow: none;
+		height: 56px;
+		padding: 0 10px;
+		font-size: 14px;
+		color: #4a5563;
+		background: transparent;
+	}
+
+	.home-flow-banner .home-flow-location-input::placeholder {
+		color: #95a1af;
+	}
+
+	.home-flow-banner .home-flow-search-submit {
+		width: 100%;
+		height: 56px;
+		border: 0;
+		background: #2f7af0;
+		color: #ffffff;
+		font-size: 26px;
+		transition: background 0.25s ease;
+	}
+
+	.home-flow-banner .home-flow-search-submit:hover {
+		background: #1762d7;
+	}
+
+	.home-flow-banner .home-flow-search-submit:focus {
+		outline: none;
+	}
+
+	.home-flow-banner .home-flow-pagination {
+		position: absolute;
+		right: 24px;
+		left: auto !important;
+		bottom: 20px !important;
+	}
+
+	.home-flow-banner .home-flow-pagination .swiper-pagination-bullet {
+		width: 12px;
+		height: 12px;
+		background: rgba(255, 255, 255, 0.5);
+		opacity: 1;
+		transition: all 0.35s ease;
+	}
+
+	.home-flow-banner .home-flow-pagination .swiper-pagination-bullet-active {
+		width: 34px;
+		border-radius: 999px;
+		background: #ffffff;
+	}
+
+	.home-flow-banner .home-flow-loader {
+		position: absolute;
+		inset: 0;
+		z-index: 4;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background:
+			radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.18), transparent 32%),
+			linear-gradient(120deg, rgba(10, 27, 60, 0.92), rgba(24, 72, 138, 0.72), rgba(10, 27, 60, 0.92));
+		transition: opacity 0.85s ease, visibility 0.85s ease;
+	}
+
+	.home-flow-banner .home-flow-shell.is-ready .home-flow-loader {
+		opacity: 0;
+		visibility: hidden;
+	}
+
+	.home-flow-banner .home-flow-loader-core {
+		display: grid;
+		justify-items: center;
+		gap: 16px;
+	}
+
+	.home-flow-banner .home-flow-loader-ring {
+		width: 86px;
+		height: 86px;
+		border-radius: 50%;
+		border: 2px solid rgba(255, 255, 255, 0.18);
+		border-top-color: rgba(255, 255, 255, 0.9);
+		border-right-color: rgba(241, 220, 171, 0.85);
+		animation: homeFlowLoaderSpin 3.6s linear infinite;
+		box-shadow: 0 0 0 16px rgba(255, 255, 255, 0.04);
+	}
+
+	.home-flow-banner .home-flow-loader-label {
+		color: rgba(255, 255, 255, 0.84);
+		font-size: 13px;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+
+	@keyframes slowBannerZoom {
+		from {
+			transform: scale(1.02);
+		}
+		to {
+			transform: scale(1.1);
+		}
+	}
+
+	@keyframes homeFlowLoaderSpin {
+		from {
+			transform: rotate(0deg);
+		}
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
 	#star {
 		animation: rotated 50s infinite linear;
 		max-width: 12% !important;
@@ -24,344 +1100,536 @@
 			margin-bottom: 20px;
 		}
 	}
+
+	@media (max-width: 767px) {
+		.home-flow-banner .home-flow-shell {
+			min-height: 640px;
+		}
+
+		.home-flow-banner .home-flow-content {
+			padding: 26px 16px 18px;
+			align-items: center;
+		}
+
+		.home-flow-banner .home-flow-search-panel {
+			padding: 26px 16px 18px;
+			align-items: flex-end;
+		}
+
+		.home-flow-banner .home-flow-copy {
+			padding: 0 0 18px;
+			text-align: left;
+		}
+
+		.home-flow-banner .home-flow-copy h1 {
+			font-size: 52px;
+			line-height: 0.98;
+			margin-bottom: 10px;
+		}
+
+		.home-flow-banner .home-flow-search-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.home-flow-banner .home-flow-search-card {
+			width: 100%;
+		}
+
+		.home-flow-banner .home-flow-search-title {
+			font-size: 24px;
+		}
+
+		.home-flow-banner .home-flow-location-row {
+			grid-template-columns: 42px 1fr 52px;
+		}
+
+		.popular-location-strip {
+			padding: 8px 16px 20px;
+		}
+
+		.popular-location-strip .popular-location-card {
+			min-height: 196px;
+		}
+
+		.feature-offer-section {
+			padding: 24px 0 22px;
+		}
+
+		.feature-offer-section .feature-offer-shell {
+			grid-template-columns: 1fr;
+			gap: 14px;
+		}
+
+		.feature-offer-section .feature-offer-content {
+			max-width: 68%;
+		}
+
+		.feature-offer-section .feature-offer-title {
+			font-size: 32px;
+		}
+
+		.feature-offer-section .feature-offer-stats {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.feature-offer-section .feature-offer-stat {
+			min-height: 148px;
+		}
+
+		.app-download-section {
+			padding: 18px 0 0;
+		}
+
+		.app-download-section .container.container-large {
+			padding-left: 14px;
+			padding-right: 14px;
+		}
+
+		.app-download-section .app-download-grid {
+			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+
+		.app-download-section .app-download-shell {
+			grid-template-columns: 1fr;
+			gap: 16px;
+			padding: 20px 18px;
+			min-height: 0;
+		}
+
+		.app-download-section .app-download-copy {
+			max-width: none;
+			padding-bottom: 0;
+		}
+
+		.app-download-section .app-download-title {
+			font-size: 18px;
+			line-height: 1.4;
+		}
+
+		.app-download-section .app-download-badges {
+			max-width: 170px;
+		}
+
+		.app-download-section .app-download-phone {
+			width: min(100%, 260px);
+			transform: none;
+		}
+
+		.app-download-section .app-feedback-card {
+			padding: 20px 18px;
+			min-height: 0;
+		}
+
+		.app-download-section .app-feedback-kicker {
+			margin-bottom: 20px;
+		}
+
+		.app-download-section .app-feedback-title {
+			font-size: 21px;
+		}
+
+		.app-download-section .app-feedback-sticker {
+			transform: none;
+		}
+
+		.app-download-newsletter {
+			grid-template-columns: 1fr;
+			gap: 14px;
+			padding: 16px 14px;
+		}
+
+		.app-download-newsletter-wrap {
+			padding-top: 28px;
+		}
+
+		.app-download-newsletter-wrap .container.container-large {
+			padding-left: 0;
+			padding-right: 0;
+		}
+
+			.app-download-newsletter-copy {
+				align-items: flex-start;
+			}
+
+			.app-download-newsletter-title {
+				font-size: 14px;
+			}
+
+			.app-download-newsletter-text {
+				font-size: 12px;
+			}
+
+		.app-download-newsletter-form {
+			grid-template-columns: 1fr;
+			gap: 10px;
+			background: transparent;
+			border-radius: 0;
+			box-shadow: none;
+			overflow: visible;
+			min-height: 0;
+		}
+
+		.app-download-newsletter-form input {
+			min-height: 44px;
+			background: #ffffff;
+			border-radius: 10px;
+		}
+
+		.app-download-newsletter-form button {
+			min-height: 44px;
+			border-radius: 10px;
+		}
+
+	}
+
+	@media (max-width: 575.98px) {
+	}
 </style>
 @endsection
 
 @section('content')
+@php
+	$propertyTypeOptions = \App\Models\Property_Type::whereIn('id', collect($types)->filter()->values())
+		->get()
+		->map(function ($type) {
+			return [
+				'id' => $type->id,
+				'label' => $type->{'title_'.app()->getLocale()} ?? $type->title_en ?? 'Property',
+			];
+		})
+		->values();
 
-<!--
-		=============================================
-			Hero Banner
-		==============================================
-		-->
-<div class="hero-banner-one bg-blue z-1 pt-225 xl-pt-200 pb-250 xl-pb-150 lg-pb-100 position-relative">
-	<div class="container position-relative">
-		<div class="row">
-			<div class="col-xxl-10 col-xl-9 col-lg-10 col-md-10 m-auto">
-				<h1 class="hero-heading text-center wow fadeInUp">{{ __('contents.mainHeadingHome') }} <span class="d-inline-block position-relative">{{ __('contents.mainHeadingHome2') }}<img src="{{ asset('main/images/lazy.svg') }}" data-src="{{ asset('main/images/shape/shape_01.svg') }}" alt="" class="lazy-img"></span></h1>
-				<p class="fs-24 color-dark text-center pt-35 pb-35 wow fadeInUp" data-wow-delay="0.1s">{{ __('contents.headerSlogan') }}</p>
+	$rentalTypeOptions = \App\Models\Rental_Type::where('status', 'active')
+		->get()
+		->map(function ($type) {
+			return [
+				'id' => $type->id,
+				'label' => $type->{'title_'.app()->getLocale()} ?? $type->title_en ?? 'Rental',
+			];
+		})
+		->values();
+
+	$bannerAsset = function (string $baseName): string {
+		$pngPath = public_path("main/images/banner/{$baseName}.png");
+		if (file_exists($pngPath)) {
+			return asset("main/images/banner/{$baseName}.png") . '?v=' . filemtime($pngPath);
+		}
+
+		// Use an existing real banner photo when a specific PNG is missing.
+		if ($baseName === 'banner_05') {
+			$fallbackPhotoPath = public_path('main/images/banner/banner_04.png');
+			if (file_exists($fallbackPhotoPath)) {
+				return asset('main/images/banner/banner_04.png') . '?v=' . filemtime($fallbackPhotoPath);
+			}
+		}
+
+		$svgPath = public_path("main/images/banner/{$baseName}.svg");
+		if (file_exists($svgPath)) {
+			return asset("main/images/banner/{$baseName}.svg") . '?v=' . filemtime($svgPath);
+		}
+
+		return asset('main/images/banner/banner_01.png');
+	};
+
+	$bannerSlides = [
+		[
+			'image' => $bannerAsset('banner_01'),
+			'eyebrow' => 'All In One Place',
+			'titleTop' => 'All You Need',
+			'titleMiddle' => 'All in One',
+			'titleBottom' => 'Place',
+			'cardTitle' => 'Find your next address',
+			'showCopy' => false,
+			'useBackgroundLayer' => true,
+		],
+		[
+			'image' => $bannerAsset('banner_02'),
+			'eyebrow' => 'Rent KH',
+			'titleTop' => 'Rent',
+			'titleMiddle' => 'What You Need',
+			'titleBottom' => 'Live Your Way',
+			'cardTitle' => 'Find rental services in one place',
+			'showCopy' => false,
+			'useBackgroundLayer' => true,
+		],
+		[
+			'image' => $bannerAsset('banner_03'),
+			'eyebrow' => 'City Skyline',
+			'titleTop' => 'Skyline',
+			'titleMiddle' => 'Sunset',
+			'titleBottom' => 'View',
+			'cardTitle' => 'Explore premium city spaces',
+			'showCopy' => false,
+			'useBackgroundLayer' => true,
+		],
+		[
+			'image' => $bannerAsset('banner_04'),
+			'eyebrow' => 'New Building In Cambodia',
+			'titleTop' => 'Modern Living',
+			'titleMiddle' => 'Elevated',
+			'titleBottom' => 'Live • Invest • Thrive',
+			'cardTitle' => 'Discover prime Phnom Penh listings',
+			'showCopy' => false,
+			'useBackgroundLayer' => true,
+		],
+	];
+
+	$homeFlowTypeOptions = [
+		'buy' => $propertyTypeOptions,
+		'sell' => $propertyTypeOptions,
+		'rent' => $rentalTypeOptions,
+	];
+@endphp
+<section class="home-flow-banner">
+	<div class="container-fluid home-flow-banner-outer">
+		<div class="home-flow-shell is-ready" id="homeFlowShell">
+			<div class="home-flow-loader" aria-hidden="true">
+				<div class="home-flow-loader-core">
+					<div class="home-flow-loader-ring"></div>
+					<div class="home-flow-loader-label">Loading banners slowly</div>
+				</div>
 			</div>
-		</div>
-		<div class="row">
-			<div class="col-xxl-10 m-auto">
-				<div class="search-wrapper-one layout-one bg position-relative">
-					<div class="bg-wrapper">
-						<form method="post" action="{{ route('main.search-properties') }}" id="search-form" class="search-bar">
-							@csrf
-							<input type="text" name="location" class="form-control" placeholder="Search locations..." id="search-input">
-							<div class="search-icon text-white">
-								<i class="fa-thin fa-search"></i>
+
+			<div class="swiper home-flow-bg-swiper" id="homeFlowBanner">
+				<div class="swiper-wrapper">
+					@foreach($bannerSlides as $slide)
+					<div class="swiper-slide">
+						<img src="{{ $slide['image'] }}" alt="{{ $slide['titleTop'] }} {{ $slide['titleMiddle'] }} {{ $slide['titleBottom'] }}" class="home-flow-bg-image">
+					</div>
+					@endforeach
+				</div>
+			</div>
+
+			<div class="home-flow-overlay"></div>
+
+			@foreach($bannerSlides as $index => $slide)
+			<div
+				class="home-flow-content {{ $index === 0 ? 'is-visible' : '' }} {{ !empty($slide['useBackgroundLayer']) ? 'has-bg-layer' : '' }}"
+				data-banner-content="{{ $index }}"
+				@if(!empty($slide['useBackgroundLayer']))
+				style="--banner-image: url('{{ $slide['image'] }}');"
+				@endif
+			>
+				<div class="container-fluid px-0">
+					<div class="row align-items-end">
+						@if($slide['showCopy'] ?? true)
+						<div class="col-lg-7">
+							<div class="home-flow-copy {{ $slide['copyClass'] ?? '' }}">
+								<div class="flow-mini">{{ $slide['eyebrow'] }}</div>
+								<h1>{{ $slide['titleTop'] }}</h1>
+								<h1 class="flow-muted">{{ $slide['titleMiddle'] }}</h1>
+								<h1>{{ $slide['titleBottom'] }}</h1>
 							</div>
+						</div>
+						@endif
+					</div>
+				</div>
+			</div>
+			@endforeach
+
+			<div class="home-flow-search-panel">
+				<div class="home-flow-search-wrap">
+					<div class="home-flow-search-card">
+						<div class="home-flow-search-title">Find anything, fast search here</div>
+						<form id="home-flow-search-form" action="{{ route('main.search-query') }}" method="get">
+							<input type="hidden" name="sort" value="new">
+							<input type="hidden" name="listing_mode" id="listing-mode" value="buy">
+							<div class="home-flow-mode-tabs">
+								<button type="button" class="search-mode-btn active" data-mode="buy" data-action="{{ route('main.search-query') }}">Buy</button>
+								<button type="button" class="search-mode-btn" data-mode="rent" data-action="{{ route('main.search-rental') }}">Rent</button>
+								<button type="button" class="search-mode-btn" data-mode="sell" data-action="{{ route('main.search-query') }}">Sell</button>
+							</div>
+							<div class="home-flow-search-grid">
+								<div class="flow-field">
+									<label for="home-flow-type">Property Type</label>
+									<select name="type" id="home-flow-type" class="form-select">
+										<option value="">Any Type</option>
+										@foreach($propertyTypeOptions as $typeOption)
+										<option value="{{ $typeOption['id'] }}">{{ $typeOption['label'] }}</option>
+										@endforeach
+									</select>
+								</div>
+								<div class="flow-field">
+									<label for="home-flow-keyword">Keyword</label>
+									<input type="text" name="keyword" id="home-flow-keyword" class="form-control" placeholder="Enter a keyword">
+								</div>
+							</div>
+							<div class="home-flow-location-row">
+								<div class="flow-icon"><i class="fa-regular fa-location-dot"></i></div>
+								<input type="text" name="location" class="home-flow-location-input" list="home-flow-location-list" placeholder="Location, project or area name">
+								<button type="submit" class="home-flow-search-submit" aria-label="Search">
+									<i class="fa-regular fa-magnifying-glass"></i>
+								</button>
+							</div>
+							<datalist id="home-flow-location-list">
+								@foreach($districts_name as $districtName)
+								<option value="{{ $districtName }}"></option>
+								@endforeach
+							</datalist>
 						</form>
 					</div>
 				</div>
-				<!-- /.search-wrapper-one -->
-			</div>
-		</div>
-	</div>
-	<img src="{{ asset('main/images/lazy.svg') }}" data-src='{{ asset("uploads/media/$settings->header_image") }}' alt="" class="lazy-img shapes w-100 illustration">
-</div>
-<!-- /.hero-banner-one -->
-
-<!--
-		=====================================================
-			Property Listing Four
-		=====================================================
-		-->
-<div class="property-listing-four bg-blue-three position-relative z-1 overflow-hidden pt-100 xl-pt-80 lg-pt-50 pb-40 xl-pb-30 lg-pb-20">
-    <div class="container container-large">
-        <div class="position-relative z-1">
-            <div class="title-one mb-60 lg-mb-40 wow fadeInUp">
-                <h2>{{ __('contents.listings') }} <span> <em>{{ __('contents.forYou') }}</em> <img src="{{ asset('main/images/lazy.svg') }}" data-src="{{ asset('main/images/shape/title_shape_03.svg') }}" alt="" class="lazy-img"></span></h2>
-                <p class="fs-22 m0">{{ __('contents.listingpara') }}</p>
-            </div>
-
-            <div class="listing-slider-one">
-                @php $j=0; @endphp
-                @foreach($featured_properties as $prop)
-                @php
-                    $prop->incrementImpression();
-
-                    // 🟢 FIX: Reorder gallery array to lead with the "caught" thumbnail
-                    $gallery = getMediaByType($prop->id, 'image');
-                    $cover = $prop->thumbnail;
-                    if($cover && in_array($cover, $gallery)){
-                        $gallery = array_diff($gallery, [$cover]);
-                        array_unshift($gallery, $cover);
-                    }
-                    $gallery = array_values($gallery); // Reset keys to 0, 1, 2... for indicators
-
-                    $type = \App\Models\Property_Type::findorfail($prop->property_type);
-                    $commune = \App\Models\Commune::where('code', $prop->commune)->first();
-                    $district = \App\Models\District::where('code', $prop->district)->first();
-                    $province = \App\Models\Province::where('code', $prop->province)->first();
-                    $info = (!empty($prop->Info)) ? json_decode($prop->Info) : (object)[];
-                @endphp
-                <div class="item">
-                    <div class="listing-card-one style-three border-25 h-100 w-100">
-                        <div class="img-gallery p-15">
-                            <div class="position-relative border-25 overflow-hidden">
-                                <div class="tag border-25" style="width: 115px; z-index: 5;"><i class="fa-solid fa-building"></i> {{ $type->{'title_'.app()->getLocale()} }}</div>
-                                <div class="tag border-25" style="width: 60px;right: 5px; bottom:17px; top: auto; left: auto; z-index: 5;"><i class="fa-solid fa-eye"></i> {{ formatViews($prop->views) }}</div>
-
-                                <div id="carousel{{ $j }}" class="carousel slide" data-bs-ride="false">
-                                    <div class="carousel-indicators custom-dots">
-                                        @foreach($gallery as $index => $g)
-                                        <button type="button"
-                                                data-bs-target="#carousel{{ $j }}"
-                                                data-bs-slide-to="{{ $index }}"
-                                                class="{{ $index == 0 ? 'active' : '' }}"
-                                                aria-current="{{ $index == 0 ? 'true' : 'false' }}">
-                                        </button>
-                                        @endforeach
-                                    </div>
-                                    <div class="carousel-inner">
-                                        @foreach($gallery as $index => $image)
-                                        <div class="carousel-item {{ $index == 0 ? 'active' : '' }}" data-bs-interval="1000000">
-                                            <a href="{{ route('main.view-property', $prop->slug) }}" class="d-block">
-                                                <img src="{{ asset('uploads/media/' . $image) }}" width="411" height="295" class="w-100" style="object-fit: cover;" alt="...">
-                                            </a>
-                                        </div>
-                                        @endforeach
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="property-info p-25">
-                            <a href="{{ route('main.view-property',$prop->slug) }}" class="title tran3s text-nowrap">
-                                {{ (mb_strlen($prop->{'title_'.app()->getLocale()}, 'UTF-8') > 25) ? mb_substr($prop->{'title_'.app()->getLocale()}, 0, 21, 'UTF-8') . "..." : $prop->{'title_'.app()->getLocale()} }}
-                            </a>
-                            @php $full_address = ($commune->{'name_'.app()->getLocale()} ?? '').", ".($district->{'name_'.app()->getLocale()} ?? '').", ".($province->{'name_'.app()->getLocale()} ?? ''); @endphp
-                            <div class="address">{{ strlen($full_address) > 35 ? substr($full_address, 0, 34) . '...' : $full_address }}</div>
-
-                            <ul class="style-none feature d-flex align-items-center justify-content-between" style="flex-wrap: nowrap; gap: 14px;">
-                                @if(!empty($info->bedrooms))
-                                <li class="d-flex align-items-center"><img src="{{ asset('main/images/icon/icon_05.svg') }}" alt="" class="icon me-2"><span class="fs-16">{{ $info->bedrooms }}</span></li>
-                                @endif
-                                @if(!empty($info->car_parking))
-                                <li class="d-flex align-items-center"><i class="fa-regular fa-car me-2"></i><span class="fs-16">{{ $info->car_parking }}</span></li>
-                                @endif
-                                @if(!empty($info->land_area))
-                                <li class="d-flex align-items-center"><img src="{{ asset('main/images/icon/icon_04.svg') }}" alt="" class="icon me-2"><span class="fs-16">{{ $info->land_area }} m<sup>2</sup></span></li>
-                                @endif
-                            </ul>
-
-                            <div class="pl-footer top-border d-flex align-items-center justify-content-between flex-nowrap">
-                                <strong class="price fw-500 color-dark text-nowrap">{{ $settings->currency_symbol }} {{ number_format($prop->price) }} {{ $settings->currency_code }} / <sub>Mo</sub></strong>
-                                <a href="{{ route('main.view-property', $prop->slug) }}" class="btn-four rounded-circle flex-shrink-0"><i class="bi bi-arrow-up-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                @php $j++; @endphp
-                @endforeach
-		</div>
-		<div class="section-btn text-center">
-			<a href="{{ route('main.properties') }}" class="btn-eleven fst-italic"><span>{{ __('contents.explore') }}</span></a>
-		</div>
-		<ul class="slider-arrows slick-arrow-two d-flex justify-content-center style-none md-mt-30">
-			<li class="prev_b slick-arrow"><i class="bi bi-arrow-left"></i></li>
-			<li class="next_b slick-arrow"><i class="bi bi-arrow-right"></i></li>
-		</ul>
-	</div>
-</div>
-<img src="images/lazy.svg" data-src="images/shape/shape_38.svg" alt="" class="lazy-img shapes shape_01 wow fadeInDown">
-<img src="images/lazy.svg" data-src="images/shape/shape_39.svg" alt="" class="lazy-img shapes shape_02 wow fadeInUp">
-</div>
-<!-- /.property-listing-four -->
-
-@if(count($types) > 0)
-<!--
-		=====================================================
-			BLock Feature Three
-		=====================================================
-		-->
-<div class="block-feature-three bg-blue-three pb-50 xl-pb-40" style="border-bottom: 2px solid black;">
-	<div class="container">
-		<div class="position-relative z-1">
-			<div class="title-one text-center mb-75 xl-mb-50 md-mb-30 wow fadeInUp">
-				<h3>{{ __('contents.explorePopular') }}
-					<span>{{ __('contents.types') }}
-						<img src="{{ asset('main/images/lazy.svg') }}" data-src="{{ asset('main/images/shape/title_shape_02.svg') }}" alt="" class="lazy-img">
-					</span>
-				</h3>
-				<p class="fs-22">{{ __('contents.typesText') }}</p>
 			</div>
 
-			<div class="position-relative">
-				<div class="swiper typesSwiper">
-					<div class="swiper-wrapper">
-
-						@foreach($types as $t)
-						@php
-						$type = \App\Models\Property_Type::find($t);
-						$type_prop = \App\Models\Property::where('property_type',$t)->get();
-						$image = !empty($type->image) ? $type->image : "default.png";
-						@endphp
-
-						<div class="swiper-slide">
-							<div class="location-card-one position-relative z-1 d-flex align-items-end"
-								style='background-image: url({{ asset("uploads/Type/$image") }}); background-position: center center ;'>
-								<div class="content text-center w-100 tran3s">
-									<h5 class="text-white fw-normal">{{ $type->{'title_'.app()->getLocale()} }}</h5>
-									<p class="text-white fw-light">
-										{{ count($type_prop) }} {{ count($type_prop) > 1 ? 'Properties' : 'Property' }}
-									</p>
-								</div>
-								<a href="{{ route('main.search-query',['type'=>$t]) }}" class="stretched-link"></a>
-							</div>
+			<div class="swiper-pagination home-flow-pagination"></div>
+		</div>
+	</div>
+</section>
+@php
+	$popularLocations = collect($districts)->filter()->take(10)->values();
+	if ($popularLocations->isEmpty()) {
+		$popularLocations = \App\Models\Province::whereNotNull('code')->limit(10)->pluck('code');
+	}
+@endphp
+<div class="home-flow-banner-label">Popular Location</div>
+@if($popularLocations->count() > 0)
+<section class="popular-location-strip">
+	<div class="popular-location-shell">
+		<div class="popular-location-top">
+			<a href="{{ route('main.properties') }}" class="popular-location-viewall">View all</a>
+			<button type="button" class="popular-location-nav popular-location-prev" aria-label="Previous locations">
+				<i class="bi bi-chevron-left"></i>
+			</button>
+			<button type="button" class="popular-location-nav popular-location-next" aria-label="Next locations">
+				<i class="bi bi-chevron-right"></i>
+			</button>
+		</div>
+		<div class="swiper popularLocationSwiper">
+			<div class="swiper-wrapper">
+				@foreach($popularLocations as $d)
+				@php
+					$district = \App\Models\Province::where('code', $d)->first();
+					$districtPropCount = \App\Models\Property::where('user_type', 'admin')->where('province', $d)->count();
+					$districtImage = !empty($district->image) ? $district->image : 'default.png';
+					$districtMetaText = $districtPropCount > 0
+						? $districtPropCount . ' ' . ($districtPropCount === 1 ? 'Property' : 'Properties')
+						: 'Explore area';
+				@endphp
+				<div class="swiper-slide">
+					<a href="{{ route('main.search-query', ['province' => $d]) }}" class="popular-location-card"
+						style="background-image: url('{{ asset("uploads/Province/$districtImage") }}');">
+						<div class="popular-location-card-content">
+							<span class="popular-location-card-title">{{ $district->{'name_'.app()->getLocale()} ?? 'Location' }}</span>
+							<span class="popular-location-card-meta">
+								<i class="fa-solid fa-location-dot"></i>
+								{{ $districtMetaText }}
+							</span>
 						</div>
-						@endforeach
-
-					</div>
+					</a>
 				</div>
-
-				<!-- arrows -->
-				<div class="slider-btn types-prev"><i class="fa-sharp fa-light fa-angle-left"></i></div>
-				<div class="slider-btn types-next"><i class="fa-sharp fa-light fa-angle-right"></i></div>
-			</div>
-
-		</div>
-	</div>
-</div>
-<!-- /.block-feature-three -->
-@endif
-
-@if(count($rentals) > 0)
-<!--
-		=====================================================
-			Agent Section One
-		=====================================================
-		-->
-<div class="agent-section-one position-relative z-1 mb-50 mt-150 xl-mt-120">
-	<div class="container">
-		<div class="position-relative">
-			<div class="title-one mb-85 lg-mb-50 wow fadeInLeft">
-				<h3>{{ __('contents.latest') }} {{ __('contents.other') }}
-					<span>{{ __('contents.rentals') }}
-						<img src="{{ asset('main/images/lazy.svg') }}" data-src="{{ asset('main/images/shape/title_shape_05.svg') }}" alt="" class="lazy-img">
-					</span>
-				</h3>
-				<p class="fs-22 mt-xs">{{ __('contents.newOtherRental') }}</p>
-			</div>
-
-			<div class="wrapper position-relative z-1">
-
-				<div class="position-relative z-1">
-    <div class="swiper agentSwiper">
-        <div class="swiper-wrapper">
-
-            @foreach($rentals as $rental)
-            @php
-            $rental->incrementImpression();
-
-            // 1. Get the full gallery
-            $rental_gallery = getMediaByType($rental->id,'image','rental');
-
-            // 🟢 2. THE UPDATE: Reorder to catch the manual cover selection
-            $r_cover = $rental->thumbnail;
-            if ($r_cover && in_array($r_cover, $rental_gallery)) {
-                // Remove cover from current spot and move to index 0
-                $rental_gallery = array_diff($rental_gallery, [$r_cover]);
-                array_unshift($rental_gallery, $r_cover);
-                $rental_gallery = array_values($rental_gallery);
-            }
-
-            // 3. Determine the primary display image
-            $first_image = !empty($rental_gallery[0])
-                ? asset("uploads/media/$rental_gallery[0]")
-                : asset('uploads/Type/default.png');
-
-            $province = \App\Models\Province::where('code',$rental->province)->first();
-            $district = \App\Models\District::where('code',$rental->district)->first();
-            $commune = \App\Models\Commune::where('code',$rental->commune)->first();
-
-            $village = !empty($rental->village)
-                ? \App\Models\Village::where('code',$rental->village)->first()
-                : null;
-
-            // safe address logic remains
-            $parts = [];
-            if(!empty($rental->address)) $parts[] = $rental->address;
-            if($village) $parts[] = $village->{'name_'.app()->getLocale()} ?? '';
-            if($commune) $parts[] = $commune->{'name_'.app()->getLocale()} ?? '';
-            if($district) $parts[] = $district->{'name_'.app()->getLocale()} ?? '';
-            if($province) $parts[] = $province->{'name_'.app()->getLocale()} ?? '';
-            $address = implode(', ', array_filter($parts));
-            $address = $address ? $address . ', Cambodia' : 'Cambodia';
-
-            $type = \App\Models\Rental_Type::findorfail($rental->type);
-            @endphp
-
-            <div class="swiper-slide">
-                <div class="listing-card-one style-three w-100 h-100">
-                    <div class="img-gallery p-15">
-                        <div class="position-relative overflow-hidden">
-                            <div class="tag bg-white text-dark fw-500">
-                                {{ $type->{'title_'.app()->getLocale()} }}
-                            </div>
-
-                            {{-- 🟢 This image is now correctly "caught" from the thumbnail column --}}
-                            <img src="{{ $first_image }}" style="height:260px; object-fit:cover;" class="w-100" alt="...">
-
-                            <a href="{{ route('main.view-rental',$rental->slug) }}" class="btn-four inverse rounded-circle position-absolute">
-                                <i class="bi bi-arrow-up-right"></i>
-                            </a>
-
-                            <div class="img-slider-btn">
-                                {{ count($rental_gallery) }} <i class="fa-regular fa-image"></i>
-                                @foreach($rental_gallery as $m)
-                                {{-- 🟢 Sync fancybox with reordered array --}}
-                                <a href="{{ asset("uploads/media/$m") }}" class="d-block" data-fancybox="img-rental-{{ $rental->id }}" data-caption="{{ $rental->title }}"></a>
-                                @endforeach
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="property-info pe-4 ps-4">
-                        <a href="{{ route('main.view-rental',$rental->slug) }}" class="title tran3s">
-                            {{ (mb_strlen($rental->{'title_'.app()->getLocale()}, 'UTF-8') > 25)
-                                ? mb_substr($rental->{'title_'.app()->getLocale()}, 0, 25, 'UTF-8') . "..."
-                                : $rental->{'title_'.app()->getLocale()}
-                            }}
-                        </a>
-
-                        <div class="address">{{ $address }}</div>
-                        <span>{{ time_ago($rental->created_at) }}</span>
-
-                        <div class="pl-footer m0 d-flex align-items-center justify-content-between">
-                            <strong class="price fw-500 color-dark">
-                                {{ $settings->currency_symbol . ' ' . number_format($rental->price, 0, '.', ',') . ' ' . $settings->currency_code }}
-                            </strong>
-
-                            <ul class="style-none d-flex action-icons">
-                                <li>
-                                    <a href="{{ route('main.add-wishlist',[$rental->id,'rental']) }}">
-                                        <i class="fa-light fa-heart"></i>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            @endforeach
-
-        </div>
-    </div>
-
-    <div class="slider-btn agent-prev"><i class="fa-sharp fa-light fa-angle-left"></i></div>
-    <div class="slider-btn agent-next"><i class="fa-sharp fa-light fa-angle-right"></i></div>
-</div>
-
+				@endforeach
 			</div>
 		</div>
 	</div>
-</div>
-<!-- /.agent-section-one -->
+</section>
 @endif
-
+<div class="home-flow-banner-label">Feature Villa</div>
+@if($featureVillas->count() > 0)
+<section class="popular-location-strip">
+	<div class="popular-location-shell">
+		<div class="popular-location-top">
+			<a href="{{ route('main.properties') }}" class="popular-location-viewall">View all</a>
+			<button type="button" class="popular-location-nav feature-villa-prev" aria-label="Previous villas">
+				<i class="bi bi-chevron-left"></i>
+			</button>
+			<button type="button" class="popular-location-nav feature-villa-next" aria-label="Next villas">
+				<i class="bi bi-chevron-right"></i>
+			</button>
+		</div>
+		<div class="swiper featureVillaSwiper">
+			<div class="swiper-wrapper">
+				@foreach($featureVillas as $featureVilla)
+				@php
+					$featureGallery = collect(getMediaByType($featureVilla->id, 'image'))->filter()->values();
+					if (!empty($featureVilla->thumbnail)) {
+						$featureGallery->prepend($featureVilla->thumbnail);
+					}
+					$featureGallery = $featureGallery->filter()->unique()->values();
+					$featureImage = $featureGallery->first() ?? 'default.png';
+					$featureTitle = $featureVilla->{'title_'.app()->getLocale()} ?? $featureVilla->title_en ?? 'Featured Property';
+					$featureLocation = collect([
+						optional($featureVilla->commune)->{'name_'.app()->getLocale()} ?? null,
+						optional($featureVilla->district)->{'name_'.app()->getLocale()} ?? null,
+						optional($featureVilla->province)->{'name_'.app()->getLocale()} ?? null,
+					])->filter()->take(2)->implode(', ');
+					$featureLocation = $featureLocation !== '' ? $featureLocation : trim($featureVilla->address ?: 'Phnom Penh');
+				@endphp
+				<div class="swiper-slide">
+					<a href="{{ route('main.view-property', $featureVilla->slug) }}" class="popular-location-card"
+						style="background-image: url('{{ asset("uploads/media/$featureImage") }}');">
+						<div class="popular-location-card-content">
+							<span class="popular-location-card-title">{{ $featureTitle }}</span>
+							<span class="popular-location-card-meta">
+								<i class="fa-solid fa-location-dot"></i>
+								{{ $featureLocation }}
+							</span>
+						</div>
+					</a>
+				</div>
+				@endforeach
+			</div>
+		</div>
+	</div>
+</section>
+@endif
+@php
+	$listedCount = \App\Models\Property::where('user_type', 'admin')->count()
+		+ \App\Models\OtherRental::where('user_type', 'admin')->count();
+	$happyClientCount = \App\Models\User::count();
+	$experienceCount = 20;
+	$offerStats = [
+		[
+			'icon' => 'bi bi-house-door',
+			'value' => number_format($listedCount > 0 ? $listedCount : 2000).'+',
+			'label' => 'Properties Listed',
+		],
+		[
+			'icon' => 'bi bi-people',
+			'value' => number_format($happyClientCount > 0 ? $happyClientCount : 1500).'+',
+			'label' => 'Happy Clients',
+		],
+		[
+			'icon' => 'bi bi-trophy',
+			'value' => $experienceCount.'+',
+			'label' => 'Years Experience',
+		],
+		[
+			'icon' => 'bi bi-headset',
+			'value' => '24/7',
+			'label' => 'Support Service',
+		],
+	];
+	$appPromoImage = !empty($settings->app_image) ? asset("uploads/media/{$settings->app_image}") : asset('uploads/media/app.png');
+@endphp
+<section class="feature-offer-section">
+	<div class="container container-large">
+		<div class="feature-offer-shell">
+			<div class="feature-offer-banner">
+				<div class="feature-offer-content">
+					<div class="feature-offer-kicker">Special Offer!</div>
+					<h3 class="feature-offer-title">Get up to <span class="highlight">20% OFF</span></h3>
+					<div class="feature-offer-text">on selected properties</div>
+					<a href="{{ route('main.properties') }}" class="feature-offer-btn">
+						<span>View All Deals</span>
+						<i class="bi bi-chevron-right"></i>
+					</a>
+				</div>
+			</div>
+			<div class="feature-offer-stats">
+				@foreach($offerStats as $stat)
+				<div class="feature-offer-stat">
+					<div class="feature-offer-icon">
+						<i class="{{ $stat['icon'] }}"></i>
+					</div>
+					<div class="feature-offer-value">{{ $stat['value'] }}</div>
+					<div class="feature-offer-label">{{ $stat['label'] }}</div>
+				</div>
+				@endforeach
+			</div>
+		</div>
+	</div>
+</section>
 <!-- /.block-feature-ten -->
 <!-- @if($testimonials->count() > 0) -->
 <!--
@@ -428,219 +1696,371 @@
 <!-- /.feedback-section-three -->
 <!-- @endif -->
 
-@if(count($districts) > 0)
-<!--
-		=====================================================
-			BLock Feature Three
-		=====================================================
-		-->
-<div class="block-feature-three bg-blue pt-150 xl-pt-120 pb-150 xl-pb-120 ">
-	<div class="container">
-		<div class="position-relative z-1">
-			<div class="title-one text-center mb-75 xl-mb-50 md-mb-30 wow fadeInUp">
-				<h3>{{ __('contents.findProperty') }} <span>{{ __('contents.pProperty') }} <img src="{{ asset('main/images/lazy.svg') }}" data-src="{{ asset('main/images/shape/title_shape_02.svg') }}" alt="" class="lazy-img"></span></h3>
-				<p class="fs-22">{{ __('contents.locationText') }}</p>
-			</div>
-			<!-- /.title-one -->
-
-			<div class="property-location-slider-ayan">
-				@foreach($districts as $d)
-				@php
-				$district = \App\Models\Province::where('code',$d)->first();
-				$district_prop = \App\Models\Property::where('province',$d)->get();
-				if(!empty($district->image)){
-				$image = $district->image;
-				}else{
-				$image = "default.png";
-				}
-				@endphp
-				<div class="item">
-					<div class="location-card-one position-relative z-1 d-flex align-items-end" style='background-image: url({{ asset("uploads/Province/$image") }}); background-position: center center;'>
-						<div class="content text-center w-100 tran3s">
-							<h5 class="text-white fw-normal">{{ $district->{'name_'.app()->getLocale() } }}</h5>
-							@if(count($district_prop) > 1)
-							<p class="text-white fw-light">{{ count($district_prop) }} Properties</p>
-							@else
-							<p class="text-white fw-light">{{ count($district_prop) }} Property </p>
-							@endif
-						</div>
-						<a href="{{ route('main.search-query',['province' => $d ]) }}" class="stretched-link"></a>
-					</div>
-					<!-- /.location-card-one -->
-				</div>
-				@endforeach
-			</div>
-			<ul class="slider-arrows slick-arrow-one d-flex justify-content-between style-none">
-				<li class="prev_a slick-arrow"><i class="fa-sharp fa-light fa-angle-left"></i></li>
-				<li class="next_a slick-arrow"><i class="fa-sharp fa-light fa-angle-right"></i></li>
-			</ul>
-		</div>
-	</div>
-</div>
-<!-- /.block-feature-three -->
-@endif
-
-
-<!--
-		=============================================
-			BLock Feature Ten
-		==============================================
-		-->
-<div class="block-feature-ten mt-80 xl-mt-160 lg-mt-120 md-mt-100">
+<section class="app-download-section">
 	<div class="container container-large">
-		<div class="row">
-			<div class="col-xxl-5 col-lg-6 ms-auto order-lg-last wow fadeInRight">
-				<div class="pt-40 xl-pt-20 pb-110 xl-pb-60">
-					<div class="title-one mb-45 lg-mb-20">
-						<h3>IT'S ALL ABOUT PROPERTY FOR RENT.</h3>
+		<div class="app-download-grid">
+			<div class="app-download-shell">
+				<div class="app-download-copy">
+					<div class="app-download-kicker">Download Our App</div>
+					<h3 class="app-download-title"><span class="line">Find Properties</span><span class="line">anytime, anywhere</span></h3>
+					<p class="app-download-text">Get the RentalX app and search on the go.</p>
+					<div class="app-download-badges">
+						<a href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer" class="app-download-badge">
+							<img src="{{ asset('uploads/media/apple.webp') }}" alt="Download on the App Store">
+						</a>
+						<a href="https://play.google.com/store/games?device=windows" target="_blank" rel="noopener noreferrer" class="app-download-badge">
+							<img src="{{ asset('uploads/media/android.png') }}" alt="Get it on Google Play">
+						</a>
 					</div>
-					<!-- /.title-one -->
-					<p class="fs-24 mb-45">A platform where agents or landlordscan upload properties, and where renters can find a place to rent.</p>
-					<div class="counter-wrapper pt-15 pe-xl-5">
-						<div class="row">
-							<div style="display:block; margin-top:10px;">
-								<div style="display:inline-block; width:150px;">
-									<a href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer">
-										<img height="50px" src="{{ asset('uploads/media/apple.webp') }}" />
-									</a>
-								</div>
-								<div style="display:inline-block; width:150px;">
-									<a href="https://play.google.com/store/games?device=windows" target="_blank" rel="noopener noreferrer">
-										<img height="50px" src="{{ asset('uploads/media/android.png') }}">
-									</a>
-								</div>
-							</div>
-						</div>
-					</div>
+				</div>
+				<div class="app-download-visual">
+					<img src="{{ $appPromoImage }}" alt="RentalX mobile app preview" class="app-download-phone">
 				</div>
 			</div>
-			<div class="col-lg-6">
-				<div class="media-gallery position-relative z-1 h-100 wow fadeInLeft">
-					<div class="bg" style="background-image: url('{{ asset("uploads/media/$settings->app_image") }}');">
+			<div class="app-feedback-card">
+				<div class="app-feedback-kicker">Client Feedback</div>
+				<div class="app-feedback-badge">
+					<div class="app-feedback-sticker">
+						<div class="app-feedback-sticker-main">
+							<h3 class="app-feedback-title">Don't<br><span class="accent">Trust Us,</span><br>Trust<br><span class="accent">Our Client.</span></h3>
+						</div>
+						<div class="app-feedback-review">
+							<div class="app-feedback-chip" aria-hidden="true"><i class="bi bi-hand-thumbs-up-fill"></i></div>
+							<div class="app-feedback-review-card">
+								<div class="app-feedback-stars" aria-hidden="true">★★★★★</div>
+								<div class="app-feedback-lines" aria-hidden="true">
+									<span></span>
+									<span></span>
+								</div>
+								<div class="app-feedback-people" aria-hidden="true">
+									<span class="app-feedback-person"></span>
+									<span class="app-feedback-person is-main"></span>
+									<span class="app-feedback-person"></span>
+								</div>
+							</div>
+							<div class="app-feedback-chip" aria-hidden="true"><i class="bi bi-emoji-smile-fill"></i></div>
+						</div>
+						<p class="app-feedback-note">Real people. Real feedback. Real results.</p>
 					</div>
 				</div>
-				<!-- /.media-gallery -->
 			</div>
 		</div>
 	</div>
-</div>
-
-<!-- /.block-feature-ten -->
-@if($testimonials->count() > 0)
-<!--
-		=====================================================
-			Feedback Section Three
-		=====================================================
-		-->
-<div class="feedback-section-three">
-	<div class="container">
-		<div class="bg-line position-relative z-1 pt-60  pb-40">
-			<div class="row gx-lg-0">
-				<div class="col-lg-5 col-md-8">
-					<div class="title-one">
-						<div class="upper-title color">CLIENT Feedback</div>
-						<h2 class="font-garamond text-blank fs-lg">Don’t Trust us, Trust Our <span class="color">Client.</span></h2>
+	<div class="app-download-newsletter-wrap">
+		<div class="container container-large">
+			<div class="app-download-newsletter" aria-label="Newsletter signup">
+				<div class="app-download-newsletter-copy">
+					<span class="app-download-newsletter-icon">
+						<i class="bi bi-envelope"></i>
+					</span>
+					<div>
+						<h4 class="app-download-newsletter-title">Subscribe to our newsletter</h4>
+						<p class="app-download-newsletter-text">Get the latest properties and update delivery to your inbox.</p>
 					</div>
-					<!-- /.title-one -->
 				</div>
-				{{-- ✅ TESTIMONIALS (Swiper + autoplay 3s + fade + clickable dots) --}}
-				<div class="col-lg-6 ms-auto">
-					<div class="feedback-bg-wrapper md-mt-60 position-relative z-1">
-						<div class="icon d-flex align-items-center justify-content-center rounded-circle">
-							<img src="{{ asset('main/images/lazy.svg') }}"
-								data-src="{{ asset('main/images/icon/icon_14.svg') }}"
-								alt=""
-								class="lazy-img">
-						</div>
-
-						<!-- ✅ Swiper -->
-						<div class="swiper feedbackSwiper">
-							<div class="swiper-wrapper">
-								@foreach($testimonials as $t)
-								<div class="swiper-slide">
-									<div class="feedback-block-three">
-										<blockquote>"{!! $t->description !!}"</blockquote>
-										<div class="d-flex justify-content-end align-items-center">
-											<div class="text-end pe-3 pe-lg-5">
-												<div class="name fs-22 text-blank mb-5">{{ $t->name }}</div>
-												<div class="fs-18 text-blank opacity-75">{{ $t->title }}</div>
-											</div>
-											<img src="{{ asset("uploads/media/$t->image") }}" alt="" class="avatar">
-										</div>
-									</div>
-								</div>
-								@endforeach
-							</div>
-						</div>
-
-						<!-- ✅ clickable dots -->
-						<div class="swiper-pagination feedback-pagination text-start"></div>
-
-						<div class="rating-box">
-							<img src="{{ asset('main/images/lazy.svg') }}"
-								data-src="{{ asset('main/images/shape/shape_25.svg') }}"
-								alt=""
-								class="lazy-img">
-							<div class="rate fw-500">5 /5 <br><span>Rating</span></div>
-						</div>
-					</div>
+				<div class="app-download-newsletter-form">
+					<input type="email" placeholder="Enter your email address" aria-label="Email address">
+					<button type="button">Subscribe</button>
 				</div>
 			</div>
-			<img src="{{ asset('main/images/lazy.svg') }}" data-src="{{ asset('main/images/shape/shape_26.svg') }}" alt="" class="lazy-img shapes shape_01">
-			<img src="{{ asset('main/images/lazy.svg') }}" data-src="{{ asset('main/images/shape/shape_27.svg') }}" alt="" class="lazy-img shapes shape_02" id="star">
 		</div>
 	</div>
-</div>
-<!-- /.feedback-section-three -->
-@endif
+</section>
 
 @endsection
 @section('script')
 <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
 <script>
 	document.addEventListener('DOMContentLoaded', function() {
-		new Swiper('.typesSwiper', {
-			loop: true,
-			spaceBetween: 25,
+		const bannerElement = document.getElementById('homeFlowBanner');
+		const bannerShell = document.getElementById('homeFlowShell');
+		const bannerContents = Array.from(document.querySelectorAll('[data-banner-content]'));
+		const searchForm = document.getElementById('home-flow-search-form');
+		const listingModeInput = document.getElementById('listing-mode');
+		const typeSelect = document.getElementById('home-flow-type');
+		const typeOptionsByMode = @json($homeFlowTypeOptions);
+
+		function renderTypeOptions(mode) {
+			if (!typeSelect) {
+				return;
+			}
+
+			const optionSet = typeOptionsByMode[mode] || [];
+			typeSelect.innerHTML = '<option value="">Any Type</option>';
+
+			optionSet.forEach(function(option) {
+				const optionElement = document.createElement('option');
+				optionElement.value = option.id;
+				optionElement.textContent = option.label;
+				typeSelect.appendChild(optionElement);
+			});
+		}
+
+		function syncBannerContent(activeIndex) {
+			bannerContents.forEach(function(content) {
+				content.classList.toggle('is-visible', Number(content.dataset.bannerContent) === activeIndex);
+			});
+		}
+
+		function revealBanner() {
+			if (bannerShell) {
+				window.setTimeout(function() {
+					bannerShell.classList.add('is-ready');
+				}, 450);
+			}
+		}
+
+		if (bannerElement) {
+			const bannerImages = Array.from(bannerElement.querySelectorAll('.home-flow-bg-image'));
+			const bannerAutoplayDelay = 6500;
+			const bannerTransitionSpeed = 1400;
+			let loadedImages = 0;
+			let bannerShown = false;
+			let bannerLastAdvanceAt = Date.now();
+			let bannerAutoplayGuard = null;
+
+			function touchBannerAdvance() {
+				bannerLastAdvanceAt = Date.now();
+			}
+
+			function markImageLoaded() {
+				loadedImages += 1;
+				if (!bannerShown && loadedImages >= Math.min(2, bannerImages.length)) {
+					bannerShown = true;
+					revealBanner();
+				}
+			}
+
+			bannerImages.forEach(function(image) {
+				if (image.complete) {
+					markImageLoaded();
+					return;
+				}
+
+				image.addEventListener('load', markImageLoaded, {
+					once: true
+				});
+				image.addEventListener('error', markImageLoaded, {
+					once: true
+				});
+			});
+
+			if (!bannerImages.length) {
+				revealBanner();
+			}
+
+			window.setTimeout(function() {
+				if (!bannerShown) {
+					bannerShown = true;
+					revealBanner();
+				}
+			}, 1800);
+
+			const bannerSwiper = new Swiper(bannerElement, {
+				loop: true,
+				loopedSlides: bannerImages.length || 5,
+				loopAdditionalSlides: bannerImages.length || 5,
+				slidesPerView: 1,
+				speed: bannerTransitionSpeed,
+				allowTouchMove: true,
+				preloadImages: true,
+				watchSlidesProgress: true,
+				observer: true,
+				observeParents: true,
+				updateOnWindowResize: true,
+				autoplay: {
+					delay: bannerAutoplayDelay,
+					disableOnInteraction: false,
+					pauseOnMouseEnter: false,
+					waitForTransition: false
+				},
+				pagination: {
+					el: '.home-flow-pagination',
+					clickable: true
+				},
+				on: {
+					init: function(swiper) {
+						touchBannerAdvance();
+						syncBannerContent(swiper.realIndex);
+						if (swiper.autoplay && !swiper.autoplay.running) {
+							swiper.autoplay.start();
+						}
+					},
+					slideChangeTransitionStart: function(swiper) {
+						touchBannerAdvance();
+						if (swiper.autoplay && !swiper.autoplay.running) {
+							swiper.autoplay.start();
+						}
+					},
+					slideChangeTransitionEnd: function(swiper) {
+						touchBannerAdvance();
+						if (swiper.autoplay && !swiper.autoplay.running) {
+							swiper.autoplay.start();
+						}
+						syncBannerContent(swiper.realIndex);
+					}
+				}
+			});
+
+			function keepBannerAutoplayAlive() {
+				if (!bannerSwiper || bannerSwiper.destroyed) {
+					return;
+				}
+
+				if (document.hidden) {
+					return;
+				}
+
+				if (bannerSwiper.autoplay && !bannerSwiper.autoplay.running) {
+					bannerSwiper.autoplay.start();
+				}
+
+				if (Date.now() - bannerLastAdvanceAt > (bannerAutoplayDelay + bannerTransitionSpeed + 1800)) {
+					touchBannerAdvance();
+					bannerSwiper.slideNext();
+				}
+			}
+
+			document.addEventListener('visibilitychange', function() {
+				if (document.hidden) {
+					return;
+				}
+
+				window.setTimeout(keepBannerAutoplayAlive, 200);
+			});
+
+			window.addEventListener('focus', function() {
+				window.setTimeout(keepBannerAutoplayAlive, 200);
+			});
+
+			window.addEventListener('pageshow', function() {
+				window.setTimeout(keepBannerAutoplayAlive, 200);
+			});
+
+			bannerElement.addEventListener('mouseleave', function() {
+				window.setTimeout(keepBannerAutoplayAlive, 100);
+			});
+
+			bannerAutoplayGuard = window.setInterval(keepBannerAutoplayAlive, 2500);
+			touchBannerAdvance();
+		}
+
+		document.querySelectorAll('.search-mode-btn').forEach(function(button) {
+			button.addEventListener('click', function() {
+				document.querySelectorAll('.search-mode-btn').forEach(function(item) {
+					item.classList.remove('active');
+				});
+
+				button.classList.add('active');
+
+				if (listingModeInput) {
+					listingModeInput.value = button.dataset.mode || 'buy';
+				}
+
+				if (searchForm && button.dataset.action) {
+					searchForm.setAttribute('action', button.dataset.action);
+				}
+
+				renderTypeOptions(button.dataset.mode || 'buy');
+			});
+		});
+
+		renderTypeOptions('buy');
+
+		new Swiper('.popularLocationSwiper', {
+			slidesPerView: 1.35,
+			spaceBetween: 20,
+			speed: 700,
+			grabCursor: true,
+			allowTouchMove: true,
+			simulateTouch: true,
+			watchOverflow: true,
+			freeMode: {
+				enabled: true,
+				sticky: false,
+				momentum: true,
+				momentumRatio: 0.8,
+				momentumVelocityRatio: 0.8,
+			},
+			mousewheel: {
+				forceToAxis: true,
+				sensitivity: 0.55,
+				releaseOnEdges: true,
+			},
+			keyboard: {
+				enabled: true,
+			},
 			navigation: {
-				nextEl: '.types-next',
-				prevEl: '.types-prev',
+				nextEl: '.popular-location-next',
+				prevEl: '.popular-location-prev',
 			},
 			breakpoints: {
-				0: {
-					slidesPerView: 1
-				},
 				576: {
-					slidesPerView: 1
+					slidesPerView: 2.2,
+					spaceBetween: 20
 				},
 				768: {
-					slidesPerView: 2
+					slidesPerView: 3.25,
+					spaceBetween: 22
 				},
 				992: {
-					slidesPerView: 3
+					slidesPerView: 4.35,
+					spaceBetween: 24
+				},
+				1400: {
+					slidesPerView: 5.45,
+					spaceBetween: 24
+				},
+			}
+		});
+
+		new Swiper('.featureVillaSwiper', {
+			slidesPerView: 1.35,
+			spaceBetween: 20,
+			speed: 700,
+			grabCursor: true,
+			allowTouchMove: true,
+			simulateTouch: true,
+			watchOverflow: true,
+			freeMode: {
+				enabled: true,
+				sticky: false,
+				momentum: true,
+				momentumRatio: 0.8,
+				momentumVelocityRatio: 0.8,
+			},
+			mousewheel: {
+				forceToAxis: true,
+				sensitivity: 0.55,
+				releaseOnEdges: true,
+			},
+			keyboard: {
+				enabled: true,
+			},
+			navigation: {
+				nextEl: '.feature-villa-next',
+				prevEl: '.feature-villa-prev',
+			},
+			breakpoints: {
+				576: {
+					slidesPerView: 2.2,
+					spaceBetween: 20
+				},
+				768: {
+					slidesPerView: 3.25,
+					spaceBetween: 22
+				},
+				992: {
+					slidesPerView: 4.35,
+					spaceBetween: 24
+				},
+				1400: {
+					slidesPerView: 5.45,
+					spaceBetween: 24
 				},
 			}
 		});
 	});
-</script>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        new Swiper('.agentSwiper', {
-            loop: true,
-            spaceBetween: 30,
-            // បន្ថែមបន្ទាត់ខាងក្រោមនេះ
-            pagination: false,
-            navigation: {
-                nextEl: '.agent-next',
-                prevEl: '.agent-prev',
-            },
-            breakpoints: {
-                0: { slidesPerView: 1 },
-                992: { slidesPerView: 3 },
-            }
-        });
-    });
 </script>
 
 <!-- add animation -->
@@ -669,77 +2089,22 @@
 		});
 	});
 </script>
-
-
-
-
 <script>
 	const suggestions = <?= json_encode($districts_name); ?>;
 	$(document).ready(function() {
-		$("#search-input").autocomplete({
-			source: function(request, response) {
-				const results = $.ui.autocomplete.filter(suggestions, request.term);
-				response(results.slice(0, 8));
-			},
-			minLength: 1,
-			select: function(event, ui) {
-				// Set the selected value
-				$('#search-input').val(ui.item.value);
-				// Automatically submit the form
-				$('#search-form').submit();
-			}
-		});
-	});
-</script>
-<script type="text/javascript">
-	document.addEventListener('DOMContentLoaded', function() {
-		const swiper = new Swiper('.mySwiper', {
-			slidesPerView: 1,
-			spaceBetween: 20,
-			loop: true,
-			autoplay: {
-				delay: 5000,
-				disableOnInteraction: false,
-			},
-			pagination: {
-				el: '.swiper-pagination',
-				clickable: true,
-			},
-		});
-	});
-
-	const suggestions = <?= json_encode($districts_name); ?>;
-	$(document).ready(function() {
-		$("#search-input").autocomplete({
-			source: function(request, response) {
-				const results = $.ui.autocomplete.filter(suggestions, request.term);
-				response(results.slice(0, 8));
-			},
-			minLength: 1,
-			select: function(event, ui) {
-				// Set the selected value
-				$('#search-input').val(ui.item.value);
-				// Automatically submit the form
-				$('#search-form').submit();
-			}
-		});
-	});
-</script>
-<script type="text/javascript">
-	document.addEventListener('DOMContentLoaded', function() {
-		const swiper = new Swiper('.mySwiper', {
-			slidesPerView: 1,
-			spaceBetween: 20,
-			loop: true,
-			autoplay: {
-				delay: 5000,
-				disableOnInteraction: false,
-			},
-			pagination: {
-				el: '.swiper-pagination',
-				clickable: true,
-			},
-		});
+		if ($("#search-input").length) {
+			$("#search-input").autocomplete({
+				source: function(request, response) {
+					const results = $.ui.autocomplete.filter(suggestions, request.term);
+					response(results.slice(0, 8));
+				},
+				minLength: 1,
+				select: function(event, ui) {
+					$('#search-input').val(ui.item.value);
+					$('#search-form').submit();
+				}
+			});
+		}
 	});
 </script>
 @endsection

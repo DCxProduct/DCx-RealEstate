@@ -35,6 +35,7 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" />
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.2/dist/sweetalert2.min.css">
 	<link href="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap-switch-button@1.1.0/css/bootstrap-switch-button.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" integrity="sha512-nMNlpuaDPrqlEls3IX/Q56H36qvBASwb3ipuo3MxeWbsQB1881ox0cRv7UPTgBlriqoynt35KjEwgGUeUXIPnw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.min.css" integrity="sha512-f0tzWhCwVFS3WeYaofoLWkTP62ObhewQ1EZn65oSYDZUg1+CyywGKkWzm8BxaJj5HGKI72PnMH9jYyIFz+GH7g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/25.3.2/build/css/intlTelInput.min.css" integrity="sha512-X3pJz9m4oT4uHCYS6UjxVdWk1yxSJJIJOJMIkf7TjPpb1BzugjiFyHu7WsXQvMMMZTnGUA9Q/GyxxCWNDZpdHA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -46,10 +47,6 @@
 	<script src="{{ asset('main/vendor/jquery.min.js') }}"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 	<style type="text/css">
-		nav.navbar.navbar-expand-lg.p0.order-lg-2 {
-			margin-left: -10px !important;
-		}
-
 		.skiptranslate {
 			display: none !important;
 		}
@@ -66,6 +63,765 @@
 		}
 
 		@endif
+
+		.custom-site-header {
+			background: #ffffff;
+			border-top: 2px solid #9ed6d9;
+			box-shadow: none;
+		}
+
+		.custom-site-header-outer {
+			width: 100%;
+			padding: 0;
+		}
+
+		.custom-site-header.fixed {
+			background: #ffffff;
+			box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+		}
+
+		.custom-site-header-shell {
+			background: linear-gradient(90deg, #f5f6f8 0%, #d9dee6 48%, #eef1f5 100%);
+			border: 1px solid #d3d9e2;
+			border-radius: 0;
+			padding: 8px 22px;
+			box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+			overflow: visible;
+		}
+
+		.custom-site-header .dropdown-menu {
+			z-index: 1200;
+		}
+
+		.custom-site-header .other-rental-menu {
+			min-width: 240px;
+			border: 1px solid #e4e8ef;
+			border-radius: 0;
+			padding: 12px 0;
+			box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+			background: #ffffff;
+		}
+
+		.custom-site-header .other-rental-menu .dropdown-item {
+			padding: 10px 20px;
+			font-size: 13px;
+			font-weight: 500;
+			color: #243447;
+		}
+
+		.custom-site-header .other-rental-menu .dropdown-item:hover,
+		.custom-site-header .other-rental-menu .dropdown-item:focus {
+			background: #f3f7fc;
+			color: #114f8e;
+		}
+
+		.custom-site-header .other-rental-menu.mega-menu {
+			min-width: min(1180px, calc(100vw - 20px));
+			padding: 18px 22px 16px;
+			border-radius: 0;
+		}
+
+		.custom-site-header .other-rental-mega-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1.24fr) minmax(0, 1.24fr) minmax(220px, 0.78fr);
+			gap: 0;
+			align-items: start;
+		}
+
+		.custom-site-header .other-rental-mega-col {
+			padding: 0 22px 0 0;
+			min-height: 118px;
+		}
+
+		.custom-site-header .other-rental-mega-col + .other-rental-mega-col {
+			position: relative;
+			padding-left: 24px;
+			border-left: 0;
+		}
+
+		.custom-site-header .other-rental-mega-col + .other-rental-mega-col::before {
+			content: "";
+			position: absolute;
+			left: 0;
+			top: 8px;
+			bottom: 8px;
+			width: 1px;
+			background: #d7dde7;
+		}
+
+		.custom-site-header .other-rental-mega-title {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			margin: 0 0 12px;
+			font-size: 14px;
+			font-weight: 600;
+			line-height: 1.2;
+			color: #1d2736;
+		}
+
+		.custom-site-header .other-rental-mega-title i {
+			font-size: 10px;
+		}
+
+		.custom-site-header .other-rental-link-grid {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 6px 28px;
+		}
+
+		.custom-site-header .other-rental-link-columns {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0 34px;
+			align-items: start;
+		}
+
+		.custom-site-header .other-rental-link-list {
+			display: grid;
+			gap: 8px;
+		}
+
+		.custom-site-header .other-rental-link {
+			display: inline-flex;
+			align-items: center;
+			width: 100%;
+			font-size: 13px;
+			line-height: 1.3;
+			font-weight: 500;
+			color: #2e3c50;
+			transition: color 0.2s ease, transform 0.2s ease;
+		}
+
+		.custom-site-header .other-rental-link:hover {
+			color: #114f8e;
+			transform: translateX(2px);
+		}
+
+		.custom-site-header .other-rental-contact {
+			display: grid;
+			gap: 10px;
+		}
+
+		.custom-site-header .other-rental-contact-item {
+			display: inline-flex;
+			align-items: flex-start;
+			gap: 8px;
+			font-size: 13px;
+			line-height: 1.4;
+			color: #2e3c50;
+		}
+
+		.custom-site-header .other-rental-contact-item.is-plain {
+			gap: 0;
+		}
+
+		.custom-site-header .other-rental-contact-item i {
+			font-size: 13px;
+			line-height: 1.5;
+			color: #1d2736;
+			margin-top: 1px;
+		}
+
+		.custom-site-header .navbar {
+			padding-top: 2px;
+			padding-bottom: 2px;
+		}
+
+		.custom-site-header .navbar-brand {
+			margin-right: 10px;
+			padding: 0;
+		}
+
+		.custom-site-header .site-header-logo {
+			height: 56px;
+			width: auto;
+			max-width: 180px;
+			max-height: none;
+			object-fit: contain;
+			display: block;
+		}
+
+		.custom-site-header .navbar-collapse {
+			align-items: center;
+		}
+
+		.custom-site-header .custom-nav-links {
+			gap: 12px;
+		}
+
+		.custom-site-header .nav-item {
+			margin: 0;
+		}
+
+		.custom-site-header .nav-item .nav-link {
+			margin: 0;
+			padding: 10px 10px;
+			font-size: 16px;
+			font-weight: 600;
+			color: #101828;
+			white-space: nowrap;
+		}
+
+		@if(session('locale', app()->getLocale()) === 'en')
+		body,
+		.custom-site-header .nav-item .nav-link,
+		.custom-site-header .dropdown-menu .dropdown-item,
+		.custom-language-dropdown .language-label,
+		.custom-language-dropdown .custom-language-trigger,
+		.custom-language-dropdown .language-option-btn {
+			font-family: "Roboto", sans-serif;
+			font-optical-sizing: auto;
+			font-style: normal;
+			font-variation-settings: "wdth" 100;
+			letter-spacing: 0.01em;
+		}
+
+		.custom-site-header .nav-item .nav-link {
+			font-size: 16px;
+			font-weight: 600;
+		}
+		@endif
+
+		.custom-site-header .nav-item .nav-link:hover,
+		.custom-site-header .nav-item .nav-link.active {
+			color: #114f8e;
+		}
+
+		.custom-site-header .dropdown-toggle::after {
+			margin-left: 6px;
+		}
+
+		.custom-site-header .other-rental-trigger {
+			display: flex;
+			align-items: center;
+		}
+
+		.custom-site-header .other-rental-page-link {
+			padding-right: 4px;
+		}
+
+		.custom-site-header .other-rental-toggle {
+			border: 0;
+			background: transparent;
+			padding-left: 4px;
+			padding-right: 0;
+			min-width: auto;
+			box-shadow: none;
+		}
+
+		.custom-site-header .other-rental-toggle:focus {
+			box-shadow: none;
+		}
+
+		.custom-site-header .other-rental-toggle::after {
+			margin-left: 0;
+		}
+
+		.custom-header-actions {
+			gap: 10px;
+		}
+
+		.custom-header-btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			min-height: 38px;
+			padding: 8px 16px;
+			border-radius: 6px;
+			font-size: 16px;
+			font-weight: 600;
+			line-height: 1;
+			transition: all 0.2s ease;
+		}
+
+		.custom-language-btn {
+			border: 1px solid transparent;
+			background: transparent;
+			color: #1d4f91;
+		}
+
+		.custom-language-btn:hover,
+		.custom-language-btn:focus,
+		.custom-language-btn:active {
+			border-color: transparent !important;
+			background: transparent !important;
+			color: #114f8e !important;
+		}
+
+		.custom-login-btn {
+			border: 1px solid #9fb2cf;
+			background: #ffffff;
+			color: #175f7a;
+			gap: 10px;
+			font-family: "Roboto", sans-serif;
+			font-optical-sizing: auto;
+			font-style: normal;
+			font-variation-settings: "wdth" 100;
+		}
+
+		.custom-login-btn:hover,
+		.custom-login-btn:focus,
+		.custom-login-btn:active {
+			background: #f5f9ff !important;
+			color: #114f8e !important;
+			border-color: #7d98bf !important;
+		}
+
+		.custom-login-btn i {
+			font-size: 17px;
+			line-height: 1;
+		}
+
+		.custom-post-btn {
+			border: 1px solid #1d6f86;
+			background: #1d6f86;
+			color: #ffffff;
+			font-family: "Roboto", sans-serif;
+			font-optical-sizing: auto;
+			font-style: normal;
+			font-variation-settings: "wdth" 100;
+			gap: 8px;
+		}
+
+		.custom-post-btn:hover,
+		.custom-post-btn:focus,
+		.custom-post-btn:active {
+			border-color: #15586a !important;
+			background: #15586a !important;
+			color: #ffffff !important;
+		}
+
+		.custom-post-btn i {
+			font-size: 17px;
+			line-height: 1;
+		}
+
+		.custom-language-switch {
+			display: inline-flex;
+			align-items: center;
+			gap: 0;
+			padding: 0;
+			border: 0;
+			background: transparent;
+			border-radius: 0;
+		}
+
+		.custom-language-switch.mobile-switch {
+			width: fit-content;
+		}
+
+		.custom-language-switch .language-option-form {
+			margin: 0;
+		}
+
+		.custom-language-switch .language-flag {
+			width: 46px;
+			height: 30px;
+			border-radius: 0;
+			object-fit: contain;
+			background: transparent;
+			flex-shrink: 0;
+			display: block;
+			box-shadow: none;
+		}
+
+		.custom-language-switch .language-label {
+			display: none;
+		}
+
+		.custom-language-switch .language-switch-btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0;
+			border: 0;
+			background: transparent;
+			color: #35527a;
+			padding: 0;
+			border-radius: 0;
+			line-height: 1;
+			transition: 0.2s ease;
+		}
+
+		.custom-language-switch .language-switch-btn:hover,
+		.custom-language-switch .language-switch-btn:focus {
+			background: transparent;
+			transform: translateY(-1px);
+		}
+
+		.custom-language-switch .language-switch-btn.is-active {
+			background: transparent;
+			box-shadow: none;
+		}
+
+		.custom-header-desktop {
+			gap: 18px;
+		}
+
+		.custom-site-header .navbar-nav.me-auto {
+			margin-right: 85px;
+		}
+
+		.custom-mobile-actions {
+			padding-top: 18px;
+			margin-top: 18px;
+			border-top: 1px solid #dbe2ea;
+		}
+
+		.custom-mobile-actions .custom-header-btn {
+			width: 100%;
+		}
+
+		.custom-site-footer {
+			position: relative;
+			background: linear-gradient(180deg, #156f9f 0%, #116893 100%);
+			color: rgba(255, 255, 255, 0.9);
+			margin-top: 0;
+			padding-top: 0;
+			overflow: hidden;
+		}
+
+		.custom-site-footer .container.container-large {
+			max-width: none;
+			position: relative;
+			z-index: 2;
+			padding-left: 36px;
+			padding-right: 36px;
+		}
+
+		.custom-site-footer .footer-top {
+			display: grid;
+			grid-template-columns: minmax(250px, 1.15fr) minmax(150px, 0.72fr) minmax(150px, 0.72fr) minmax(250px, 0.95fr);
+			gap: 28px 52px;
+			align-items: start;
+			padding-top: 16px;
+			padding-bottom: 0;
+		}
+
+		.custom-site-footer .footer-brand {
+			max-width: 360px;
+			justify-self: start;
+		}
+
+		.custom-site-footer .footer-brand-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 12px;
+			margin-bottom: 12px;
+		}
+
+		.custom-site-footer .footer-brand-logo-wrap {
+			width: 70px;
+			height: 70px;
+			border-radius: 50%;
+			background: rgba(255, 255, 255, 0.05);
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.2);
+			overflow: hidden;
+			flex-shrink: 0;
+		}
+
+		.custom-site-footer .footer-brand-logo {
+			width: 58px;
+			height: 58px;
+			object-fit: contain;
+			display: block;
+		}
+
+		.custom-site-footer .footer-brand-name {
+			font-size: 28px;
+			line-height: 1;
+			font-weight: 500;
+			font-family: Georgia, "Times New Roman", serif;
+			color: #ffffff;
+		}
+
+		.custom-site-footer .footer-brand-text {
+			margin: 0 0 14px;
+			font-size: 14px;
+			line-height: 1.55;
+			color: rgba(255, 255, 255, 0.86);
+		}
+
+		.custom-site-footer .footer-socials {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+
+		.custom-site-footer .footer-socials a {
+			width: 30px;
+			height: 30px;
+			border-radius: 50%;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			border: 1px solid rgba(255, 255, 255, 0.18);
+			color: rgba(255, 255, 255, 0.48);
+			background: transparent;
+			transition: 0.2s ease;
+			font-size: 15px;
+		}
+
+		.custom-site-footer .footer-socials a:hover {
+			color: #ffffff;
+			border-color: rgba(255, 255, 255, 0.36);
+			background: rgba(255, 255, 255, 0.08);
+		}
+
+		.custom-site-footer .footer-title {
+			margin: 0 0 10px;
+			font-size: 16px;
+			line-height: 1.2;
+			font-weight: 700;
+			color: #ffffff;
+		}
+
+		.custom-site-footer .footer-links,
+		.custom-site-footer .footer-contact-list {
+			display: grid;
+			gap: 4px;
+			margin: 0;
+		}
+
+		.custom-site-footer .footer-links a,
+		.custom-site-footer .footer-contact-item,
+		.custom-site-footer .footer-contact-item a {
+			font-size: 14px;
+			line-height: 1.5;
+			color: rgba(255, 255, 255, 0.87);
+			transition: 0.2s ease;
+		}
+
+		.custom-site-footer .footer-links a:hover,
+		.custom-site-footer .footer-contact-item a:hover {
+			color: #ffffff;
+			transform: translateX(2px);
+		}
+
+		.custom-site-footer .footer-contact-item {
+			display: flex;
+			align-items: flex-start;
+			gap: 8px;
+			max-width: 240px;
+		}
+
+		.custom-site-footer .footer-contact-item i {
+			font-size: 13px;
+			line-height: 1.5;
+			color: #ffffff;
+			width: 14px;
+			flex-shrink: 0;
+			margin-top: 1px;
+		}
+
+		.custom-site-footer .footer-skyline {
+			position: relative;
+			height: 158px;
+			padding-top: 0;
+			padding-left: 4px;
+			padding-right: 4px;
+			overflow: hidden;
+			display: flex;
+			align-items: flex-end;
+			justify-content: center;
+		}
+
+		.custom-site-footer .footer-skyline img {
+			display: block;
+			width: min(100%, 1280px);
+			height: auto;
+			margin: 0;
+			filter: brightness(0) invert(1);
+			transform: translateY(18px);
+		}
+
+		.custom-site-footer .footer-bottom {
+			position: relative;
+			z-index: 2;
+			margin-top: 0;
+			padding: 10px 0 12px;
+			border-top: 1px solid rgba(255, 255, 255, 0.4);
+			text-align: center;
+		}
+
+		.custom-site-footer .footer-bottom p {
+			margin: 0;
+			font-size: 12px;
+			line-height: 1.4;
+			font-weight: 600;
+			color: rgba(255, 255, 255, 0.94);
+		}
+
+		@media (max-width: 991.98px) {
+			.custom-site-header-shell {
+				border-radius: 0;
+				padding: 8px 14px;
+			}
+
+			.custom-site-header .navbar {
+				padding-top: 14px;
+				padding-bottom: 14px;
+			}
+
+			.custom-site-header .navbar-brand {
+				margin-right: 0;
+			}
+
+			.custom-site-header .site-header-logo {
+				height: 48px;
+				width: auto;
+				max-width: 150px;
+				max-height: none;
+			}
+
+			.custom-site-header .nav-item .nav-link {
+				padding: 12px 0;
+			}
+
+			.custom-site-header .other-rental-trigger {
+				display: inline-flex;
+			}
+
+			.custom-site-header .other-rental-page-link,
+			.custom-site-header .other-rental-toggle {
+				padding-top: 12px;
+				padding-bottom: 12px;
+			}
+
+			.custom-site-header .other-rental-menu.mega-menu {
+				min-width: 240px;
+				padding: 12px 0;
+				border-radius: 16px;
+			}
+
+			.custom-site-header .other-rental-mega-grid {
+				display: block;
+			}
+
+			.custom-site-header .other-rental-mega-col,
+			.custom-site-header .other-rental-mega-col + .other-rental-mega-col {
+				padding: 0;
+				border-left: 0;
+				min-height: 0;
+			}
+
+			.custom-site-header .other-rental-mega-col + .other-rental-mega-col {
+				margin-top: 14px;
+				padding-top: 14px;
+				border-top: 1px solid #e1e7ef;
+			}
+
+			.custom-site-header .other-rental-mega-title {
+				padding: 0 20px;
+				margin-bottom: 10px;
+			}
+
+			.custom-site-header .other-rental-link-grid {
+				grid-template-columns: 1fr;
+				gap: 0;
+			}
+
+			.custom-site-header .other-rental-link-columns {
+				grid-template-columns: 1fr;
+				gap: 0;
+			}
+
+			.custom-site-header .other-rental-link {
+				padding: 10px 20px;
+			}
+
+			.custom-site-header .custom-nav-links {
+				padding-top: 14px;
+			}
+
+			.custom-site-header .navbar-nav.me-auto {
+				margin-left: 0;
+			}
+
+			.custom-language-switch .language-switch-btn {
+				padding: 3px;
+			}
+
+			.custom-site-footer {
+				padding-top: 0;
+			}
+
+			.custom-site-footer .footer-top {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 24px 24px;
+				padding-top: 14px;
+			}
+
+			.custom-site-footer .footer-brand {
+				max-width: none;
+				grid-column: 1 / -1;
+			}
+
+			.custom-site-footer .footer-skyline img {
+				width: min(100%, 1080px);
+			}
+		}
+
+		@media (max-width: 767.98px) {
+			.custom-site-footer .container.container-large {
+				padding-left: 18px;
+				padding-right: 18px;
+			}
+
+			.custom-site-footer .footer-top {
+				grid-template-columns: 1fr;
+				gap: 20px;
+				padding-top: 12px;
+				padding-bottom: 8px;
+			}
+
+			.custom-site-footer .footer-brand-link {
+				margin-bottom: 10px;
+			}
+
+			.custom-site-footer .footer-brand-name {
+				font-size: 24px;
+			}
+
+			.custom-site-footer .footer-brand-logo-wrap {
+				width: 62px;
+				height: 62px;
+			}
+
+			.custom-site-footer .footer-brand-logo {
+				width: 52px;
+				height: 52px;
+			}
+
+			.custom-site-footer .footer-brand-text,
+			.custom-site-footer .footer-links a,
+			.custom-site-footer .footer-contact-item,
+			.custom-site-footer .footer-contact-item a {
+				font-size: 14px;
+			}
+
+			.custom-site-footer .footer-skyline {
+				height: 86px;
+				padding-left: 8px;
+				padding-right: 8px;
+			}
+
+			.custom-site-footer .footer-skyline img {
+				width: 100%;
+				transform: translateY(8px);
+			}
+
+			.custom-site-footer .footer-bottom {
+				margin-top: 0;
+				padding-top: 6px;
+			}
+		}
 	</style>
 </head>
 
@@ -98,13 +854,19 @@
 		</div>
 
 
-		<header class="theme-main-menu menu-overlay menu-style-one sticky-menu">
-			<div class="container container-large">
+		<header class="theme-main-menu menu-overlay menu-style-one sticky-menu custom-site-header">
+			<div class="container-fluid custom-site-header-outer">
+				<div class="custom-site-header-shell">
 				<nav class="navbar navbar-expand-lg py-2">
 
 					{{-- LOGO --}}
+					@php
+						$headerLogoPath = !empty($settings->header_logo)
+							? asset('uploads/media/'.$settings->header_logo)
+							: asset('main/images/logo/logo_01.svg');
+					@endphp
 					<a href="{{ route('main.home') }}" class="navbar-brand d-flex align-items-center">
-						<img src="{{ asset("uploads/media/$settings->header_logo") }}" alt="Logo" style="max-height:48px;">
+						<img src="{{ $headerLogoPath }}" alt="{{ config('app.name') }}" class="site-header-logo">
 					</a>
 
 					{{-- TOGGLER --}}
@@ -116,75 +878,167 @@
 
 					@php
 					$oRental_types = \App\Models\Rental_Type::where('in_menu','yes')->get();
+					$menuRentalLocations = collect([
+						['label' => 'Phnom Penh', 'keyword' => 'Phnom Penh'],
+						['label' => 'Sihanoukville', 'keyword' => 'Sihanoukville'],
+						['label' => 'Battambong', 'keyword' => 'Battambang'],
+						['label' => 'Sieam Reap', 'keyword' => 'Siem Reap'],
+						['label' => 'Kompong Thom', 'keyword' => 'Kampong Thom'],
+						['label' => 'Kompong cham', 'keyword' => 'Kampong Cham'],
+						['label' => 'Kompong chnag', 'keyword' => 'Kampong Chhnang'],
+						['label' => 'Kosh Kong', 'keyword' => 'Koh Kong'],
+						['label' => 'Kom Pot', 'keyword' => 'Kampot'],
+						['label' => 'Kept', 'keyword' => 'Kep'],
+					]);
+					$menuRentalTypeColumns = $oRental_types->values()->chunk((int) ceil(max($oRental_types->count(), 1) / 2));
+					$menuLocationColumns = $menuRentalLocations->values()->chunk((int) ceil(max($menuRentalLocations->count(), 1) / 2));
+					$footerWhatsappMenu = trim($settings->whatsapp_link ?? '');
+					$menuPhoneLabel = '';
+					if ($footerWhatsappMenu !== '' && preg_match('/(\+?\d[\d\s\-()]{6,}\d)/', $footerWhatsappMenu, $menuPhoneMatch)) {
+						$menuPhoneLabel = trim($menuPhoneMatch[1]);
+					}
+					$currentLocale = session('locale', app()->getLocale());
+					$currentLocale = in_array($currentLocale, ['en', 'km']) ? $currentLocale : 'en';
+					$nextLocale = $currentLocale === 'en' ? 'km' : 'en';
+					$languageOptions = [
+						'en' => [
+							'label' => 'English',
+							'flag' => asset('main/images/flags/english.png'),
+						],
+						'km' => [
+							'label' => 'Khmer',
+							'flag' => asset('main/images/flags/khmer.png'),
+						],
+					];
 					@endphp
 
 					<div class="collapse navbar-collapse" id="navbarNav">
 
 						{{-- MAIN MENU (LEFT) --}}
-						<ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center">
+						<ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center custom-nav-links">
 							<li class="nav-item">
-								<a class="nav-link" href="{{ route('main.properties') }}">{{ __('contents.findRental') }}</a>
+								<a class="nav-link" href="{{ route('main.home') }}">Home</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="{{ route('main.properties') }}">{{ __('contents.forAgent') }}</a>
-							</li>
-							<li class="nav-item">
-								<a class="nav-link" href="{{ route('main.properties') }}">{{ __('contents.forRenter') }}</a>
+								<a class="nav-link" href="{{ route('main.properties') }}">Properties rental</a>
 							</li>
 
 							@if($oRental_types->count() > 0)
 							<li class="nav-item dropdown">
-								<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-									data-bs-auto-close="outside" aria-expanded="false">
-									{{ __('contents.otherRentals') }}
-								</a>
-								<ul class="dropdown-menu">
-									<li>
+								<div class="other-rental-trigger">
+									<a class="nav-link other-rental-page-link" href="{{ route('main.rentals') }}">
+										Other Rental
+									</a>
+									<button class="nav-link dropdown-toggle other-rental-toggle" type="button" data-bs-toggle="dropdown"
+										data-bs-auto-close="outside" aria-expanded="false" aria-label="Open Other Rental menu">
+									</button>
+								</div>
+								<div class="dropdown-menu other-rental-menu mega-menu">
+									<div class="d-none d-lg-block">
+										<div class="other-rental-mega-grid">
+											<div class="other-rental-mega-col">
+												<a href="{{ route('main.rentals') }}" class="other-rental-mega-title">
+													<span>{{ __('contents.allOtherRentals') }}</span>
+													<i class="bi bi-chevron-right"></i>
+												</a>
+												<div class="other-rental-link-columns">
+													@foreach($menuRentalTypeColumns as $typeColumn)
+													<div class="other-rental-link-list">
+														@foreach($typeColumn as $t)
+														<a href="{{ route('main.search-rental',['type' => $t->id ]) }}" class="other-rental-link">
+															{{ $t->{'title_'.app()->getLocale()} }}
+														</a>
+														@endforeach
+													</div>
+													@endforeach
+												</div>
+											</div>
+
+											<div class="other-rental-mega-col">
+												<div class="other-rental-mega-title">
+													<span>Search by Location</span>
+													<i class="bi bi-chevron-right"></i>
+												</div>
+												<div class="other-rental-link-columns">
+													@foreach($menuLocationColumns as $locationColumn)
+													<div class="other-rental-link-list">
+														@foreach($locationColumn as $location)
+														<a href="{{ route('main.search-rental', ['keyword' => $location['keyword']]) }}" class="other-rental-link">
+															{{ $location['label'] }}
+														</a>
+														@endforeach
+													</div>
+													@endforeach
+												</div>
+											</div>
+
+											<div class="other-rental-mega-col">
+												<a href="{{ route('main.contact') }}" class="other-rental-mega-title">
+													<span>Our Service</span>
+													<i class="bi bi-chevron-right"></i>
+												</a>
+												<div class="other-rental-contact">
+													<a href="{{ route('main.contact') }}" class="other-rental-contact-item is-plain">
+														<span>Contact Us</span>
+													</a>
+													@if($footerWhatsappMenu !== '')
+													<a href="{{ $footerWhatsappMenu }}" target="_blank" rel="noopener noreferrer" class="other-rental-contact-item">
+														<i class="bi bi-telephone"></i>
+														<span>{{ $menuPhoneLabel !== '' ? $menuPhoneLabel : 'Contact by WhatsApp' }}</span>
+													</a>
+													@endif
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<div class="d-lg-none">
 										<a href="{{ route('main.rentals') }}" class="dropdown-item">
 											{{ __('contents.allOtherRentals') }}
 										</a>
-									</li>
-									@foreach($oRental_types as $t)
-									<li>
+										@foreach($oRental_types as $t)
 										<a href="{{ route('main.search-rental',['type' => $t->id ]) }}" class="dropdown-item">
 											{{ $t->{'title_'.app()->getLocale()} }}
 										</a>
-									</li>
-									@endforeach
-								</ul>
+										@endforeach
+									</div>
+								</div>
 							</li>
 							@else
 							<li class="nav-item">
-								<a class="nav-link" href="{{ route('main.rentals') }}">{{ __('contents.otherRentals') }}</a>
+								<a class="nav-link" href="{{ route('main.rentals') }}">Other Rental</a>
 							</li>
 							@endif
 						</ul>
 
 						{{-- RIGHT SIDE (DESKTOP) --}}
-						<div class="d-none d-lg-flex align-items-center gap-2">
+						<div class="d-none d-lg-flex align-items-center custom-header-desktop">
 
-							{{-- Language --}}
-							<form method="POST" action="{{ route('switch.language') }}" class="m-0">
-								@csrf
-								<select class="form-select form-select-sm" name="locale" onchange="this.form.submit()">
-									<option value="en" {{ session('locale') === 'en' ? 'selected' : '' }}>🇺🇸 English</option>
-									<option value="km" {{ session('locale') === 'km' ? 'selected' : '' }}>🇰🇭 ខ្មែរ</option>
-								</select>
-							</form>
+			{{-- Language --}}
+							<div class="custom-language-switch" aria-label="Language switcher">
+								<form method="POST" action="{{ route('switch.language') }}" class="language-option-form">
+									@csrf
+									<input type="hidden" name="locale" value="{{ $nextLocale }}">
+									<button type="submit" class="language-switch-btn is-active" aria-label="Switch language to {{ $languageOptions[$nextLocale]['label'] }}">
+										<img src="{{ $languageOptions[$nextLocale]['flag'] }}" alt="{{ $languageOptions[$nextLocale]['label'] }}" class="language-flag">
+										<span class="language-label">{{ $languageOptions[$nextLocale]['label'] }}</span>
+									</button>
+								</form>
+							</div>
 
 							@if(Auth::check())
-							<a href="{{ route('user.dashboard') }}" class="btn btn-outline-primary btn-sm">
-								<i class="fa-thin fa-user"></i> {{ __('contents.dashboard') }}
+							<a href="{{ route('user.dashboard') }}" class="custom-header-btn custom-login-btn">
+								<i class="bi bi-person"></i> {{ __('contents.dashboard') }}
 							</a>
-							<a href="{{ route('user.post-rental') }}" class="btn btn-primary btn-sm">
-								{{ __('contents.post_rental') }} <i class="fa-thin fa-arrow-up-right"></i>
+							<a href="{{ route('user.post-rental') }}" class="custom-header-btn custom-post-btn">
+								{{ __('contents.post_rental') }} <i class="bi bi-arrow-up-right"></i>
 							</a>
 							@else
-							<button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">
-								<i class="fa-regular fa-lock"></i> {{ __('contents.login') }}
+							<button type="button" class="custom-header-btn custom-login-btn" data-bs-toggle="modal" data-bs-target="#loginModal">
+								<i class="bi bi-box-arrow-in-right"></i> {{ __('contents.login') }}
 							</button>
-							<button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">
-								{{ __('contents.post_rental') }} <i class="fa-thin fa-arrow-up-right"></i>
+							<button type="button" class="custom-header-btn custom-post-btn" data-bs-toggle="modal" data-bs-target="#loginModal">
+								{{ __('contents.post_rental') }} <i class="bi bi-arrow-up-right"></i>
 							</button>
 							@endif
 						</div>
@@ -193,13 +1047,16 @@
 						<div class="d-lg-none pt-3 border-top mt-3">
 
 							{{-- Language (mobile) --}}
-							<form method="POST" action="{{ route('switch.language') }}" class="mb-3">
-								@csrf
-								<select class="form-select" name="locale" onchange="this.form.submit()">
-									<option value="en" {{ session('locale') === 'en' ? 'selected' : '' }}>🇺🇸 English</option>
-									<option value="km" {{ session('locale') === 'km' ? 'selected' : '' }}>🇰🇭 ខ្មែរ</option>
-								</select>
-							</form>
+							<div class="custom-language-switch mobile-switch mb-3" aria-label="Language switcher">
+								<form method="POST" action="{{ route('switch.language') }}" class="language-option-form">
+									@csrf
+									<input type="hidden" name="locale" value="{{ $nextLocale }}">
+									<button type="submit" class="language-switch-btn is-active" aria-label="Switch language to {{ $languageOptions[$nextLocale]['label'] }}">
+										<img src="{{ $languageOptions[$nextLocale]['flag'] }}" alt="{{ $languageOptions[$nextLocale]['label'] }}" class="language-flag">
+										<span class="language-label">{{ $languageOptions[$nextLocale]['label'] }}</span>
+									</button>
+								</form>
+							</div>
 
 							@if(Auth::check())
 							<a href="{{ route('user.dashboard') }}" class="btn btn-outline-primary w-100 mb-2">
@@ -210,7 +1067,7 @@
 							</a>
 							@else
 							<button type="button" class="btn btn-outline-primary w-100 mb-2" data-bs-toggle="modal" data-bs-target="#loginModal">
-								<i class="fa-regular fa-lock"></i> {{ __('contents.login') }}
+								<i class="bi bi-box-arrow-in-right"></i> {{ __('contents.login') }}
 							</button>
 							<button type="button" class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#loginModal">
 								{{ __('contents.add_rental') }} <i class="fa-thin fa-arrow-up-right"></i>
@@ -221,6 +1078,7 @@
 
 					</div>
 				</nav>
+				</div>
 			</div>
 
 
@@ -229,68 +1087,102 @@
 		<!-- /.theme-main-menu -->
 
 		@yield('content')
-
 		<!=====================================================
 			Footer=====================================================-->
-			<div class="footer-four dark-bg position-relative z-1" @if($settings->footer_type == 'footer1') style="background:#1d3a8c;" @endif>
+		@php
+			$footerLogoPath = asset('main/images/logo/logo_mark.svg');
+			$footerAddress = trim(strip_tags($settings->business_address ?? ''));
+			$footerEmail = trim($settings->support_email ?? '');
+			$footerWhatsapp = trim($settings->whatsapp_link ?? '');
+			$footerBrandName = trim(config('app.name')) !== '' && trim(config('app.name')) !== 'Laravel'
+				? trim(config('app.name'))
+				: 'RentalX';
+			$footerPhoneLabel = '';
+			if ($footerWhatsapp !== '') {
+				if (preg_match('/(\+?\d[\d\s\-()]{6,}\d)/', $footerWhatsapp, $matches)) {
+					$footerPhoneLabel = trim($matches[1]);
+				}
+			}
+		@endphp
+			<footer class="custom-site-footer">
 				<div class="container container-large">
-					<div class="bg-wrapper position-relative z-9">
-						<div class="row">
-							<div class="col-xl-3 col-lg-4 mb-60">
-								<div class="footer-intro">
-									<div class="logo mb-20">
-										<a href="{{ route('main.home') }}">
-											<img src='{{ asset("uploads/media/$settings->footer_logo") }}' alt="Logo">
-										</a>
-									</div>
-									<!-- logo -->
-									<p class="mb-45 md-mb-20">{!! $settings->business_address !!}</p>
-									<ul class="style-none d-flex align-items-center social-icon">
-										@if(!empty($settings->facebook_link))
-										<li><a href="{{ $settings->facebook_link }}"><i class="fa-brands fa-facebook-f"></i></a></li>
-										@endif
-										@if(!empty($settings->twitter_link))
-										<li><a href="{{ $settings->twitter_link }}"><i class="fa-brands fa-twitter"></i></a></li>
-										@endif
-										@if(!empty($settings->instagram_link))
-										<li><a href="{{ $settings->instagram_link }}"><i class="fa-brands fa-instagram"></i></a></li>
-										@endif
-										@if(!empty($settings->whatsapp_link))
-										<li><a href="{{ $settings->whatsapp_link }}"><i class="fa-brands fa-whatsapp"></i></a></li>
-										@endif
-									</ul>
-								</div>
-							</div>
-							<div class="col-lg-3 col-md-4 ms-auto mb-30">
-								<div class="footer-nav ps-xl-5">
-									<h5 class="footer-title text-white">Links</h5>
-									<ul class="footer-nav-link style-none">
-										<li><a href="{{ route('main.home') }}">{{ __('contents.home') }}</a></li>
-										{{-- <li><a href="{{ route('main.about') }}">{{ __('contents.about') }}</a></li> --}}
-										<li><a href="{{ route('main.properties') }}">{{ __('contents.properties') }}</a></li>
-										<li><a href="{{ route('main.contact') }}">{{ __('contents.contact') }}</a></li>
-									</ul>
-								</div>
-							</div>
-							<div class="col-lg-3 col-md-4 mb-30">
-								<div class="footer-nav">
-									<h5 class="footer-title text-white">Legal</h5>
-									<ul class="footer-nav-link style-none">
-										<li><a href="#">{{ __('contents.terms') }}</a></li>
-										<li><a href="#">{{ __('contents.privacyPolicy') }}</a></li>
-										<li><a href="{{ route('main.wishlist') }}">{{ __('contents.wishlist') }}</a></li>
-									</ul>
-								</div>
+					<div class="footer-top">
+						<div class="footer-brand">
+							<a href="{{ route('main.home') }}" class="footer-brand-link">
+								<span class="footer-brand-logo-wrap">
+									<img src="{{ $footerLogoPath }}" alt="{{ $footerBrandName }}" class="footer-brand-logo">
+								</span>
+								<span class="footer-brand-name">{{ $footerBrandName }}</span>
+							</a>
+							<p class="footer-brand-text">Your trusted partner for finding the perfect rental property.</p>
+							<div class="footer-socials">
+								@if(!empty($settings->facebook_link))
+								<a href="{{ $settings->facebook_link }}" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+								@endif
+								@if(!empty($settings->twitter_link))
+								<a href="{{ $settings->twitter_link }}" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+								@endif
+								@if(!empty($settings->instagram_link))
+								<a href="{{ $settings->instagram_link }}" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+								@endif
+								@if(!empty($settings->whatsapp_link))
+								<a href="{{ $settings->whatsapp_link }}" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+								@endif
 							</div>
 						</div>
+
+						<div>
+							<h5 class="footer-title">Link</h5>
+							<ul class="footer-links style-none">
+								<li><a href="{{ route('main.home') }}">{{ __('contents.home') }}</a></li>
+								<li><a href="{{ route('main.properties') }}">Properties Rental</a></li>
+								<li><a href="{{ route('main.contact') }}">{{ __('contents.contact') }}</a></li>
+							</ul>
+						</div>
+
+						<div>
+							<h5 class="footer-title">Legal</h5>
+							<ul class="footer-links style-none">
+								<li><a href="#">{{ __('contents.terms') }}</a></li>
+								<li><a href="#">{{ __('contents.privacyPolicy') }}</a></li>
+								<li><a href="{{ route('main.wishlist') }}">{{ __('contents.wishlist') }}</a></li>
+							</ul>
+						</div>
+
+						<div>
+							<h5 class="footer-title">Contact Us</h5>
+							<ul class="footer-contact-list style-none">
+								@if($footerAddress !== '')
+								<li class="footer-contact-item">
+									<i class="bi bi-geo-alt"></i>
+									<span>{{ $footerAddress }}</span>
+								</li>
+								@endif
+								@if($footerEmail !== '')
+								<li class="footer-contact-item">
+									<i class="bi bi-envelope"></i>
+									<a href="mailto:{{ $footerEmail }}">{{ $footerEmail }}</a>
+								</li>
+								@endif
+								@if($footerWhatsapp !== '')
+								<li class="footer-contact-item">
+									<i class="bi bi-telephone"></i>
+									<a href="{{ $footerWhatsapp }}" target="_blank" rel="noopener noreferrer">{{ $footerPhoneLabel !== '' ? $footerPhoneLabel : 'Connect with us on WhatsApp' }}</a>
+								</li>
+								@endif
+							</ul>
+						</div>
 					</div>
-					<!-- /.bg-wrapper -->
-					<div class="bottom-footer">
-						<p class="m0 text-center fs-16">Copyright &copy{{ date('Y')." ".config('app.name')}} .</p>
+
+					<div class="footer-skyline" aria-hidden="true">
+						<img src="{{ asset('main/images/shape/Footer_White.svg') }}" alt="">
+					</div>
+
+					<div class="footer-bottom">
+						<p>@ {{ date('Y') }} {{ $footerBrandName }}. All Rights Reserved.</p>
 					</div>
 				</div>
-				<img src="{{ asset('main/images/lazy.svg') }}" data-src='{{ asset("uploads/media/$settings->footer_image") }}' alt="" class="lazy-img shapes shape_01">
-			</div> <!-- /.footer -->
+			</footer>
 
 			<!-- ################### Login Modal ####################### -->
 			<!-- Modal -->

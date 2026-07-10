@@ -560,25 +560,6 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 			</div>
 			@endif
 
-			{{-- Visit Property Button --}}
-					@if(!empty($prop_variations))
-					<li class="w-100 mt-3">
-						<a href="{{ route('main.visit-property',[$property->slug]) }}" class="btn btn-two btn-block">
-							<i class="fa-light fa-eye me-2"></i> Visit Property
-						</a>
-					</li>
-					@endif
-				</ul>
-			</div>
-		</template>
-		<div class="property-feature-accordion bg-white shadow4 border-20 p-40 mb-50">
-			<h4 class="mb-20">{{ __('contents.variationHeading') }}</h4>
-			<div class="row align-items-end" id="units-wrapper">
-
-			</div>
-		</div>
-		@endif
-
 		<!-- /.property-feature-accordion -->
 		@if(!empty($aminities) && $type->allow_amenities == 'yes')
 		<div class="property-amenities bg-white shadow4 border-20 p-40 mb-50">
@@ -943,7 +924,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 						</div>
 						<!-- /.img-gallery -->
 						<div class="property-info pe-4 ps-4">
-							<a href="{{ route('main.view-property',$op->slug) }}" class="title tran3s">{{ (strlen($op->{'title_'.app()->getLocale() } ) > 50)? substr($op->{'title_'.app()->getLocale() } , 0,50)."...":$op->{'title_'.app()->getLocale() } ; }}</a>
+							<a href="{{ route('main.view-property',$op->slug) }}" class="title tran3s">{{ (strlen($op->{'title_'.app()->getLocale() } ) > 50) ? substr($op->{'title_'.app()->getLocale() }, 0, 50)."..." : $op->{'title_'.app()->getLocale() } }}</a>
 							<div class="address m0 pb-5">{{ $commune->{'name_'.app()->getLocale() }." , ".$district->{'name_'.app()->getLocale() }." ,".$province->{'name_'.app()->getLocale() }.", Cambodia" }}</div>
 							<div class="pl-footer m0 d-flex align-items-center justify-content-between">
 								<strong class="price fw-500 color-dark">

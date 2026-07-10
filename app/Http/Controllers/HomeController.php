@@ -17,6 +17,8 @@ use App\Models\Province;
 use App\Models\District;
 use App\Models\Commune;
 use App\Models\Village;
+use App\Models\Property_Type;
+use App\Models\Rental_Type;
 use App\Models\Testimonial;
 use App\Models\Appointment;
 use App\Models\Admin;
@@ -31,22 +33,38 @@ class HomeController extends Controller
 {
    public function index() {
     $settings = Setting::find(1);
-    $featured_properties = Property::query();
+    $featured_properties = Property::where('user_type', 'admin');
+    $featureVillasQuery = Property::where('user_type', 'admin')
+        ->with(['province', 'district', 'commune']);
 
     if ($settings->verified_properties_only == 'yes') {
         $featured_properties = $featured_properties->where('status','verified');
+        $featureVillasQuery = $featureVillasQuery->where('status','verified');
     }
 
     $limited_offers = clone $featured_properties;
     $featured_properties = $featured_properties->orderBy('id','desc')->paginate(20);
     $limited_offers = $limited_offers->inRandomOrder()->limit(3)->get();
-    $districts = Property::distinct()->pluck('province');
+    $featureVillas = (clone $featureVillasQuery)
+        ->where('is_featured', 'yes')
+        ->orderBy('id', 'desc')
+        ->limit(15)
+        ->get();
+
+    if ($featureVillas->isEmpty()) {
+        $featureVillas = $featureVillasQuery
+            ->orderBy('id', 'desc')
+            ->limit(15)
+            ->get();
+    }
+    $districts = Property::where('user_type', 'admin')->distinct()->pluck('province');
 
     if (app()->getLocale() == 'en') {
         $districts_name = DB::table('properties')
             ->join('communes', 'communes.code', '=', 'properties.commune')
             ->join('districts', 'districts.code', '=', 'properties.district')
             ->join('provinces', 'provinces.code', '=', 'properties.province')
+            ->where('properties.user_type', 'admin')
             ->select(DB::raw("CONCAT(communes.name_en, ', ', districts.name_en, ', ', provinces.name_en) AS location"))
             ->distinct()
             ->pluck('location');
@@ -55,26 +73,28 @@ class HomeController extends Controller
             ->join('communes', 'communes.code', '=', 'properties.commune')
             ->join('districts', 'districts.code', '=', 'properties.district')
             ->join('provinces', 'provinces.code', '=', 'properties.province')
+            ->where('properties.user_type', 'admin')
             ->select(DB::raw("CONCAT(communes.name_km, ', ', districts.name_km, ', ', provinces.name_km) AS location"))
             ->distinct()
             ->pluck('location');
     }
 
     // ✅ Fixed line here
-    $types = Property::select('property_type')
+    $types = Property::where('user_type', 'admin')
+        ->select('property_type')
         ->groupBy('property_type')
         ->orderByRaw('MAX(id) DESC')
         ->limit(20)
         ->pluck('property_type');
 
     $testimonials = Testimonial::all();
-    $rentals = OtherRental::orderBy('id','desc')->limit(20)->get();
+    $rentals = OtherRental::where('user_type', 'admin')->orderBy('id','desc')->limit(20)->get();
     $affiliates = Affiliate_Service::orderBy('id','desc')->get();
     $plans = Plan::where('status','active')->get();
 
     return view('main.home', compact(
         'featured_properties','settings','districts','limited_offers',
-        'affiliates','plans','rentals','districts_name','types','testimonials'
+        'affiliates','plans','rentals','districts_name','types','testimonials','featureVillas'
     ));
 }
 
@@ -100,11 +120,13 @@ class HomeController extends Controller
     }
     public function properties(){
         $settings = Setting::find(1);
+        $propertiesPerPage = 9;
         $properties = Property::query();
         if($settings->verified_properties_only == 'yes'){
             $properties = $properties->where('status','verified');
         }
-        $properties = $properties->orderBy('id','desc')->paginate($settings->per_page_results);
+        $properties = $properties->orderBy('id','desc')->paginate($propertiesPerPage);
+        $propertyTypeDistribution = $this->buildPropertyTypeDistribution($settings);
         if(app()->getLocale() == 'en'){
             $provinces = Province::all()->pluck('name_en')->toArray();
             $districts = District::all()->pluck('name_en')->toArray();
@@ -125,15 +147,15 @@ class HomeController extends Controller
 
         if ($viewMode === 'list') {
             if ($mapVisible) {
-                return view('main.properties-map', compact('properties','suggestions','settings'));
+                return view('main.properties-map', compact('properties','suggestions','settings', 'propertyTypeDistribution'));
             } else {
-                return view('main.properties', compact('properties','suggestions','settings'));
+                return view('main.properties-rental', compact('properties','suggestions','settings', 'propertyTypeDistribution'));
             }
         } else { // grid
             if ($mapVisible) {
-                return view('main.properties-map-grid', compact('properties','suggestions','settings'));
+                return view('main.properties-map-grid', compact('properties','suggestions','settings', 'propertyTypeDistribution'));
             } else {
-                return view('main.properties-grid', compact('properties','suggestions','settings'));
+                return view('main.properties-rental', compact('properties','suggestions','settings', 'propertyTypeDistribution'));
             }
         }
         
@@ -153,79 +175,47 @@ class HomeController extends Controller
     }
     public function searchProperties(Request $request){
         $settings = Setting::find(1);
+        $propertiesPerPage = 9;
         $sort = '';
         $keyword = $request->keyword ?? '';
         $type = $request->type ?? '';
         $pr = $request->province ?? '';
         $location = $request->location ?? '';
-        $amenities = $request->amenities ?? '';
+        $priceRange = $request->price_range ?? '';
+        $bedrooms = $request->bedrooms ?? '';
+        $bathrooms = $request->bathrooms ?? '';
+        $minSize = $request->min_size ?? '';
+        $maxSize = $request->max_size ?? '';
+        $amenities = collect($request->amenities ?? [])->filter()->values()->all();
         
         $properties = Property::query()->with(['province', 'district', 'commune', 'village']);
+        $propertyTypeBaseQuery = Property::query();
 
-        if ($settings->verified_properties_only === 'yes') {
-            $properties->where('status', 'verified');
-        }
+        $this->applyPropertyDirectoryFilters($properties, $settings, [
+            'keyword' => $keyword,
+            'province' => $pr,
+            'location' => $location,
+            'price_range' => $priceRange,
+            'bedrooms' => $bedrooms,
+            'bathrooms' => $bathrooms,
+            'min_size' => $minSize,
+            'max_size' => $maxSize,
+            'amenities' => $amenities,
+        ]);
+        $this->applyPropertyDirectoryFilters($propertyTypeBaseQuery, $settings, [
+            'keyword' => $keyword,
+            'province' => $pr,
+            'location' => $location,
+            'price_range' => $priceRange,
+            'bedrooms' => $bedrooms,
+            'bathrooms' => $bathrooms,
+            'min_size' => $minSize,
+            'max_size' => $maxSize,
+            'amenities' => $amenities,
+        ]);
 
-        // Location Search
-        if (!empty($location)) {
-            $loc = explode(",", $location);
-
-            // ✅ important: trim spaces
-            $searchCommune = trim($loc[0] ?? '');
-
-            if ($searchCommune !== '') {
-
-                if (app()->getLocale() == 'en') {
-                    $commune = Commune::where('name_en', $searchCommune)->first();
-                } else {
-                    $commune = Commune::where('name_km', $searchCommune)->first();
-                }
-
-                // ✅ prevent "code on null"
-                if ($commune) {
-                    $properties->where('commune', $commune->code);
-                }
-            }
-        }
-
-        // Keyword search
-        if (!empty($keyword)) {
-            $properties->where(function ($query) use ($keyword) {
-                $query->where('title_en', 'LIKE', "%{$keyword}%")
-                      ->orWhere('description_en', 'LIKE', "%{$keyword}%")
-                      ->orWhere('title_km', 'LIKE', "%{$keyword}%")
-                      ->orWhere('description_km', 'LIKE', "%{$keyword}%")
-
-                      // Search in related location tables
-                      ->orWhereHas('province', function ($q) use ($keyword) {
-                        if(app()->getLocale() == 'en'){
-                          $q->where('name_en', 'LIKE', "%{$keyword}%");
-                        }else{
-                          $q->where('name_km', 'LIKE', "%{$keyword}%");
-                        }
-                      })
-                      ->orWhereHas('district', function ($q) use ($keyword) {
-                        if(app()->getLocale() == 'en'){
-                          $q->where('name_en', 'LIKE', "%{$keyword}%");
-                        }else{
-                          $q->where('name_km', 'LIKE', "%{$keyword}%");
-                        }
-                      })
-                      ->orWhereHas('commune', function ($q) use ($keyword) {
-                        if(app()->getLocale() == 'en'){
-                          $q->where('name_en', 'LIKE', "%{$keyword}%");
-                        }else{
-                          $q->where('name_km', 'LIKE', "%{$keyword}%");
-                        }
-                      })
-                      ->orWhereHas('village', function ($q) use ($keyword) {
-                        if(app()->getLocale() == 'en'){
-                          $q->where('name_en', 'LIKE', "%{$keyword}%");
-                        }else{
-                          $q->where('name_km', 'LIKE', "%{$keyword}%");
-                        }
-                      });
-            });
+        if (!empty($type)) {
+            $properties->where('property_type', $type);
         }
 
         // Sorting
@@ -250,8 +240,9 @@ class HomeController extends Controller
         }
 
         // $properties = $properties->paginate($settings->per_page_results)
-        $properties = $properties->paginate($settings->per_page_results)
+        $properties = $properties->paginate($propertiesPerPage)
             ->appends($request->except('page'));
+        $propertyTypeDistribution = $this->buildPropertyTypeDistribution($settings, $propertyTypeBaseQuery, $type);
 
         // Unique cities for the search UI
         if(app()->getLocale() == 'en'){
@@ -276,15 +267,15 @@ class HomeController extends Controller
 
         if ($viewMode === 'list') {
             if ($mapVisible) {
-                return view('main.properties-map', compact('properties', 'suggestions', 'settings', 'sort', 'keyword','type','location','amenities','pr'));
+                return view('main.properties-map', compact('properties', 'suggestions', 'settings', 'sort', 'keyword','type','location','amenities','pr','priceRange','bedrooms','bathrooms','minSize','maxSize', 'propertyTypeDistribution'));
             } else {
-                return view('main.properties', compact('properties', 'suggestions', 'settings', 'sort', 'keyword','type','location','amenities','pr'));
+                return view('main.properties-rental', compact('properties', 'suggestions', 'settings', 'sort', 'keyword','type','location','amenities','pr','priceRange','bedrooms','bathrooms','minSize','maxSize', 'propertyTypeDistribution'));
             }
         } else { // grid
             if ($mapVisible) {
-                return view('main.properties-map-grid', compact('properties', 'suggestions', 'settings', 'sort', 'keyword','type','location','amenities','pr'));
+                return view('main.properties-map-grid', compact('properties', 'suggestions', 'settings', 'sort', 'keyword','type','location','amenities','pr','priceRange','bedrooms','bathrooms','minSize','maxSize', 'propertyTypeDistribution'));
             } else {
-                return view('main.properties-grid', compact('properties', 'suggestions', 'settings', 'sort', 'keyword','type','location','amenities','pr'));
+                return view('main.properties-rental', compact('properties', 'suggestions', 'settings', 'sort', 'keyword','type','location','amenities','pr','priceRange','bedrooms','bathrooms','minSize','maxSize', 'propertyTypeDistribution'));
             }
         }
         /*if (Session::has('grid-display') && Session::get('grid-display') === 'false') {
@@ -295,11 +286,19 @@ class HomeController extends Controller
     }
     public function Rentals(){
         $settings = Setting::find(1);
+        $rentalsPerPage = 8;
+        $popularOnly = $this->hasPopularOtherRentals($settings);
         $rentals = OtherRental::query();
+
+        if ($popularOnly) {
+            $rentals->where('is_featured', 'yes');
+        }
+
         if($settings->verified_properties_only == 'yes'){
             $rentals = $rentals->where('status','verified');
         }
-        $rentals = $rentals->orderBy('id','desc')->paginate($settings->per_page_results);
+        $rentals = $rentals->orderBy('id','desc')->paginate($rentalsPerPage);
+        $rentalTypeDistribution = $this->buildRentalTypeDistribution($settings, $popularOnly ? OtherRental::query()->where('is_featured', 'yes') : null);
         if(app()->getLocale() == 'en'){
             $provinces = Province::all()->pluck('name_en')->toArray();
             $districts = District::all()->pluck('name_en')->toArray();
@@ -315,90 +314,43 @@ class HomeController extends Controller
         $titles_km = OtherRental::all()->pluck('title_km')->toArray();
         $suggestions = json_encode(array_merge($provinces,$districts,$communes,$villages,$titles_en,$titles_km));
 
-        $viewMode = Session::get('view-mode', 'grid'); // default to grid
-        $mapVisible = Session::get('map-visible', false); // default to no map
+        $viewMode = Session::get('view-mode', 'grid');
 
         if ($viewMode === 'list') {
-            if ($mapVisible) {
-                return view('main.rentals-map',compact('rentals','suggestions','settings'));
-            } else {
-                return view('main.rentals', compact('rentals','suggestions','settings'));
-            }
-        } else { // grid
-            if ($mapVisible) {
-                return view('main.rentals-grid-map', compact('rentals','suggestions','settings'));
-            } else {
-                return view('main.rentals-grid', compact('rentals','suggestions','settings'));
-            }
+            return view('main.rentals', compact('rentals','suggestions','settings', 'rentalTypeDistribution', 'popularOnly'));
         }
+
+        return view('main.rentals-grid', compact('rentals','suggestions','settings', 'rentalTypeDistribution', 'popularOnly'));
     }
     public function searchRentalsQuery(Request $request){
         return $this->searchRentals($request);
     }
     public function searchRentals(Request $request){
         $settings = Setting::find(1);
+        $rentalsPerPage = 8;
         $sort = '';
         $keyword = $request->keyword ?? '';
         $type = $request->type ?? '';
         $location = $request->location ?? '';
+        $popularOnly = $request->input('popular_only') === 'yes'
+            && empty($type)
+            && empty($keyword)
+            && empty($location)
+            && $this->hasPopularOtherRentals($settings);
         
         $rentals = OtherRental::query()->with(['province', 'district', 'commune', 'village']);
+        $rentalTypeBaseQuery = OtherRental::query();
 
-        if ($settings->verified_properties_only === 'yes') {
-            $rentals->where('status', 'verified');
+        if ($popularOnly) {
+            $rentals->where('is_featured', 'yes');
+            $rentalTypeBaseQuery->where('is_featured', 'yes');
         }
 
-        if (!empty($location)) {
-            $loc = explode(",", $location);
-            if(app()->getLocale() == 'en'){
-                $commune = Commune::where('name_en',$loc[0])->first();
-            }else{
-                $commune = Commune::where('name_km',$loc[0])->first();
-            }
-            $rentals->where('commune',$commune->code);
-        }
+        $this->applyRentalDirectoryFilters($rentals, $settings, $keyword, $location);
+        $this->applyRentalDirectoryFilters($rentalTypeBaseQuery, $settings, $keyword, $location);
+
         if(!empty($type)){
             $rentals->where('type',$type);
-        }
-
-        // Keyword search
-        if (!empty($keyword)) {
-            $rentals->where(function ($query) use ($keyword) {
-                $query->where('title_en', 'LIKE', "%{$keyword}%")
-                      ->orWhere('description_en', 'LIKE', "%{$keyword}%")
-                      ->orWhere('title_km', 'LIKE', "%{$keyword}%")
-                      ->orWhere('description_km', 'LIKE', "%{$keyword}%")
-
-                      // Search in related location tables
-                      ->orWhereHas('province', function ($q) use ($keyword) {
-                        if(app()->getLocale() =='en'){
-                          $q->where('name_en', 'LIKE', "%{$keyword}%");
-                        }else{
-                          $q->where('name_km', 'LIKE', "%{$keyword}%");
-                        }
-                      })
-                      ->orWhereHas('district', function ($q) use ($keyword) {
-                            if(app()->getLocale() =='en'){
-                                $q->where('name_en', 'LIKE', "%{$keyword}%");
-                            }else{
-                                $q->where('name_km', 'LIKE', "%{$keyword}%");
-                            }
-                      })
-                      ->orWhereHas('commune', function ($q) use ($keyword) {
-                         if(app()->getLocale() =='en'){
-                                $q->where('name_en', 'LIKE', "%{$keyword}%");
-                            }else{
-                                $q->where('name_km', 'LIKE', "%{$keyword}%");
-                            }
-                      })
-                      ->orWhereHas('village', function ($q) use ($keyword) {
-                          if(app()->getLocale() =='en'){
-                                $q->where('name_en', 'LIKE', "%{$keyword}%");
-                            }else{
-                                $q->where('name_km', 'LIKE', "%{$keyword}%");
-                            }
-                      });
-            });
         }
 
         // Sorting
@@ -423,7 +375,9 @@ class HomeController extends Controller
         }
 
         // Paginate
-        $rentals = $rentals->paginate($settings->per_pag_results);
+        $rentals = $rentals->paginate($rentalsPerPage)
+            ->appends($request->except('page'));
+        $rentalTypeDistribution = $this->buildRentalTypeDistribution($settings, $rentalTypeBaseQuery, $type);
 
         // Unique cities for the search UI
         if(app()->getLocale() == 'en'){
@@ -437,27 +391,255 @@ class HomeController extends Controller
             $communes = Commune::all()->pluck('name_km')->toArray();
             $villages = Village::all()->pluck('name_km')->toArray();
         }
-        $titles_en = Property::all()->pluck('title_en')->toArray();
-        $titles_km = Property::all()->pluck('title_km')->toArray();
+        $titles_en = OtherRental::all()->pluck('title_en')->toArray();
+        $titles_km = OtherRental::all()->pluck('title_km')->toArray();
         $suggestions = json_encode(array_merge($provinces,$districts,$communes,$villages,$titles_en,$titles_km));
 
-        $viewMode = Session::get('view-mode', 'grid'); // default to grid
-        $mapVisible = Session::get('map-visible', 'false'); // default to no map
+        $viewMode = Session::get('view-mode', 'grid');
 
         if ($viewMode === 'list') {
-            if ($mapVisible) {
-                return view('main.rentals-map',compact('rentals', 'suggestions', 'settings', 'sort', 'keyword','type','location'));
-            } else {
-                return view('main.rentals', compact('rentals', 'suggestions', 'settings', 'sort', 'keyword','type','location'));
-            }
-        } else { // grid
-            if ($mapVisible) {
-                return view('main.rentals-grid-map', compact('rentals', 'suggestions', 'settings', 'sort', 'keyword','type','location'));
-            } else {
-                return view('main.rentals-grid', compact('rentals', 'suggestions', 'settings', 'sort', 'keyword','type','location'));
+            return view('main.rentals', compact('rentals', 'suggestions', 'settings', 'sort', 'keyword','type','location', 'rentalTypeDistribution', 'popularOnly'));
+        }
+
+        return view('main.rentals-grid', compact('rentals', 'suggestions', 'settings', 'sort', 'keyword','type','location', 'rentalTypeDistribution', 'popularOnly'));
+
+    }
+
+    private function hasPopularOtherRentals(Setting $settings): bool
+    {
+        $query = OtherRental::query()->where('is_featured', 'yes');
+
+        if ($settings->verified_properties_only === 'yes') {
+            $query->where('status', 'verified');
+        }
+
+        return $query->exists();
+    }
+
+    private function applyRentalDirectoryFilters($query, Setting $settings, string $keyword = '', string $location = ''): void
+    {
+        if ($settings->verified_properties_only === 'yes') {
+            $query->where('status', 'verified');
+        }
+
+        if (!empty($location)) {
+            $loc = explode(",", $location);
+            $searchCommune = trim($loc[0] ?? '');
+
+            if ($searchCommune !== '') {
+                if(app()->getLocale() == 'en'){
+                    $commune = Commune::where('name_en', $searchCommune)->first();
+                }else{
+                    $commune = Commune::where('name_km', $searchCommune)->first();
+                }
+
+                if ($commune) {
+                    $query->where('commune', $commune->code);
+                }
             }
         }
 
+        if (!empty($keyword)) {
+            $query->where(function ($nestedQuery) use ($keyword) {
+                $nestedQuery->where('title_en', 'LIKE', "%{$keyword}%")
+                    ->orWhere('description_en', 'LIKE', "%{$keyword}%")
+                    ->orWhere('title_km', 'LIKE', "%{$keyword}%")
+                    ->orWhere('description_km', 'LIKE', "%{$keyword}%")
+                    ->orWhereHas('province', function ($relatedQuery) use ($keyword) {
+                        if(app()->getLocale() =='en'){
+                            $relatedQuery->where('name_en', 'LIKE', "%{$keyword}%");
+                        }else{
+                            $relatedQuery->where('name_km', 'LIKE', "%{$keyword}%");
+                        }
+                    })
+                    ->orWhereHas('district', function ($relatedQuery) use ($keyword) {
+                        if(app()->getLocale() =='en'){
+                            $relatedQuery->where('name_en', 'LIKE', "%{$keyword}%");
+                        }else{
+                            $relatedQuery->where('name_km', 'LIKE', "%{$keyword}%");
+                        }
+                    })
+                    ->orWhereHas('commune', function ($relatedQuery) use ($keyword) {
+                        if(app()->getLocale() =='en'){
+                            $relatedQuery->where('name_en', 'LIKE', "%{$keyword}%");
+                        }else{
+                            $relatedQuery->where('name_km', 'LIKE', "%{$keyword}%");
+                        }
+                    })
+                    ->orWhereHas('village', function ($relatedQuery) use ($keyword) {
+                        if(app()->getLocale() =='en'){
+                            $relatedQuery->where('name_en', 'LIKE', "%{$keyword}%");
+                        }else{
+                            $relatedQuery->where('name_km', 'LIKE', "%{$keyword}%");
+                        }
+                    });
+            });
+        }
+    }
+
+    private function applyPropertyDirectoryFilters($query, Setting $settings, array $filters = []): void
+    {
+        $keyword = (string) ($filters['keyword'] ?? '');
+        $province = (string) ($filters['province'] ?? '');
+        $location = (string) ($filters['location'] ?? '');
+        $priceRange = (string) ($filters['price_range'] ?? '');
+        $bedrooms = $filters['bedrooms'] ?? '';
+        $bathrooms = $filters['bathrooms'] ?? '';
+        $minSize = $filters['min_size'] ?? '';
+        $maxSize = $filters['max_size'] ?? '';
+        $amenities = collect($filters['amenities'] ?? [])->filter()->values()->all();
+
+        if ($settings->verified_properties_only === 'yes') {
+            $query->where('status', 'verified');
+        }
+
+        if (!empty($province)) {
+            $query->where('province', $province);
+        }
+
+        if (!empty($location)) {
+            $loc = explode(",", $location);
+            $searchCommune = trim($loc[0] ?? '');
+
+            if ($searchCommune !== '') {
+                if (app()->getLocale() == 'en') {
+                    $commune = Commune::where('name_en', $searchCommune)->first();
+                } else {
+                    $commune = Commune::where('name_km', $searchCommune)->first();
+                }
+
+                if ($commune) {
+                    $query->where('commune', $commune->code);
+                }
+            }
+        }
+
+        if (!empty($priceRange)) {
+            if ($priceRange === '5000-plus') {
+                $query->where('price', '>=', 5000);
+            } else {
+                [$minPrice, $maxPrice] = array_pad(explode('-', $priceRange), 2, null);
+
+                if (is_numeric($minPrice) && is_numeric($maxPrice)) {
+                    $query->whereBetween('price', [(float) $minPrice, (float) $maxPrice]);
+                }
+            }
+        }
+
+        if ($bedrooms !== '' && is_numeric($bedrooms)) {
+            $query->whereRaw(
+                "CAST(JSON_UNQUOTE(JSON_EXTRACT(Info, '$.bedrooms')) AS UNSIGNED) >= ?",
+                [(int) $bedrooms]
+            );
+        }
+
+        if ($bathrooms !== '' && is_numeric($bathrooms)) {
+            $query->whereRaw(
+                "CAST(JSON_UNQUOTE(JSON_EXTRACT(Info, '$.bathrooms')) AS UNSIGNED) >= ?",
+                [(int) $bathrooms]
+            );
+        }
+
+        $sizeExpression = "CAST(COALESCE(NULLIF(JSON_UNQUOTE(JSON_EXTRACT(Info, '$.building_area')), ''), NULLIF(JSON_UNQUOTE(JSON_EXTRACT(Info, '$.land_area')), ''), NULLIF(JSON_UNQUOTE(JSON_EXTRACT(Info, '$.space_area')), '')) AS DECIMAL(10,2))";
+
+        if ($minSize !== '' && is_numeric($minSize)) {
+            $query->whereRaw("{$sizeExpression} >= ?", [(float) $minSize]);
+        }
+
+        if ($maxSize !== '' && is_numeric($maxSize)) {
+            $query->whereRaw("{$sizeExpression} <= ?", [(float) $maxSize]);
+        }
+
+        foreach ($amenities as $amenityId) {
+            $query->whereJsonContains('amenities', (string) $amenityId);
+        }
+
+        if (!empty($keyword)) {
+            $query->where(function ($nestedQuery) use ($keyword) {
+                $nestedQuery->where('title_en', 'LIKE', "%{$keyword}%")
+                    ->orWhere('description_en', 'LIKE', "%{$keyword}%")
+                    ->orWhere('title_km', 'LIKE', "%{$keyword}%")
+                    ->orWhere('description_km', 'LIKE', "%{$keyword}%")
+                    ->orWhereHas('province', function ($relatedQuery) use ($keyword) {
+                        if(app()->getLocale() == 'en'){
+                            $relatedQuery->where('name_en', 'LIKE', "%{$keyword}%");
+                        }else{
+                            $relatedQuery->where('name_km', 'LIKE', "%{$keyword}%");
+                        }
+                    })
+                    ->orWhereHas('district', function ($relatedQuery) use ($keyword) {
+                        if(app()->getLocale() == 'en'){
+                            $relatedQuery->where('name_en', 'LIKE', "%{$keyword}%");
+                        }else{
+                            $relatedQuery->where('name_km', 'LIKE', "%{$keyword}%");
+                        }
+                    })
+                    ->orWhereHas('commune', function ($relatedQuery) use ($keyword) {
+                        if(app()->getLocale() == 'en'){
+                            $relatedQuery->where('name_en', 'LIKE', "%{$keyword}%");
+                        }else{
+                            $relatedQuery->where('name_km', 'LIKE', "%{$keyword}%");
+                        }
+                    })
+                    ->orWhereHas('village', function ($relatedQuery) use ($keyword) {
+                        if(app()->getLocale() == 'en'){
+                            $relatedQuery->where('name_en', 'LIKE', "%{$keyword}%");
+                        }else{
+                            $relatedQuery->where('name_km', 'LIKE', "%{$keyword}%");
+                        }
+                    });
+            });
+        }
+    }
+
+    private function buildPropertyTypeDistribution(Setting $settings, $baseQuery = null, $selectedType = ''): array
+    {
+        $query = $baseQuery ?: Property::query();
+
+        if ($baseQuery === null && $settings->verified_properties_only === 'yes') {
+            $query->where('status', 'verified');
+        }
+
+        return Property_Type::where('status', 'active')
+            ->orderBy('title_en')
+            ->get()
+            ->map(function ($propertyType) use ($query, $selectedType) {
+                $typeQuery = clone $query;
+
+                return [
+                    'id' => $propertyType->id,
+                    'title' => $propertyType->{'title_'.app()->getLocale()} ?? $propertyType->title_en,
+                    'count' => $typeQuery->where('property_type', $propertyType->id)->count(),
+                    'is_active' => (string) $selectedType === (string) $propertyType->id,
+                ];
+            })
+            ->values()
+            ->all();
+    }
+
+    private function buildRentalTypeDistribution(Setting $settings, $baseQuery = null, $selectedType = ''): array
+    {
+        $query = $baseQuery ?: OtherRental::query();
+
+        if ($baseQuery === null && $settings->verified_properties_only === 'yes') {
+            $query->where('status', 'verified');
+        }
+
+        return Rental_Type::where('status', 'active')
+            ->orderBy('title_en')
+            ->get()
+            ->map(function ($rentalType) use ($query, $selectedType) {
+                $typeQuery = clone $query;
+
+                return [
+                    'id' => $rentalType->id,
+                    'title' => $rentalType->{'title_'.app()->getLocale()} ?? $rentalType->title_en,
+                    'count' => $typeQuery->where('type', $rentalType->id)->count(),
+                    'is_active' => (string) $selectedType === (string) $rentalType->id,
+                ];
+            })
+            ->values()
+            ->all();
     }
 
     public function switchView(Request $request){

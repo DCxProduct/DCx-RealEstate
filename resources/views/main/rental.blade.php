@@ -242,7 +242,7 @@ $user = ($rental->user_type == 'admin')
                             $r_user = \App\Models\User::findorfail($rating->user_id);
                             @endphp
 
-                            <div class="review {{ ($count > 3) ? 'hide':''; }}">
+                            <div class="review {{ ($count > 3) ? 'hide' : '' }}">
                                 <img src='{{ (!empty($r_user->profile_picture))? asset("main/images/user/$r_user->profile_picture"): asset("main/images/user/user.png") }}' alt="" class="rounded-circle avatar">
                                 <div class="text">
                                     <div class="d-sm-flex justify-content-between">

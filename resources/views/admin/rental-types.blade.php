@@ -55,8 +55,15 @@
 							<label>Feilds for Property Information:</label>
 							<select name="info[]" id="info" class="select2" multiple>
 			         			<option value=" " disabled> {{ __('contents.select') }}</option>
-			         	<option value="Body Type" >{{ __('contents.bodyType') }}</option>
+								<option value="Body Type" >{{ __('contents.bodyType') }}</option>
 								<option value="Brand" >{{ __('contents.brand') }}</option>
+								<option value="Engine" >Engine</option>
+								<option value="Seats" >Seats</option>
+								<option value="Bedrooms" >{{ __('contents.bedrooms') }}</option>
+								<option value="Bathrooms" >{{ __('contents.bathrooms') }}</option>
+								<option value="Furnished" >{{ __('contents.furnished') }}</option>
+								<option value="Car Parking" >{{ __('contents.carParking') }}</option>
+								<option value="Motor Parking" >{{ __('contents.motorParking') }}</option>
 								<option value="model">{{ __('contents.model') }}</option>
 								<option value="Year of manufacture">{{ __('contents.year') }}</option>
 								<option value="Fuel" >{{ __('contents.fuel') }}</option>
