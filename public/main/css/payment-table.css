@@ -1,0 +1,47 @@
+/* Payment review presentation; retain existing permissions and confirmation flow. */
+.dcx-admin .payments-panel .payment-pending-count{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #f0e4c7;border-radius:8px;background:#fff9eb;color:#9b7129;font-size:11px;font-weight:500;line-height:1.5}
+.dcx-admin .payments-panel .payment-pending-count>span{width:6px;height:6px;border-radius:50%;background:#c6963e}
+.dcx-admin .payments-panel .payments-table tbody td{padding:15px 10px!important;vertical-align:middle;font-size:12px}
+.dcx-admin .payments-panel .payments-table:not(.dcx-table-cards) thead th{box-sizing:border-box}
+.dcx-admin .payments-panel .payments-table:not(.dcx-table-cards) thead th:first-child{width:40px!important}
+.dcx-admin .payments-panel .payments-table:not(.dcx-table-cards) thead th:nth-child(2){width:116px!important}
+.dcx-admin .payments-panel .payments-table:not(.dcx-table-cards) thead th:nth-child(4){width:110px!important}
+.dcx-admin .payments-panel .payments-table:not(.dcx-table-cards) thead th:nth-child(5){width:110px!important}
+.dcx-admin .payments-panel .payments-table:not(.dcx-table-cards) thead th:nth-child(6){width:142px!important}
+.dcx-admin .payments-panel .payments-table:not(.dcx-table-cards) thead th:last-child{width:176px!important}
+.dcx-admin .payments-panel .payment-index{color:#8a9da8}
+.dcx-admin .payments-panel .payment-date{display:block;color:#456477;font-size:12px;line-height:1.6}
+.dcx-admin .payments-panel .payment-date>span{display:block;font-weight:500}
+.dcx-admin .payments-panel .payment-date>small{display:block;margin-top:2px;color:#8a9ca8;font-size:11px}
+.dcx-admin .payments-panel .payment-person{display:flex;align-items:center;gap:10px;min-width:0}
+.dcx-admin .payments-panel .payment-person>div{min-width:0}
+.dcx-admin .payments-panel .payment-avatar{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#eaf4f2;color:#277c71;font-size:13px;font-weight:600}
+.dcx-admin .payments-panel .payment-name{display:block;color:#304f62;font-size:13px;font-weight:600;line-height:1.5}
+.dcx-admin .payments-panel .payment-email{display:block;margin-top:3px;color:#8a9ca8;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.dcx-admin .payments-panel .payment-period{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:7px;background:#edf4fc;color:#5279a4;font-size:11px;font-weight:500;line-height:1.5;white-space:nowrap}
+.dcx-admin .payments-panel .payment-period[data-period=yearly]{background:#fff5df;color:#9a722d}
+.dcx-admin .payments-panel .payment-amount{color:#237c6b;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.dcx-admin .payments-panel .payment-proof{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:5px 7px;border:1px solid #e1e9ed;border-radius:8px;background:#fff;color:#52758a;font-family:inherit;font-size:11px;line-height:1.5;text-align:start;cursor:pointer}
+.dcx-admin .payments-panel .payment-proof img{display:block;flex:0 0 32px;width:32px;height:28px;border-radius:4px;object-fit:cover;background:#f1f5f7}
+.dcx-admin .payments-panel .payment-proof>span{white-space:nowrap}
+.dcx-admin .payments-panel .payment-proof>i{font-size:10px;color:#92a7b4}
+.dcx-admin .payments-panel .payment-proof:hover{background:#f7fbfa;border-color:#bedbd4}
+.dcx-admin .payments-panel .payment-no-proof{font-size:11px;color:#93a2ad}
+.dcx-admin .payments-panel .payment-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;min-width:0}
+.dcx-admin .payments-panel .payment-action{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:6px 9px;border:1px solid #cae2db;border-radius:7px;background:#edf7f3;color:#237c66;font-size:11px;font-weight:500;line-height:1.5;text-decoration:none;white-space:nowrap}
+.dcx-admin .payments-panel .payment-action>i{font-size:11px}
+.dcx-admin .payments-panel .payment-approve:hover{background:#dcefe7;border-color:#a7cdbd;color:#1e6a56}
+.dcx-admin .payments-panel .payment-reject{border-color:#edd9db;background:#fff7f7;color:#b65a62}
+.dcx-admin .payments-panel .payment-reject:hover{background:#fce9ea;border-color:#dfbec2;color:#a6444d}
+.dcx-admin .payment-proof-modal .modal-dialog{max-width:760px;padding:12px}
+.dcx-admin .payment-proof-modal .modal-content{overflow:hidden;border:1px solid #dfe9ed;border-radius:18px;box-shadow:0 22px 70px #17314430}
+.dcx-admin .payment-proof-modal .modal-header{gap:16px;padding:18px 22px;border-bottom:1px solid #e6edf1}
+.dcx-admin .payment-proof-modal .payment-proof-heading{display:flex;align-items:center;gap:10px;min-width:0}
+.dcx-admin .payment-proof-modal .payment-proof-heading>span{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#edf6f3;color:#3f8575}
+.dcx-admin .payment-proof-modal .modal-title{margin:0;color:#294a5b;font-size:16px;font-weight:600}
+.dcx-admin .payment-proof-modal .payment-proof-close{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;padding:0;border:1px solid #e0e9ed;border-radius:8px;background:#fff;color:#718c9b;cursor:pointer}
+.dcx-admin .payment-proof-modal .modal-body{padding:22px;background:#f5f8fa;text-align:center}
+.dcx-admin .payment-proof-modal #modalImage{display:block;width:auto;max-width:100%;max-height:70vh;margin:auto;border-radius:8px;object-fit:contain}
+.dcx-admin :is(.payment-proof,.payment-action,.payment-proof-close):focus-visible{outline:3px solid #8fc7bc;outline-offset:3px}
+@container dcx-table-fit (max-width:850px){.dcx-admin .payments-panel .payment-actions{justify-content:flex-start}}
+@media(max-width:575px){.dcx-admin .payments-panel .payment-pending-count{font-size:10px}.dcx-admin .payment-proof-modal .modal-dialog{margin:12px auto;padding:0 12px}.dcx-admin .payment-proof-modal .modal-header{padding:16px}.dcx-admin .payment-proof-modal .modal-body{padding:14px}}

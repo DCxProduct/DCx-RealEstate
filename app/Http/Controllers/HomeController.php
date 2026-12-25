@@ -8,11 +8,8 @@ use App\Models\OtherRental;
 use App\Models\Setting;
 use App\Models\User;
 use App\Models\Rating;
-use App\Models\Wishlist;
-use App\Models\Affiliate_Service;
 use App\Models\Plan;
 use App\Models\Subscription;
-use App\Models\Page;
 use App\Models\Province;
 use App\Models\District;
 use App\Models\Commune;
@@ -22,6 +19,7 @@ use App\Models\Rental_Type;
 use App\Models\Testimonial;
 use App\Models\Appointment;
 use App\Models\Admin;
+use App\Support\AdminAccess;
 use Illuminate\Support\Facades\Http;
 
 use Session;
@@ -43,7 +41,7 @@ class HomeController extends Controller
     }
 
     $limited_offers = clone $featured_properties;
-    $featured_properties = $featured_properties->orderBy('id','desc')->paginate(20);
+    $featured_properties = $featured_properties->orderBy('id','desc')->paginate(max(1, min(100, (int) $settings->per_page_results)));
     $limited_offers = $limited_offers->inRandomOrder()->limit(3)->get();
     $featureVillas = (clone $featureVillasQuery)
         ->where('is_featured', 'yes')
@@ -89,38 +87,30 @@ class HomeController extends Controller
 
     $testimonials = Testimonial::all();
     $rentals = OtherRental::where('user_type', 'admin')->orderBy('id','desc')->limit(20)->get();
-    $affiliates = Affiliate_Service::orderBy('id','desc')->get();
     $plans = Plan::where('status','active')->get();
 
     return view('main.home', compact(
         'featured_properties','settings','districts','limited_offers',
-        'affiliates','plans','rentals','districts_name','types','testimonials','featureVillas'
+        'plans','rentals','districts_name','types','testimonials','featureVillas'
     ));
 }
 
     public function about(){
-        $page = Page::findOrFail(1);
-        $content = $page->{'description_'.app()->getLocale()};
-        return view('main.about',compact('content'));
+        return view('main.about');
     }
     public function contact(){
-        $page = Page::findOrFail(2);
-        $content = $page->{'description_'.app()->getLocale()};
-        return view('main.contact',compact('content'));
+        $settings = Setting::find(1);
+        return view('main.contact', compact('settings'));
     }
     public function terms(){
-        $page = Page::findOrFail(3);
-        $content = $page->{'description_'.app()->getLocale()};
-        return view('main.terms',compact('content'));
+        return view('main.terms');
     }
     public function privacyPolicy(){
-        $page = Page::findOrFail(4);
-        $content = $page->{'description_'.app()->getLocale()};
-        return view('main.privacy-policy',compact('content'));
+        return view('main.privacy-policy');
     }
     public function properties(){
         $settings = Setting::find(1);
-        $propertiesPerPage = 9;
+        $propertiesPerPage = max(1, min(100, (int) $settings->per_page_results));
         $properties = Property::query();
         if($settings->verified_properties_only == 'yes'){
             $properties = $properties->where('status','verified');
@@ -175,7 +165,7 @@ class HomeController extends Controller
     }
     public function searchProperties(Request $request){
         $settings = Setting::find(1);
-        $propertiesPerPage = 9;
+        $propertiesPerPage = max(1, min(100, (int) $settings->per_page_results));
         $sort = '';
         $keyword = $request->keyword ?? '';
         $type = $request->type ?? '';
@@ -286,7 +276,7 @@ class HomeController extends Controller
     }
     public function Rentals(){
         $settings = Setting::find(1);
-        $rentalsPerPage = 8;
+        $rentalsPerPage = max(1, min(100, (int) $settings->per_page_results));
         $popularOnly = $this->hasPopularOtherRentals($settings);
         $rentals = OtherRental::query();
 
@@ -327,7 +317,7 @@ class HomeController extends Controller
     }
     public function searchRentals(Request $request){
         $settings = Setting::find(1);
-        $rentalsPerPage = 8;
+        $rentalsPerPage = max(1, min(100, (int) $settings->per_page_results));
         $sort = '';
         $keyword = $request->keyword ?? '';
         $type = $request->type ?? '';
@@ -528,19 +518,19 @@ class HomeController extends Controller
 
         if ($bedrooms !== '' && is_numeric($bedrooms)) {
             $query->whereRaw(
-                "CAST(JSON_UNQUOTE(JSON_EXTRACT(Info, '$.bedrooms')) AS UNSIGNED) >= ?",
+                "CAST(NULLIF(info::jsonb->>'bedrooms', '') AS NUMERIC) >= ?",
                 [(int) $bedrooms]
             );
         }
 
         if ($bathrooms !== '' && is_numeric($bathrooms)) {
             $query->whereRaw(
-                "CAST(JSON_UNQUOTE(JSON_EXTRACT(Info, '$.bathrooms')) AS UNSIGNED) >= ?",
+                "CAST(NULLIF(info::jsonb->>'bathrooms', '') AS NUMERIC) >= ?",
                 [(int) $bathrooms]
             );
         }
 
-        $sizeExpression = "CAST(COALESCE(NULLIF(JSON_UNQUOTE(JSON_EXTRACT(Info, '$.building_area')), ''), NULLIF(JSON_UNQUOTE(JSON_EXTRACT(Info, '$.land_area')), ''), NULLIF(JSON_UNQUOTE(JSON_EXTRACT(Info, '$.space_area')), '')) AS DECIMAL(10,2))";
+        $sizeExpression = "CAST(COALESCE(NULLIF(info::jsonb->>'building_area', ''), NULLIF(info::jsonb->>'land_area', ''), NULLIF(info::jsonb->>'space_area', '')) AS DECIMAL(10,2))";
 
         if ($minSize !== '' && is_numeric($minSize)) {
             $query->whereRaw("{$sizeExpression} >= ?", [(float) $minSize]);
@@ -664,6 +654,7 @@ class HomeController extends Controller
         return redirect()->back()->with('success', $message);
     }
     public function visitProperty(Property $property){
+        $this->ensureListingVisible($property, 'rentals');
         $settings = Setting::find(1);
         if($property->user_type == 'admin'){
             $user = Admin::findorfail($property->user_id);
@@ -696,7 +687,7 @@ class HomeController extends Controller
         }
         $appointment = new Appointment();
         $appointment->property_id = $request->property;
-        $appointment->date = $request->date;
+        $appointment->date = Carbon::createFromFormat('!d/m/Y', $request->date)->toDateString();
         $appointment->time = $request->time;
         $appointment->message = $request->message;
 
@@ -756,6 +747,7 @@ class HomeController extends Controller
     }
 
     public function viewProperty(Property $property){
+        $this->ensureListingVisible($property, 'rentals');
         $settings = Setting::find(1);
         $property->incrementView();
         if($property->user_type == 'admin'){
@@ -792,6 +784,7 @@ class HomeController extends Controller
     }
 
     public function viewRental(OtherRental $rental){
+        $this->ensureListingVisible($rental, 'other_rentals');
         $settings = Setting::find(1);
         $rental->incrementView();
         if($rental->user_type == 'admin'){
@@ -824,74 +817,25 @@ class HomeController extends Controller
         $ratings = Rating::where('type','rental')->where('property_id',$rental->id)->orderBy('id','desc')->get();
         return view('main.rental',compact('rental','user','settings','gallery','videos','other_rentals','featured_rentals','first_image','ratings'));
     }
+    private function ensureListingVisible($listing, string $module): void
+    {
+        if (Setting::find(1)?->verified_properties_only !== 'yes' || $listing->status === 'verified') return;
+        $owner = $listing->user_type === 'user' && auth('web')->check()
+            && (string) $listing->user_id === (string) auth('web')->id();
+        $admin = auth('admin')->user();
+        abort_unless($owner || ($admin instanceof Admin && AdminAccess::allows($admin, $module)), 404);
+    }
+
     public function submitContact(Request $request){
-        // sendMail("Admin","ayanhaider006@gmail.com","Contact Form | ".config('app.name'),"<center> <b>Name:</b>".$request->email."<br><b>Email:</b>".$request->email."<br><b>Message: </b>".$request->message."</center>");
-        sendMail("Admin","viratanasithan60@gmail.com","Contact Form | ".config('app.name'),"<center> <b>Name:</b>".$request->name."<br><b>Email:</b>".$request->email."<br><b>Message: </b>".$request->message."</center>");
-        sendMail("Admin","ayanhaider006@gmail.com","Contact Form | ".config('app.name'),"<center> <b>Name:</b>".$request->email."<br><b>Email:</b>".$request->email."<br><b>Message: </b>".$request->message."</center>");
+        $request->validate(['name'=>'required|string|max:255', 'email'=>'required|email|max:255', 'message'=>'required|string|max:10000']);
+        $settings = Setting::first();
+        if (!filter_var($settings?->support_email, FILTER_VALIDATE_EMAIL)) {
+            return redirect()->back()->withInput()->with('error', __('contents.frontend_contact_unavailable'));
+        }
+        sendMail('Admin', $settings->support_email, 'Contact Form | '.config('app.name'),
+            '<b>Name:</b> '.e($request->name).'<br><b>Email:</b> '.e($request->email).'<br><b>Message:</b><br>'.nl2br(e($request->message)));
         return redirect()->back()->with('success', 'Message Sent to Admin.');
     }
-    public function addToWishlist(Request $request, $propertyId,$type='property'){
-        $user = Auth::user();
-        $ipAddress = $request->ip();
-
-        // Check if the property is already in the wishlist
-        $existing = Wishlist::where('property_id', $propertyId)->where('type',$type)
-            ->when($user, function ($query) use ($user) {
-                return $query->where('user_id', $user->id);
-            }, function ($query) use ($ipAddress) {
-                return $query->where('ip_address', $ipAddress);
-            })
-            ->first();
-
-        if ($existing) {
-            return redirect()->back()->with('error','Rental is already in the wishlist.');
-        }
-
-        Wishlist::create([
-            'user_id' => $user ? $user->id : null,
-            'ip_address' => $user ? null : $ipAddress,
-            'property_id' => $propertyId,
-            'type' => $type,
-        ]);
-
-        return redirect()->back()->with('success','Rental added to wishlist successfully.');
-    }
-
-    // Remove a property from the wishlist
-    public function removeFromWishlist(Request $request, $propertyId,$type='property')
-    {
-        $user = Auth::user();
-        $ipAddress = $request->ip();
-
-        Wishlist::where('property_id', $propertyId)->where('type',$type)
-            ->when($user, function ($query) use ($user) {
-                return $query->where('user_id', $user->id);
-            }, function ($query) use ($ipAddress) {
-                return $query->where('ip_address', $ipAddress);
-            })
-            ->delete();
-
-        return redirect()->back()->with('success','Property removed from wishlist.');
-    }
-
-    // Get all wishlist items for the current user/visitor
-    public function getWishlist(Request $request)
-    {
-        $user = Auth::user();
-        $settings = Setting::first();
-        $ipAddress = $request->ip();
-
-        $wishlists = Wishlist::with('property')
-            ->when($user, function ($query) use ($user) {
-                return $query->where('user_id', $user->id);
-            }, function ($query) use ($ipAddress) {
-                return $query->where('ip_address', $ipAddress);
-            })
-            ->get();
-
-        return view('main.wishlist',compact('wishlists','settings'));
-    }
-
     public function test(Request $request){
         $settings = Setting::first();
         $botToken = $settings->telegram_bot_token;
@@ -911,8 +855,16 @@ class HomeController extends Controller
             return response()->json(['error' => 'Failed to send message', 'details' => $response->body()], 500);
         }
     }
-    public function viewPage(Page $page){
-        dd($page);
+    public function staticPageRedirect(string $slug){
+        $route = match ($slug) {
+            'about', 'about-us' => 'main.about',
+            'contact', 'contact-us' => 'main.contact',
+            'terms', 'terms-conditions' => 'main.terms',
+            'privacy-policy' => 'main.privacy-policy',
+            default => null,
+        };
+        abort_unless($route, 404);
+        return redirect()->route($route, [], 301);
     }
     public function cronJobSubscription(){
         $now = Carbon::now();

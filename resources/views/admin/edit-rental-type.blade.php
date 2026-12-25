@@ -1,62 +1,52 @@
 @extends('layouts.admin')
-@section('title') Edit Rental Type @endsection
+@section('title') {{ __('Edit Rental Type') }} @endsection
 @section('style')
 <style>
 	.iconpicker-popover.popover.fade.in.bottom{
 		opacity: 1 !important;
 	}
-	.select2-selection.select2-selection--multiple{
-		height: 150px !important;
-	}
-	.select2-selection--multiple .select2-selection__rendered{
-		height: 150px !important;
-		overflow-y: auto !important;
-	}
 </style>
 @endsection
 @section('content')
+<section class="dcx-form-panel">
+<div class="dcx-form-heading"><div class="dcx-form-heading-copy"><h4><i class="fa-regular fa-plus"></i>{{ __('Edit Rental Type') }}</h4></div><a class="btn btn-two" href="{{ route('admin.manage-rental-type') }}"><i class="fa-regular fa-plus"></i> {{ __('Add Rental Type') }}</a></div>
+<div class="dcx-form-content">
 <div class="row">
-	<div class="row mb-5 justify-content-end">
-		<div class="col-md-4">
-			<div class="d-grid">
-				<a class="btn btn-two" href="{{ route('admin.manage-rental-type') }}"><i class="fa-regular fa-plus"></i> Add Rental Type</a>
-			</div>
-		</div>
-	</div>
+	
 	<div class="col-md-12 mt-5 mb-5">
-		<div class="bg-white card-box border-20">
-			<h4><i class="fa-regular fa-plus"></i>Edit Rental Type</h4><hr>
+		<div class="bg-white card-box border-20 dcx-form-section">
+			
 			<form method="post" action="{{ route('admin.update-rental-type') }}">
 				@csrf
 				<input type="hidden" name="id" value="{{ $type->id }}">
 				<div class="row">
 					<div class="col-md-12 mt-5 mb-5 ">
 						<div class="form-group">
-							<label>Title:</label>
+							<label>{{ __('Title:') }}</label>
 							<input class="form-control" name="title" value="{{ $type->title }}" required>
 						</div>
 					</div>
 					<div class="col-md-6 mt-5 mb-5 ">
 						<div class="form-group">
-							<label>Icon:</label>
+							<label>{{ __('Icon:') }}</label>
 							<input class="form-control icon"   value="{{ $type->icon }}"  name="icon">
 						</div>
 					</div>
 					<div class="col-md-3 mt-5 mb-5 ">
 						<div class="form-group">
-							<label>Status:</label><br>
-								<input name="status" data-size="lg" value="active" type="checkbox" data-toggle="switchbutton" data-onlabel="<i class='fa-regular fa-check text-white'></i> Active" data-offlabel="<i class='fa-regular fa-multiply text-danger'></i> Inactive" {{ ($type->status == 'active') ? 'checked':'' }} >
+							<label>{{ __('Status:') }}</label><br>
+								<input name="status" data-size="lg" value="active" type="checkbox" data-toggle="switchbutton" data-onlabel="<i class='fa-regular fa-check text-white'></i> {{ __('Active') }}" data-offlabel="<i class='fa-regular fa-multiply text-danger'></i> {{ __('Inactive') }}" {{ ($type->status == 'active') ? 'checked':'' }} >
 						</div>
 					</div>
 					<div class="col-md-3 mt-5 mb-5 ">
 						<div class="form-group">
-							<label>Menu:</label><br>
-							<input name="in_menu" data-size="lg" value="yes" type="checkbox" data-toggle="switchbutton" data-onlabel="<i class='fa-regular fa-check text-white'></i> Yes" data-offlabel="<i class='fa-regular fa-multiply text-danger'></i> No" {{ ($type->in_menu == 'yes') ? 'checked':'' }} >
+							<label>{{ __('Menu:') }}</label><br>
+							<input name="in_menu" data-size="lg" value="yes" type="checkbox" data-toggle="switchbutton" data-onlabel="<i class='fa-regular fa-check text-white'></i> {{ __('Yes') }}" data-offlabel="<i class='fa-regular fa-multiply text-danger'></i> {{ __('No') }}" {{ ($type->in_menu == 'yes') ? 'checked':'' }} >
 						</div>
 					</div>
 					<div class="col-md-12 mt-5 mb-5">
 						<div class="form-group">
-							<label>Feilds for Property Information:</label>
+							<label>{{ __('Feilds for Property Information:') }}</label>
 							<select name="info[]" id="info" class="select2" multiple>
 			         			<option value=" " disabled> {{ __('contents.select') }}</option>
 								<option value="Body Type" <?= (in_array("Body Type", $info))?'selected':''; ?> >{{ __('contents.bodyType') }}</option>
@@ -77,7 +67,7 @@
 					</div>
 					<div class="col-md-12 mt-5 mb-5">
 						<div class="form-group">
-							<label>Feilds for Other Terms and Conditions:</label>
+							<label>{{ __('Feilds for Other Terms and Conditions:') }}</label>
 							<select name="others[]" id="others" class="select2" multiple>
 			         	<option value=" " disabled> {{ __('contents.select') }}</option>
 								<option  value="Minimum Deposit" <?= (in_array("Minimum Deposit", $others))?'selected':''; ?> >{{ __('contents.minimumDeposit') }}</option>
@@ -89,7 +79,9 @@
 						<div class="form-group">
 							<label>&nbsp;</label>
 							<div class="d-grid">
-								<button type="submit" class="btn btn-two btn-block"><i class="fa-thin fa-save text-white"></i>&nbsp;&nbsp;Update Property Type</button>
+                                @adminRoute('admin.update-rental-type')
+                                    <button type="submit" class="btn btn-two btn-block"><i class="fa-thin fa-save text-white"></i>&nbsp;&nbsp;Update Property Type</button>
+                                @endadminRoute
 							</div>
 						</div>
 					</div>
@@ -98,17 +90,17 @@
 		</div>
 	</div>
 	<div class="col-md-12 mt-5">
-		<div class="bg-white card-box border-20">
+		<div class="bg-white card-box border-20 dcx-form-section">
 			<table id="dataTable" class="table property-list-table">
 	            <thead>
 				  <tr>
 				    <th>#</th>
-				    <th>Title (EN)</th>
-				    <th>Title (KM)</th>
-				    <th>Icon</th>
-				    <th>Status</th>
-				    <th>In Menu</th>
-				    <th>Actions</th>
+				    <th>{{ __('Title (EN)') }}</th>
+				    <th>{{ __('Title (KM)') }}</th>
+				    <th>{{ __('Icon') }}</th>
+				    <th>{{ __('Status') }}</th>
+				    <th>{{ __('In Menu') }}</th>
+				    <th>{{ __('Actions') }}</th>
 				  </tr>
 				</thead>
 				<tbody>
@@ -122,26 +114,30 @@
 						<td><i class="{{ $t->icon }}"></i></td>
 						<td>
 							@if($t->status == 'active')
-								<div class="badge bg-success text-white">Active</div>
+								<div class="badge bg-success text-white">{{ __('Active') }}</div>
 							@elseif($t->status == 'inactive')
-								<div class="badge bg-danger text-white">Inactive</div>
+								<div class="badge bg-danger text-white">{{ __('Inactive') }}</div>
 							@endif
 						</td>
 						<td>
 							@if($t->in_menu == 'yes')
-								<div class="badge bg-success text-white">Yes</div>
+								<div class="badge bg-success text-white">{{ __('Yes') }}</div>
 							@elseif($t->in_menu == 'no')
-								<div class="badge bg-danger text-white">No</div>
+								<div class="badge bg-danger text-white">{{ __('No') }}</div>
 							@endif
 						</td>
 						<td>
 							<div class="action-dots float-end">
 	                            <button class="action-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-	                                <span></span>
+                                    <span class="adm-action-label">{{ __('Actions') }}</span><i class="bi bi-chevron-down" aria-hidden="true"></i>
 	                            </button>
 	                            <ul class="dropdown-menu dropdown-menu-end">
-					                <li><a class="dropdown-item " href="{{ route('admin.edit-rental-type',$t->id) }}"><i class="fa-regular fa-pencil"></i> Edit Type</a></li>
-									<li><a class="dropdown-item delete" href="javascript::void(0);" data-id="{{ $t->id }}"><i class="fa-regular fa-trash"></i> Delete Type</a></li>
+					                <li>@adminRoute('admin.edit-rental-type')
+<a class="dropdown-item " href="{{ route('admin.edit-rental-type',$t->id) }}"><i class="fa-regular fa-pencil"></i> {{ __('Edit Type') }}</a>
+@endadminRoute</li>
+									<li>@adminRoute('admin.delete-rental-type')
+<a class="dropdown-item delete" href="javascript::void(0);" data-id="{{ $t->id }}"><i class="fa-regular fa-trash"></i> {{ __('Delete Type') }}</a>
+@endadminRoute</li>
 	                            </ul>
 	                        </div>
 						</td>
@@ -150,7 +146,7 @@
 					@else
 					<tr>
 						<td></td>
-						<td>No Rental Type found</td>
+						<td>{{ __('No Rental Type found') }}</td>
 						<td></td>
 						<td></td>
 					</tr>
@@ -161,6 +157,9 @@
 		</div>
 	</div>
 </div>
+
+</div>
+</section>
 @endsection
 @section('script')
 <script type="text/javascript">
@@ -180,11 +179,21 @@
       autoWidth: true,
       responsive: true,
       buttons: [
-        { extend: 'copy', className: 'btn btn-sm btn-primary btn-bg' },
-        { extend: 'excel', className: 'btn btn-sm btn-primary btn-bg' },
-        { extend: 'csv', className: 'btn btn-sm btn-primary btn-bg' },
-        { extend: 'pdf', className: 'btn btn-sm btn-primary btn-bg' },
-        { extend: 'print', className: 'btn btn-sm btn-primary btn-bg' }
+        @adminCan('rental_types', 'copy')
+{ extend: 'copy', className: 'btn btn-sm btn-primary btn-bg' },
+@endadminCan
+        @adminCan('rental_types', 'export_excel')
+{ extend: 'excel', className: 'btn btn-sm btn-primary btn-bg' },
+@endadminCan
+        @adminCan('rental_types', 'export_csv')
+{ extend: 'csv', className: 'btn btn-sm btn-primary btn-bg' },
+@endadminCan
+        @adminCan('rental_types', 'export_pdf')
+{ extend: 'pdf', className: 'btn btn-sm btn-primary btn-bg' },
+@endadminCan
+        @adminCan('rental_types', 'print')
+{ extend: 'print', className: 'btn btn-sm btn-primary btn-bg' }
+@endadminCan
       ],
       lengthMenu: [
         [20, 30, 40,50,100, -1],
@@ -197,13 +206,13 @@
     $('.delete').click(function(){
 		var dataId = $(this).attr("data-id");
 		Swal.fire({
-		  title: "Are you sure?",
-		  text: "Once you confirm, this action cannot be undone!",
+		  title: @js(__('Are you sure?')),
+		  text: @js(__('Once you confirm, this action cannot be undone!')),
 		  icon: "warning",
 		  showCancelButton: true,
 		  confirmButtonColor: "#3085d6",
 		  cancelButtonColor: "#d33",
-		  confirmButtonText: "Yes, delete!"
+		  confirmButtonText: @js(__('Yes, delete!'))
 		}).then((result) => {
 		  if (result.isConfirmed) {
 		    window.open(`{{ route("admin.delete-rental-type", [":dataId"]) }}`.replace(':dataId', dataId),"_self");

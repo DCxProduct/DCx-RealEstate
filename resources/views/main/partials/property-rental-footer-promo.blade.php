@@ -3,11 +3,11 @@
         <div class="property-rental-page-shell">
             <div class="property-rental-promo-banner">
                 <div class="property-rental-promo-copy">
-                    <span class="property-rental-promo-kicker">Best Choice</span>
-                    <h3 class="property-rental-promo-title">Find Your <span>Dream Rental</span> Today</h3>
-                    <p class="property-rental-promo-text">Modern homes, villas, condos, and apartments ready for you.</p>
+                    <span class="property-rental-promo-kicker">{{ __('contents.frontend_offer_kicker') }}</span>
+                    <h3 class="property-rental-promo-title">{{ __('contents.frontend_offer_title') }}</h3>
+                    <p class="property-rental-promo-text">{{ __('contents.frontend_offer_text') }}</p>
                     <a href="{{ route('main.properties') }}" class="property-rental-promo-btn">
-                        <span>Explore Now</span>
+                        <span>{{ __('contents.frontend_offer_button') }}</span>
                         <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
@@ -18,29 +18,29 @@
                 <div class="property-rental-service-card">
                     <i class="bi bi-shield-check"></i>
                     <div>
-                        <strong>Verified Properties</strong>
-                        <span>All properties are checked</span>
+                        <strong>{{ __('contents.frontend_service_properties') }}</strong>
+                        <span>{{ __('contents.frontend_service_properties_text') }}</span>
                     </div>
                 </div>
                 <div class="property-rental-service-card">
                     <i class="bi bi-headset"></i>
                     <div>
-                        <strong>Trusted Agents</strong>
-                        <span>Professional & experienced</span>
+                        <strong>{{ __('contents.frontend_service_agents') }}</strong>
+                        <span>{{ __('contents.frontend_service_agents_text') }}</span>
                     </div>
                 </div>
                 <div class="property-rental-service-card">
                     <i class="bi bi-credit-card"></i>
                     <div>
-                        <strong>Secure Payments</strong>
-                        <span>Safe & reliable</span>
+                        <strong>{{ __('contents.frontend_service_payments') }}</strong>
+                        <span>{{ __('contents.frontend_service_payments_text') }}</span>
                     </div>
                 </div>
                 <div class="property-rental-service-card">
                     <i class="bi bi-headphones"></i>
                     <div>
-                        <strong>24/7 Support</strong>
-                        <span>We're here to help</span>
+                        <strong>{{ __('contents.frontend_service_support') }}</strong>
+                        <span>{{ __('contents.frontend_service_support_text') }}</span>
                     </div>
                 </div>
             </div>

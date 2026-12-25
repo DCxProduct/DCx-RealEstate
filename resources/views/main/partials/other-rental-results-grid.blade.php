@@ -2,147 +2,24 @@
     $resultStart = $rentals->firstItem();
     $resultEnd = $rentals->lastItem();
     $resultTotal = $rentals->total();
-    $showDemoRentals = $rentals->count() === 0;
-    $demoRentals = collect([
-        [
-            'title' => 'Single Villa',
-            'location' => 'Sen Sok, Phnom Penh',
-            'price' => 3500,
-            'bedrooms' => 5,
-            'bathrooms' => 3,
-            'furnished' => 'Yes',
-            'parking' => 2,
-            'images' => [
-                asset('main/images/listing/img_01.jpg'),
-                asset('main/images/listing/img_02.jpg'),
-                asset('main/images/listing/img_03.jpg'),
-                asset('main/images/listing/img_04.jpg'),
-            ],
-        ],
-        [
-            'title' => 'Queen Villa',
-            'location' => 'Dangkao, Phnom Penh',
-            'price' => 4500,
-            'bedrooms' => 6,
-            'bathrooms' => 4,
-            'furnished' => 'Full',
-            'parking' => 2,
-            'images' => [
-                asset('main/images/listing/img_05.jpg'),
-                asset('main/images/listing/img_06.jpg'),
-                asset('main/images/listing/img_07.jpg'),
-                asset('main/images/listing/img_08.jpg'),
-            ],
-        ],
-        [
-            'title' => 'Link House',
-            'location' => 'Chbar Ampov, Phnom Penh',
-            'price' => 3200,
-            'bedrooms' => 4,
-            'bathrooms' => 3,
-            'furnished' => 'Yes',
-            'parking' => 1,
-            'images' => [
-                asset('main/images/listing/img_09.jpg'),
-                asset('main/images/listing/img_10.jpg'),
-                asset('main/images/listing/img_11.jpg'),
-                asset('main/images/listing/floor_1.jpg'),
-            ],
-        ],
-        [
-            'title' => 'Link House',
-            'location' => 'Chbar Ampov, Phnom Penh',
-            'price' => 3300,
-            'bedrooms' => 4,
-            'bathrooms' => 3,
-            'furnished' => 'Full',
-            'parking' => 1,
-            'images' => [
-                asset('main/images/listing/img_04.jpg'),
-                asset('main/images/listing/floor_2.jpg'),
-                asset('main/images/listing/img_06.jpg'),
-                asset('main/images/listing/floor_3.jpg'),
-            ],
-        ],
-        [
-            'title' => 'Single Villa',
-            'location' => 'Sen Sok, Phnom Penh',
-            'price' => 3500,
-            'bedrooms' => 5,
-            'bathrooms' => 3,
-            'furnished' => 'Yes',
-            'parking' => 2,
-            'images' => [
-                asset('main/images/listing/img_02.jpg'),
-                asset('main/images/listing/img_08.jpg'),
-                asset('main/images/listing/floor_1.jpg'),
-                asset('main/images/listing/img_03.jpg'),
-            ],
-        ],
-        [
-            'title' => 'Single Villa',
-            'location' => 'Sen Sok, Phnom Penh',
-            'price' => 3500,
-            'bedrooms' => 5,
-            'bathrooms' => 3,
-            'furnished' => 'Full',
-            'parking' => 2,
-            'images' => [
-                asset('main/images/listing/img_03.jpg'),
-                asset('main/images/listing/floor_2.jpg'),
-                asset('main/images/listing/img_10.jpg'),
-                asset('main/images/listing/floor_3.jpg'),
-            ],
-        ],
-        [
-            'title' => 'Single Villa',
-            'location' => 'Sen Sok, Phnom Penh',
-            'price' => 3500,
-            'bedrooms' => 5,
-            'bathrooms' => 3,
-            'furnished' => 'Yes',
-            'parking' => 2,
-            'images' => [
-                asset('main/images/listing/img_07.jpg'),
-                asset('main/images/listing/img_09.jpg'),
-                asset('main/images/listing/floor_1.jpg'),
-                asset('main/images/listing/img_05.jpg'),
-            ],
-        ],
-        [
-            'title' => 'Single Villa',
-            'location' => 'Sen Sok, Phnom Penh',
-            'price' => 3500,
-            'bedrooms' => 5,
-            'bathrooms' => 3,
-            'furnished' => 'Yes',
-            'parking' => 2,
-            'images' => [
-                asset('main/images/listing/img_11.jpg'),
-                asset('main/images/listing/img_01.jpg'),
-                asset('main/images/listing/floor_2.jpg'),
-                asset('main/images/listing/img_06.jpg'),
-            ],
-        ],
-    ]);
-    $demoFillers = collect();
+    $hasRentals = $rentals->isNotEmpty();
 @endphp
 
 <section class="other-rental-page">
     <div class="container">
         <div class="other-rental-page-shell">
             <div class="other-rental-toolbar">
-                <span class="other-rental-toolbar-label">Sort by:</span>
+                <span class="other-rental-toolbar-label">{{ __('Sort by:') }}</span>
                 <div class="other-rental-sort-wrap">
                     <select id="sort-filter" class="other-rental-sort-select">
-                        <option {{ (!empty($sort) && $sort === 'new') || empty($sort) ? 'selected' : '' }} value="new">Newest</option>
-                        <option {{ !empty($sort) && $sort === 'lth' ? 'selected' : '' }} value="lth">Price Low</option>
-                        <option {{ !empty($sort) && $sort === 'htl' ? 'selected' : '' }} value="htl">Price High</option>
+                        <option {{ (!empty($sort) && $sort === 'new') || empty($sort) ? __('selected') : '' }} value="new">{{ __('Newest') }}</option>
+                        <option {{ !empty($sort) && $sort === 'lth' ? __('selected') : '' }} value="lth">{{ __('Price Low') }}</option>
+                        <option {{ !empty($sort) && $sort === 'htl' ? __('selected') : '' }} value="htl">{{ __('Price High') }}</option>
                     </select>
                 </div>
             </div>
 
-            @if(!$showDemoRentals)
+            @if($hasRentals)
             <div class="other-rental-grid">
                 @foreach($rentals as $rental)
                 @php
@@ -156,9 +33,9 @@
                     $province = \App\Models\Province::where('code', $rental->province)->first();
                     $district = \App\Models\District::where('code', $rental->district)->first();
                     $commune = \App\Models\Commune::where('code', $rental->commune)->first();
-                    $village = !empty(\App\Models\Commune::where('code', $rental->commune)->first()) ? \App\Models\Commune::where('code', $rental->commune)->first() : null;
+                    $village = !empty($rental->village) ? \App\Models\Village::where('code', $rental->village)->first() : $commune;
                     $type = \App\Models\Rental_Type::find($rental->type);
-                    $info = !empty($rental->Info) ? json_decode($rental->Info, true) : [];
+                    $info = !empty($rental->info) ? json_decode($rental->info, true) : [];
                     $typeTitle = strtolower((string) ($type->{'title_'.app()->getLocale()} ?? $type->title_en ?? ''));
                     $isMotorcycleRental = \Illuminate\Support\Str::contains($typeTitle, ['motorcycle', 'moto']);
 
@@ -174,7 +51,7 @@
 
                     $motorcycleBrand = $info['brand'] ?? ($info['model'] ?? '-');
                     $motorcycleTransmission = $info['transmission'] ?? '-';
-                    $motorcycleSeats = !empty($info['seats']) ? $info['seats'] : '2';
+                    $motorcycleSeats = !empty($info['seats']) ? $info['seats'] : '-';
                     $motorcycleRate = $settings->currency_symbol . number_format((float) $rental->price, 0) . '/Day';
 
                     $featureCatalog = [
@@ -241,10 +118,8 @@
                             <img src="{{ asset('uploads/media/' . $thumbImage) }}" alt="{{ $rental->{'title_'.app()->getLocale()} }}" class="other-rental-card-thumb">
                             @endforeach
                         </div>
-                        <span class="other-rental-card-badge">For<br>Rent</span>
-                        <a href="{{ route('main.add-wishlist',[$rental->id,'rental']) }}" class="other-rental-card-fav" aria-label="Add to wishlist">
-                            <i class="bi bi-heart"></i>
-                        </a>
+                        <span class="other-rental-card-badge">{{ __('For') }}<br>{{ __('Rent') }}</span>
+                        @include('shared.wishlist-button', ['listingId' => $rental->id, 'listingType' => 'rental', 'wishlistClass' => 'other-rental-card-fav', 'wishlistIcon' => 'bi bi-heart'])
                         <span class="other-rental-card-price">
                             {{ $settings->currency_symbol . number_format((float) $rental->price, 0) }}{{ $isMotorcycleRental ? ' / day' : ' / month' }}
                         </span>
@@ -284,224 +159,54 @@
                         <div class="other-rental-card-actions">
                             <a href="{{ route('main.view-rental', $rental->slug) }}" class="other-rental-card-action">
                                 <i class="bi bi-eye"></i>
-                                <span>View Details</span>
+                                <span>{{ __('View Details') }}</span>
                             </a>
                             <a href="{{ route('main.view-rental', $rental->slug) }}" class="other-rental-card-action is-primary">
                                 <i class="bi bi-telephone"></i>
-                                <span>Contact Agent</span>
+                                <span>{{ __('Contact Agent') }}</span>
                             </a>
                         </div>
                     </div>
                 </article>
                 @endforeach
 
-                @foreach($demoFillers as $demoRental)
-                <article class="other-rental-card">
-                    <div class="other-rental-card-media">
-                        <a href="javascript:void(0);" aria-label="{{ $demoRental['title'] }}">
-                            <img src="{{ $demoRental['images'][0] }}" alt="{{ $demoRental['title'] }}" class="other-rental-card-main-image">
-                        </a>
-                        <div class="other-rental-card-thumbs">
-                            @foreach(collect($demoRental['images'])->slice(1, 3) as $demoThumb)
-                            <img src="{{ $demoThumb }}" alt="{{ $demoRental['title'] }}" class="other-rental-card-thumb">
-                            @endforeach
-                        </div>
-                        <span class="other-rental-card-badge">For<br>Rent</span>
-                        <a href="javascript:void(0);" class="other-rental-card-fav" aria-label="Add to wishlist">
-                            <i class="bi bi-heart"></i>
-                        </a>
-                        <span class="other-rental-card-price">{{ $settings->currency_symbol . number_format((float) $demoRental['price'], 0) }} / month</span>
-                    </div>
-
-                    <div class="other-rental-card-body">
-                        <a href="javascript:void(0);" class="other-rental-card-title">{{ $demoRental['title'] }}</a>
-
-                        <div class="other-rental-card-location">
-                            <i class="bi bi-geo-alt"></i>
-                            <span>{{ $demoRental['location'] }}</span>
-                        </div>
-
-                        <div class="other-rental-card-features">
-                            <div class="other-rental-card-feature other-rental-card-feature--bedrooms">
-                                <span class="other-rental-card-feature-icon" aria-hidden="true">
-                                    <i class="fa-thin fa-bed-front"></i>
-                                </span>
-                                <div class="other-rental-card-feature-copy">
-                                    <strong>{{ $demoRental['bedrooms'] }}</strong>
-                                    <span>{{ __('contents.bedrooms') }}</span>
-                                </div>
-                            </div>
-                            <div class="other-rental-card-feature other-rental-card-feature--bathrooms">
-                                <span class="other-rental-card-feature-icon" aria-hidden="true">
-                                    <i class="fa-thin fa-bath"></i>
-                                </span>
-                                <div class="other-rental-card-feature-copy">
-                                    <strong>{{ $demoRental['bathrooms'] }}</strong>
-                                    <span>{{ __('contents.bathrooms') }}</span>
-                                </div>
-                            </div>
-                            <div class="other-rental-card-feature other-rental-card-feature--furnished">
-                                <span class="other-rental-card-feature-icon" aria-hidden="true">
-                                    <i class="fa-thin fa-house"></i>
-                                </span>
-                                <div class="other-rental-card-feature-copy">
-                                    <strong>{{ strcasecmp(trim((string) \Illuminate\Support\Str::of($demoRental['furnished'])->replaceMatches('/\bfurnished\b/i', '')), 'full') === 0 ? 'Fully' : (trim((string) \Illuminate\Support\Str::of($demoRental['furnished'])->replaceMatches('/\bfurnished\b/i', '')) ?: $demoRental['furnished']) }}</strong>
-                                    <span>{{ __('contents.furnished') }}</span>
-                                </div>
-                            </div>
-                            <div class="other-rental-card-feature other-rental-card-feature--parking">
-                                <span class="other-rental-card-feature-icon other-rental-card-feature-icon--parking" aria-hidden="true">
-                                    <i class="fa-thin fa-car-side other-rental-card-feature-icon-car"></i>
-                                    <i class="fa-thin fa-square-parking other-rental-card-feature-icon-badge"></i>
-                                </span>
-                                <div class="other-rental-card-feature-copy">
-                                    <strong>{{ $demoRental['parking'] }}</strong>
-                                    <span>{{ __('contents.carParking') }}</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="other-rental-card-actions">
-                            <a href="javascript:void(0);" class="other-rental-card-action">
-                                <i class="bi bi-eye"></i>
-                                <span>View Details</span>
-                            </a>
-                            <a href="javascript:void(0);" class="other-rental-card-action is-primary">
-                                <i class="bi bi-telephone"></i>
-                                <span>Contact Agent</span>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-                @endforeach
             </div>
 
             @include('main.partials.other-rental-pagination', ['paginator' => $rentals])
             @else
-            <div class="other-rental-grid">
-                @foreach($demoRentals as $demoRental)
-                <article class="other-rental-card">
-                    <div class="other-rental-card-media">
-                        <a href="javascript:void(0);" aria-label="{{ $demoRental['title'] }}">
-                            <img src="{{ $demoRental['images'][0] }}" alt="{{ $demoRental['title'] }}" class="other-rental-card-main-image">
-                        </a>
-                        <div class="other-rental-card-thumbs">
-                            @foreach(collect($demoRental['images'])->slice(1, 3) as $demoThumb)
-                            <img src="{{ $demoThumb }}" alt="{{ $demoRental['title'] }}" class="other-rental-card-thumb">
-                            @endforeach
-                        </div>
-                        <span class="other-rental-card-badge">For<br>Rent</span>
-                        <a href="javascript:void(0);" class="other-rental-card-fav" aria-label="Add to wishlist">
-                            <i class="bi bi-heart"></i>
-                        </a>
-                        <span class="other-rental-card-price">{{ $settings->currency_symbol . number_format((float) $demoRental['price'], 0) }} / month</span>
-                    </div>
-
-                    <div class="other-rental-card-body">
-                        <a href="javascript:void(0);" class="other-rental-card-title">{{ $demoRental['title'] }}</a>
-
-                        <div class="other-rental-card-location">
-                            <i class="bi bi-geo-alt"></i>
-                            <span>{{ $demoRental['location'] }}</span>
-                        </div>
-
-                        <div class="other-rental-card-features">
-                            <div class="other-rental-card-feature other-rental-card-feature--bedrooms">
-                                <span class="other-rental-card-feature-icon" aria-hidden="true">
-                                    <i class="fa-thin fa-bed-front"></i>
-                                </span>
-                                <div class="other-rental-card-feature-copy">
-                                    <strong>{{ $demoRental['bedrooms'] }}</strong>
-                                    <span>{{ __('contents.bedrooms') }}</span>
-                                </div>
-                            </div>
-                            <div class="other-rental-card-feature other-rental-card-feature--bathrooms">
-                                <span class="other-rental-card-feature-icon" aria-hidden="true">
-                                    <i class="fa-thin fa-bath"></i>
-                                </span>
-                                <div class="other-rental-card-feature-copy">
-                                    <strong>{{ $demoRental['bathrooms'] }}</strong>
-                                    <span>{{ __('contents.bathrooms') }}</span>
-                                </div>
-                            </div>
-                            <div class="other-rental-card-feature other-rental-card-feature--furnished">
-                                <span class="other-rental-card-feature-icon" aria-hidden="true">
-                                    <i class="fa-thin fa-house"></i>
-                                </span>
-                                <div class="other-rental-card-feature-copy">
-                                    <strong>{{ strcasecmp(trim((string) \Illuminate\Support\Str::of($demoRental['furnished'])->replaceMatches('/\bfurnished\b/i', '')), 'full') === 0 ? 'Fully' : (trim((string) \Illuminate\Support\Str::of($demoRental['furnished'])->replaceMatches('/\bfurnished\b/i', '')) ?: $demoRental['furnished']) }}</strong>
-                                    <span>{{ __('contents.furnished') }}</span>
-                                </div>
-                            </div>
-                            <div class="other-rental-card-feature other-rental-card-feature--parking">
-                                <span class="other-rental-card-feature-icon other-rental-card-feature-icon--parking" aria-hidden="true">
-                                    <i class="fa-thin fa-car-side other-rental-card-feature-icon-car"></i>
-                                    <i class="fa-thin fa-square-parking other-rental-card-feature-icon-badge"></i>
-                                </span>
-                                <div class="other-rental-card-feature-copy">
-                                    <strong>{{ $demoRental['parking'] }}</strong>
-                                    <span>{{ __('contents.carParking') }}</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="other-rental-card-actions">
-                            <a href="javascript:void(0);" class="other-rental-card-action">
-                                <i class="bi bi-eye"></i>
-                                <span>View Details</span>
-                            </a>
-                            <a href="javascript:void(0);" class="other-rental-card-action is-primary">
-                                <i class="bi bi-telephone"></i>
-                                <span>Contact Agent</span>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-                @endforeach
-            </div>
-
-            <div class="other-rental-pagination">
-                <span class="other-rental-pagination-link is-disabled" aria-label="Previous page">
-                    <i class="bi bi-chevron-left"></i>
-                </span>
-                <span class="other-rental-pagination-link is-active">1</span>
-                <span class="other-rental-pagination-link">2</span>
-                <span class="other-rental-pagination-link">3</span>
-                <span class="other-rental-pagination-link is-disabled">...</span>
-                <span class="other-rental-pagination-link">21</span>
-                <span class="other-rental-pagination-link" aria-label="Next page">
-                    <i class="bi bi-chevron-right"></i>
-                </span>
-            </div>
-            @endif
+           <div class="other-rental-card p-4 text-center" role="status">
+               <h3 class="h5">{{ __('contents.frontend_no_rentals') }}</h3>
+               <p>{{ __('contents.frontend_no_results_help') }}</p>
+           </div>
+           @endif
 
             <div class="other-rental-service-strip">
                 <div class="other-rental-service-card">
                     <i class="bi bi-shield-check"></i>
                     <div>
-                        <strong>Verified Properties</strong>
-                        <span>All Properties are checked</span>
+                        <strong>{{ __('contents.frontend_service_properties') }}</strong>
+                        <span>{{ __('contents.frontend_service_properties_text') }}</span>
                     </div>
                 </div>
                 <div class="other-rental-service-card">
                     <i class="bi bi-headset"></i>
                     <div>
-                        <strong>Trusted Agents</strong>
-                        <span>Professional & experienced</span>
+                        <strong>{{ __('contents.frontend_service_agents') }}</strong>
+                        <span>{{ __('contents.frontend_service_agents_text') }}</span>
                     </div>
                 </div>
                 <div class="other-rental-service-card">
                     <i class="bi bi-credit-card"></i>
                     <div>
-                        <strong>Secure Payments</strong>
-                        <span>Safe & reliable</span>
+                        <strong>{{ __('contents.frontend_service_payments') }}</strong>
+                        <span>{{ __('contents.frontend_service_payments_text') }}</span>
                     </div>
                 </div>
                 <div class="other-rental-service-card">
                     <i class="bi bi-headphones"></i>
                     <div>
-                        <strong>24/7 Support</strong>
-                        <span>We're here to help</span>
+                        <strong>{{ __('contents.frontend_service_support') }}</strong>
+                        <span>{{ __('contents.frontend_service_support_text') }}</span>
                     </div>
                 </div>
             </div>

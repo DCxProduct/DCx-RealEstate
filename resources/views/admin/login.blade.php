@@ -1,44 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}" translate="no">
 <head>
-    <title>Admin Login | {{ config('app.name') }}</title>
+    <title>{{ __('Admin Login |') }} {{ config('app.name') }}</title>
     <meta charset="utf-8">
+    <meta name="google" content="notranslate">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('main/css/bootstrap.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('main/css/style.css') }}" media="all">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" integrity="sha512-vKMx8UnXk60zUwyUnUPM3HbQo8QfmNx7+ltw8Pm5zLusl1XIfwcxo8DbWCqMGKaWeNxWA8yrx5v3SaVpMvR3CA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <style>
-        .wrapper {
-            width: 100%;
-            position: absolute;
-            background: linear-gradient(45deg,#F17C58, #E94584, #24AADB , #27DBB1,#FFDC18, #FF3706);
-            background-size: 600% 100%;
-            animation: gradient 16s linear infinite;
-            animation-direction: alternate;
-        }
-        @keyframes gradient {
-            0% {background-position: 0%}
-            100% {background-position: 100%}
-        }
-        a {
-            text-decoration: none;
-        }
-        .login-page {
-            width: 100%;
-            height: 100vh;
-            display: inline-block;
-            display: flex;
-            align-items: center;
-        }
-        .form-right i {
-            font-size: 100px;
-        }
-    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="{{ asset('main/css/admin-login.css') }}?v={{ filemtime(public_path('main/css/admin-login.css')) }}">
     <script src="{{ asset('main/vendor/jquery.min.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js" ></script>
+@include('shared.khmer-typography')
 </head>
-<body>
+<body class="admin-login-page">
     @if (session()->has('error'))
       <script type="text/javascript">toastr.error('{{ session("error") }}');</script>
     @endif
@@ -50,59 +26,51 @@
         <script type="text/javascript">toastr.error('{{ $error }}');</script>
       @endforeach
     @endif
-    <div class="wrapper">
-        <div class="login-page">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-10 offset-lg-1">
-                        <div class="bg-white shadow rounded">
-                            <div class="row">
-                                <div class="col-md-7 pe-0">
-                                    <div class="form-left h-100 py-5 px-5">
-                                        <form method="post" action="{{ route('auth.verify-admin') }}" class="row g-4">
-                                            @csrf
-                                                <div class="col-12">
-                                                    <label>Username<span class="text-danger">*</span></label>
-                                                    <div class="input-group">
-                                                        <div class="input-group-text"><i class="bi bi-person-fill"></i></div>
-                                                        <input name="email" value="{{ old('email') }}" type="email" class="form-control" placeholder="Enter Email">
-                                                    </div>
-                                                </div>
-
-                                                <div class="col-12">
-                                                    <label>Password<span class="text-danger">*</span></label>
-                                                    <div class="input-group">
-                                                        <div class="input-group-text"><i class="bi bi-lock-fill"></i></div>
-                                                        <input name="password" type="password" class="form-control" placeholder="Enter Password">
-                                                    </div>
-                                                </div>
-                                                <div class="input-group">
-                                                    <label for="remember">Keep me logged in&nbsp;&nbsp;</label>
-                                                    <input name="remember" type="checkbox" value="remember" id="remember">
-                                                </div>
-                                                <div class="d-grid">
-                                                    <button type="submit" class="btn btn-primary btn-block px-4">login</button>
-                                                </div>
-                                                
-                                                <div class="col-sm-6">
-                                                    <a href="#" class="text-primary">Forgot Password?</a>
-                                                </div>
-                                        </form>
-                                    </div>
-                                </div>
-                                <div class="col-md-5 ps-0 d-none d-md-block">
-                                    <div class="form-right h-100 bg-primary text-white text-center p-5">
-                                        <div class="mt-5 pt-5">&nbsp;</div>
-                                        <i class="fa-thin fa-user mt-5"></i>
-                                        <h2 class="fs-1 text-white">Welcome Back Admin!!!</h2>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    @php
+        $loginBrand = trim((string) config('app.name'));
+        $loginBrand = $loginBrand !== '' && $loginBrand !== 'Laravel' ? $loginBrand : 'RentalX';
+        $loginSettings = \App\Models\Setting::find(1);
+        $loginLogo = !empty($loginSettings->header_logo)
+            ? asset('uploads/media/'.$loginSettings->header_logo)
+            : asset('main/images/logo/logo_01.svg');
+    @endphp
+    <main id="adminLogin" aria-labelledby="admin-login-title">
+        <header class="admin-login-topbar">
+            <a class="admin-login-brand" href="{{ route('main.home') }}"><img src="{{ $loginLogo }}" alt="{{ $loginBrand }}"></a>
+            <div class="admin-login-topbar-actions">
+                <span class="admin-login-workspace">{{ __('ADMIN WORKSPACE') }}</span>
+                <a class="admin-login-website" href="{{ route('main.home') }}">{{ __('View Website') }} <span aria-hidden="true">&nearr;</span></a>
             </div>
+        </header>
+        <div class="admin-login-stage">
+        <div class="admin-login-shell">
+            <section class="admin-login-form-panel">
+                <div class="admin-login-form-content">
+                    <div class="admin-login-heading">
+                        <span class="admin-login-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 7 3v5c0 5-7 10-7 10S5 16 5 11V6l7-3Z"/><path d="m9 11 2 2 4-4"/></svg></span>
+                        <h1 id="admin-login-title">{{ __('Sign in') }}</h1>
+                        <p>{{ __('Sign in to your admin workspace.') }}</p>
+                    </div>
+                    <form method="post" action="{{ route('auth.verify-admin') }}">
+                        @csrf
+                        <div class="admin-login-field">
+                            <label for="admin-login-email">{{ __('Email address') }} <span aria-hidden="true">*</span></label>
+                            <input id="admin-login-email" name="email" value="{{ old('email') }}" type="email" autocomplete="username" placeholder="{{ __('Enter Email') }}">
+                        </div>
+                        <div class="admin-login-field">
+                            <label for="admin-login-password">{{ __('Password') }} <span aria-hidden="true">*</span></label>
+                            <input id="admin-login-password" name="password" type="password" autocomplete="current-password" placeholder="{{ __('Enter Password') }}">
+                        </div>
+                        <div class="admin-login-options">
+                            <div><input name="remember" type="checkbox" value="remember" id="remember"><label for="remember">{{ __('Keep me logged in') }}</label></div>
+                        </div>
+                        <button type="submit" class="admin-login-submit">{{ __('Sign in') }}</button>
+                    </form>
+                    <div class="admin-login-form-footer"><span>{{ $loginBrand }}</span><span aria-hidden="true">&middot;</span><span>&copy; {{ date('Y') }}</span></div>
+                </div>
+            </section>
         </div>
-    </div>
+        </div>
+    </main>
 </body>
 </html>

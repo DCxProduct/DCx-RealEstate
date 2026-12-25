@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('title') Home @endsection
+@section('title') {{ __('Home') }} @endsection
 @section('style')
 <!-- Swiper CSS -->
 <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
@@ -1285,6 +1285,15 @@
 
 	@media (max-width: 575.98px) {
 	}
+
+    .app-feedback-review-card{min-width:0}
+    .app-feedback-testimonial blockquote{margin:0 0 10px;font-size:13px;line-height:1.6;max-height:120px;overflow-y:auto;overflow-wrap:anywhere;color:#091834}
+    .app-feedback-testimonial .app-feedback-avatar{display:block;width:40px;height:40px;margin:0 auto 8px;border-radius:50%;object-fit:cover}
+    .app-feedback-testimonial strong,.app-feedback-testimonial small{display:block;overflow-wrap:anywhere;color:#091834}
+    .app-feedback-testimonial strong{font-size:13px;line-height:1.4}
+    .app-feedback-testimonial small,.app-feedback-empty{font-size:11px;line-height:1.5}
+    .app-feedback-review-card .feedback-pagination{margin-top:10px}
+
 </style>
 @endsection
 
@@ -1431,34 +1440,34 @@
 			<div class="home-flow-search-panel">
 				<div class="home-flow-search-wrap">
 					<div class="home-flow-search-card">
-						<div class="home-flow-search-title">Find anything, fast search here</div>
+						<div class="home-flow-search-title">{{ __('Find anything, fast search here') }}</div>
 						<form id="home-flow-search-form" action="{{ route('main.search-query') }}" method="get">
 							<input type="hidden" name="sort" value="new">
 							<input type="hidden" name="listing_mode" id="listing-mode" value="buy">
 							<div class="home-flow-mode-tabs">
-								<button type="button" class="search-mode-btn active" data-mode="buy" data-action="{{ route('main.search-query') }}">Buy</button>
-								<button type="button" class="search-mode-btn" data-mode="rent" data-action="{{ route('main.search-rental') }}">Rent</button>
-								<button type="button" class="search-mode-btn" data-mode="sell" data-action="{{ route('main.search-query') }}">Sell</button>
+								<button type="button" class="search-mode-btn active" data-mode="buy" data-action="{{ route('main.search-query') }}">{{ __('Buy') }}</button>
+								<button type="button" class="search-mode-btn" data-mode="rent" data-action="{{ route('main.search-rental') }}">{{ __('Rent') }}</button>
+								<button type="button" class="search-mode-btn" data-mode="sell" data-action="{{ route('main.search-query') }}">{{ __('Sell') }}</button>
 							</div>
 							<div class="home-flow-search-grid">
 								<div class="flow-field">
-									<label for="home-flow-type">Property Type</label>
+									<label for="home-flow-type">{{ __('Property Type') }}</label>
 									<select name="type" id="home-flow-type" class="form-select">
-										<option value="">Any Type</option>
+										<option value="">{{ __('Any Type') }}</option>
 										@foreach($propertyTypeOptions as $typeOption)
 										<option value="{{ $typeOption['id'] }}">{{ $typeOption['label'] }}</option>
 										@endforeach
 									</select>
 								</div>
 								<div class="flow-field">
-									<label for="home-flow-keyword">Keyword</label>
-									<input type="text" name="keyword" id="home-flow-keyword" class="form-control" placeholder="Enter a keyword">
+									<label for="home-flow-keyword">{{ __('Keyword') }}</label>
+									<input type="text" name="keyword" id="home-flow-keyword" class="form-control" placeholder="{{ __('Enter a keyword') }}">
 								</div>
 							</div>
 							<div class="home-flow-location-row">
 								<div class="flow-icon"><i class="fa-regular fa-location-dot"></i></div>
-								<input type="text" name="location" class="home-flow-location-input" list="home-flow-location-list" placeholder="Location, project or area name">
-								<button type="submit" class="home-flow-search-submit" aria-label="Search">
+								<input type="text" name="location" class="home-flow-location-input" list="home-flow-location-list" placeholder="{{ __('Location, project or area name') }}">
+								<button type="submit" class="home-flow-search-submit" aria-label="{{ __('Search') }}">
 									<i class="fa-regular fa-magnifying-glass"></i>
 								</button>
 							</div>
@@ -1482,16 +1491,16 @@
 		$popularLocations = \App\Models\Province::whereNotNull('code')->limit(10)->pluck('code');
 	}
 @endphp
-<div class="home-flow-banner-label">Popular Location</div>
+<div class="home-flow-banner-label">{{ __('Popular Location') }}</div>
 @if($popularLocations->count() > 0)
 <section class="popular-location-strip">
 	<div class="popular-location-shell">
 		<div class="popular-location-top">
-			<a href="{{ route('main.properties') }}" class="popular-location-viewall">View all</a>
-			<button type="button" class="popular-location-nav popular-location-prev" aria-label="Previous locations">
+			<a href="{{ route('main.properties') }}" class="popular-location-viewall">{{ __('View all') }}</a>
+			<button type="button" class="popular-location-nav popular-location-prev" aria-label="{{ __('Previous locations') }}">
 				<i class="bi bi-chevron-left"></i>
 			</button>
-			<button type="button" class="popular-location-nav popular-location-next" aria-label="Next locations">
+			<button type="button" class="popular-location-nav popular-location-next" aria-label="{{ __('Next locations') }}">
 				<i class="bi bi-chevron-right"></i>
 			</button>
 		</div>
@@ -1510,7 +1519,7 @@
 					<a href="{{ route('main.search-query', ['province' => $d]) }}" class="popular-location-card"
 						style="background-image: url('{{ asset("uploads/Province/$districtImage") }}');">
 						<div class="popular-location-card-content">
-							<span class="popular-location-card-title">{{ $district->{'name_'.app()->getLocale()} ?? 'Location' }}</span>
+							<span class="popular-location-card-title">{{ $district->{'name_'.app()->getLocale()} ?? __('Location') }}</span>
 							<span class="popular-location-card-meta">
 								<i class="fa-solid fa-location-dot"></i>
 								{{ $districtMetaText }}
@@ -1524,16 +1533,16 @@
 	</div>
 </section>
 @endif
-<div class="home-flow-banner-label">Feature Villa</div>
+<div class="home-flow-banner-label">{{ __('Feature Villa') }}</div>
 @if($featureVillas->count() > 0)
 <section class="popular-location-strip">
 	<div class="popular-location-shell">
 		<div class="popular-location-top">
-			<a href="{{ route('main.properties') }}" class="popular-location-viewall">View all</a>
-			<button type="button" class="popular-location-nav feature-villa-prev" aria-label="Previous villas">
+			<a href="{{ route('main.properties') }}" class="popular-location-viewall">{{ __('View all') }}</a>
+			<button type="button" class="popular-location-nav feature-villa-prev" aria-label="{{ __('Previous villas') }}">
 				<i class="bi bi-chevron-left"></i>
 			</button>
-			<button type="button" class="popular-location-nav feature-villa-next" aria-label="Next villas">
+			<button type="button" class="popular-location-nav feature-villa-next" aria-label="{{ __('Next villas') }}">
 				<i class="bi bi-chevron-right"></i>
 			</button>
 		</div>
@@ -1553,7 +1562,7 @@
 						optional($featureVilla->district)->{'name_'.app()->getLocale()} ?? null,
 						optional($featureVilla->province)->{'name_'.app()->getLocale()} ?? null,
 					])->filter()->take(2)->implode(', ');
-					$featureLocation = $featureLocation !== '' ? $featureLocation : trim($featureVilla->address ?: 'Phnom Penh');
+					$featureLocation = $featureLocation !== '' ? $featureLocation : trim($featureVilla->address ?? '');
 				@endphp
 				<div class="swiper-slide">
 					<a href="{{ route('main.view-property', $featureVilla->slug) }}" class="popular-location-card"
@@ -1574,44 +1583,30 @@
 </section>
 @endif
 @php
-	$listedCount = \App\Models\Property::where('user_type', 'admin')->count()
-		+ \App\Models\OtherRental::where('user_type', 'admin')->count();
-	$happyClientCount = \App\Models\User::count();
-	$experienceCount = 20;
-	$offerStats = [
-		[
-			'icon' => 'bi bi-house-door',
-			'value' => number_format($listedCount > 0 ? $listedCount : 2000).'+',
-			'label' => 'Properties Listed',
-		],
-		[
-			'icon' => 'bi bi-people',
-			'value' => number_format($happyClientCount > 0 ? $happyClientCount : 1500).'+',
-			'label' => 'Happy Clients',
-		],
-		[
-			'icon' => 'bi bi-trophy',
-			'value' => $experienceCount.'+',
-			'label' => 'Years Experience',
-		],
-		[
-			'icon' => 'bi bi-headset',
-			'value' => '24/7',
-			'label' => 'Support Service',
-		],
-	];
-	$appPromoImage = !empty($settings->app_image) ? asset("uploads/media/{$settings->app_image}") : asset('uploads/media/app.png');
+	$listedCount = $featured_properties->total();
+    $otherRentalCount = \App\Models\OtherRental::where('user_type', 'admin')
+        ->when($settings->verified_properties_only === 'yes', fn ($query) => $query->where('status', 'verified'))->count();
+    $happyClientCount = \App\Models\User::count();
+    $offerStats = [
+        ['icon'=>'bi bi-house-door', 'value'=>number_format($listedCount), 'label'=>__('contents.frontend_properties_listed')],
+        ['icon'=>'bi bi-people', 'value'=>number_format($happyClientCount), 'label'=>__('contents.frontend_registered_members')],
+        ['icon'=>'bi bi-building', 'value'=>number_format($otherRentalCount), 'label'=>__('contents.frontend_other_rentals')],
+        ['icon'=>'bi bi-layers', 'value'=>number_format($plans->count()), 'label'=>__('contents.frontend_active_plans')],
+    ];
+    $appPromoImage = !empty($settings->app_image) ? asset('uploads/media/'.$settings->app_image) : asset('uploads/media/app.png');
+    $appStoreUrl = trim(__('contents.frontend_app_store_url'));
+    $playStoreUrl = trim(__('contents.frontend_play_store_url'));
 @endphp
 <section class="feature-offer-section">
 	<div class="container container-large">
 		<div class="feature-offer-shell">
 			<div class="feature-offer-banner">
 				<div class="feature-offer-content">
-					<div class="feature-offer-kicker">Special Offer!</div>
-					<h3 class="feature-offer-title">Get up to <span class="highlight">20% OFF</span></h3>
-					<div class="feature-offer-text">on selected properties</div>
+					<div class="feature-offer-kicker">{{ __('Special Offer!') }}</div>
+					<h3 class="feature-offer-title">{{ __('Get up to') }} <span class="highlight">{{ __('20% OFF') }}</span></h3>
+					<div class="feature-offer-text">{{ __('on selected properties') }}</div>
 					<a href="{{ route('main.properties') }}" class="feature-offer-btn">
-						<span>View All Deals</span>
+						<span>{{ __('View All Deals') }}</span>
 						<i class="bi bi-chevron-right"></i>
 					</a>
 				</div>
@@ -1631,84 +1626,19 @@
 	</div>
 </section>
 <!-- /.block-feature-ten -->
-<!-- @if($testimonials->count() > 0) -->
-<!--
-		=====================================================
-			Feedback Section Three
-		=====================================================
-		-->
-<!-- <div class="feedback-section-three">
-	<div class="container">
-		<div class="bg-line position-relative z-1 pt-60  pb-40">
-			<div class="row gx-lg-0">
-				<div class="col-lg-5 col-md-8">
-					<div class="title-one">
-						<div class="upper-title color">CLIENT Feedback</div>
-						<h2 class="font-garamond text-white fs-lg">Don’t Trust us, Trust Our <span class="color">Client.</span></h2>
-					</div>
-				</div>
-				{{-- ✅ TESTIMONIALS (Swiper + autoplay 3s + fade + clickable dots) --}}
-				<div class="col-lg-6 ms-auto">
-					<div class="feedback-bg-wrapper md-mt-60 position-relative z-1">
-						<div class="icon d-flex align-items-center justify-content-center rounded-circle">
-							<img src="{{ asset('main/images/lazy.svg') }}"
-								data-src="{{ asset('main/images/icon/icon_14.svg') }}"
-								alt=""
-								class="lazy-img">
-						</div>
-
-						<div class="swiper feedbackSwiper">
-							<div class="swiper-wrapper">
-								@foreach($testimonials as $t)
-								<div class="swiper-slide">
-									<div class="feedback-block-three">
-										<blockquote>"{!! $t->description !!}"</blockquote>
-										<div class="d-flex justify-content-end align-items-center">
-											<div class="text-end pe-3 pe-lg-5">
-												<div class="name fs-22 text-white mb-5">{{ $t->name }}</div>
-												<div class="fs-18 text-white opacity-75">{{ $t->title }}</div>
-											</div>
-											<img src="{{ asset("uploads/media/$t->image") }}" alt="" class="avatar">
-										</div>
-									</div>
-								</div>
-								@endforeach
-							</div>
-						</div>
-
-						<div class="swiper-pagination feedback-pagination text-start"></div>
-
-						<div class="rating-box">
-							<img src="{{ asset('main/images/lazy.svg') }}"
-								data-src="{{ asset('main/images/shape/shape_25.svg') }}"
-								alt=""
-								class="lazy-img">
-							<div class="rate fw-500">5 /5 <br><span>Rating</span></div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<img src="{{ asset('main/images/lazy.svg') }}" data-src="{{ asset('main/images/shape/shape_26.svg') }}" alt="" class="lazy-img shapes shape_01">
-			<img src="{{ asset('main/images/lazy.svg') }}" data-src="{{ asset('main/images/shape/shape_27.svg') }}" alt="" class="lazy-img shapes shape_02" id="star">
-		</div>
-	</div>
-</div> -->
-<!-- /.feedback-section-three -->
-<!-- @endif -->
-
 <section class="app-download-section">
 	<div class="container container-large">
 		<div class="app-download-grid">
 			<div class="app-download-shell">
 				<div class="app-download-copy">
-					<div class="app-download-kicker">Download Our App</div>
-					<h3 class="app-download-title"><span class="line">Find Properties</span><span class="line">anytime, anywhere</span></h3>
-					<p class="app-download-text">Get the RentalX app and search on the go.</p>
+					<div class="app-download-kicker">{{ __('Download Our App') }}</div>
+					<h3 class="app-download-title"><span class="line">{{ __('Find Properties') }}</span><span class="line">{{ __('anytime, anywhere') }}</span></h3>
+					<p class="app-download-text">{{ __('Get the RentalX app and search on the go.') }}</p>
 					<div class="app-download-badges">
-						<a href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer" class="app-download-badge">
+						<a href="{{ filter_var($appStoreUrl, FILTER_VALIDATE_URL) && str_starts_with($appStoreUrl, 'https://') ? $appStoreUrl : 'https://www.apple.com/app-store/' }}" target="_blank" rel="noopener noreferrer" class="app-download-badge">
 							<img src="{{ asset('uploads/media/apple.webp') }}" alt="Download on the App Store">
 						</a>
-						<a href="https://play.google.com/store/games?device=windows" target="_blank" rel="noopener noreferrer" class="app-download-badge">
+						<a href="{{ filter_var($playStoreUrl, FILTER_VALIDATE_URL) && str_starts_with($playStoreUrl, 'https://') ? $playStoreUrl : 'https://play.google.com/store/games?device=windows' }}" target="_blank" rel="noopener noreferrer" class="app-download-badge">
 							<img src="{{ asset('uploads/media/android.png') }}" alt="Get it on Google Play">
 						</a>
 					</div>
@@ -1717,30 +1647,37 @@
 					<img src="{{ $appPromoImage }}" alt="RentalX mobile app preview" class="app-download-phone">
 				</div>
 			</div>
-			<div class="app-feedback-card">
-				<div class="app-feedback-kicker">Client Feedback</div>
+			<div class="app-feedback-card" id="client-feedback">
+				<div class="app-feedback-kicker">{{ __('Client Feedback') }}</div>
 				<div class="app-feedback-badge">
 					<div class="app-feedback-sticker">
 						<div class="app-feedback-sticker-main">
-							<h3 class="app-feedback-title">Don't<br><span class="accent">Trust Us,</span><br>Trust<br><span class="accent">Our Client.</span></h3>
+							<h3 class="app-feedback-title">{{ __('Don\'t') }}<br><span class="accent">{{ __('Trust Us,') }}</span><br>{{ __('Trust') }}<br><span class="accent">{{ __('Our Client.') }}</span></h3>
 						</div>
 						<div class="app-feedback-review">
 							<div class="app-feedback-chip" aria-hidden="true"><i class="bi bi-hand-thumbs-up-fill"></i></div>
 							<div class="app-feedback-review-card">
-								<div class="app-feedback-stars" aria-hidden="true">★★★★★</div>
-								<div class="app-feedback-lines" aria-hidden="true">
-									<span></span>
-									<span></span>
-								</div>
-								<div class="app-feedback-people" aria-hidden="true">
-									<span class="app-feedback-person"></span>
-									<span class="app-feedback-person is-main"></span>
-									<span class="app-feedback-person"></span>
-								</div>
+                                @if($testimonials->isNotEmpty())
+                                <div class="swiper feedbackSwiper" aria-label="{{ __('contents.frontend_client_feedback') }}">
+                                    <div class="swiper-wrapper">
+                                        @foreach($testimonials as $testimonial)
+                                        <article class="swiper-slide app-feedback-testimonial">
+                                            <blockquote>{{ strip_tags($testimonial->description ?? '') }}</blockquote>
+                                            @if($testimonial->image)<img src="{{ asset('uploads/media/'.$testimonial->image) }}" alt="{{ $testimonial->name }}" class="app-feedback-avatar" loading="lazy">@endif
+                                            <strong>{{ $testimonial->name }}</strong>
+                                            <small>{{ $testimonial->title }}</small>
+                                        </article>
+                                        @endforeach
+                                    </div>
+                                    <div class="feedback-pagination"></div>
+                                </div>
+                                @else
+                                <p class="app-feedback-empty">{{ __('contents.frontend_no_feedback') }}</p>
+                                @endif
 							</div>
 							<div class="app-feedback-chip" aria-hidden="true"><i class="bi bi-emoji-smile-fill"></i></div>
 						</div>
-						<p class="app-feedback-note">Real people. Real feedback. Real results.</p>
+						<p class="app-feedback-note">{{ __('Real people. Real feedback. Real results.') }}</p>
 					</div>
 				</div>
 			</div>
@@ -1748,19 +1685,19 @@
 	</div>
 	<div class="app-download-newsletter-wrap">
 		<div class="container container-large">
-			<div class="app-download-newsletter" aria-label="Newsletter signup">
+			<div class="app-download-newsletter" aria-label="{{ __('Newsletter signup') }}">
 				<div class="app-download-newsletter-copy">
 					<span class="app-download-newsletter-icon">
 						<i class="bi bi-envelope"></i>
 					</span>
 					<div>
-						<h4 class="app-download-newsletter-title">Subscribe to our newsletter</h4>
-						<p class="app-download-newsletter-text">Get the latest properties and update delivery to your inbox.</p>
+						<h4 class="app-download-newsletter-title">{{ __('Subscribe to our newsletter') }}</h4>
+						<p class="app-download-newsletter-text">{{ __('Get the latest properties and update delivery to your inbox.') }}</p>
 					</div>
 				</div>
 				<div class="app-download-newsletter-form">
-					<input type="email" placeholder="Enter your email address" aria-label="Email address">
-					<button type="button">Subscribe</button>
+					<input type="email" placeholder="{{ __('Enter your email address') }}" aria-label="{{ __('Email address') }}">
+					<button type="button">{{ __('Subscribe') }}</button>
 				</div>
 			</div>
 		</div>
@@ -2066,22 +2003,27 @@
 <!-- add animation -->
 <script>
 	document.addEventListener('DOMContentLoaded', function() {
-		new Swiper('.feedbackSwiper', {
+		const feedback = document.querySelector('.feedbackSwiper');
+		if (!feedback) return;
+		const multipleTestimonials = feedback.querySelectorAll('.swiper-slide').length > 1;
+		new Swiper(feedback, {
 			slidesPerView: 1,
-			loop: true,
+			loop: multipleTestimonials,
 			speed: 600,
 
 			// ✅ fade effect
 			effect: 'fade',
+            autoHeight: true,
+            watchOverflow: true,
 			fadeEffect: {
 				crossFade: true
 			},
 
 			// ✅ autoplay 3s
-			autoplay: {
+			autoplay: multipleTestimonials ? {
 				delay: 3000,
 				disableOnInteraction: false,
-			},
+			} : false,
 			pagination: {
 				el: '.feedback-pagination',
 				clickable: true, // ✅ click dots

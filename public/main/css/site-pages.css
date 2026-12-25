@@ -1,0 +1,9 @@
+.site-information .inner-banner .bg-wrapper{background-image:url('../images/media/img_51.jpg');background-position:center;background-size:cover}
+.site-information .inner-banner h1{font-size:clamp(42px,6vw,90px);line-height:1.1}
+.site-information-content{padding-top:70px;padding-bottom:70px;max-width:1120px}
+.site-information-content h2{font-size:38px;margin-bottom:18px}
+.site-information-content h3{font-size:25px;margin:30px 0 12px}
+.site-information-content p{line-height:1.8;margin-bottom:20px}
+.site-information-links{display:flex;flex-wrap:wrap;gap:24px;margin-top:32px}
+.site-information-links a{text-decoration:underline}
+@media(max-width:575px){.site-information-content{padding-top:40px;padding-bottom:40px}.site-information-content h2{font-size:29px}.site-information-content h3{font-size:22px}}

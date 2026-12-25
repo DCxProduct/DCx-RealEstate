@@ -91,7 +91,10 @@
 </style>
 @endsection
 @section('content')
-<h2 class="main-title d-block d-lg-none">{{ __('contents.newOtherRental') }}</h2>
+<section class="dcx-form-panel">
+<div class="dcx-form-heading"><div class="dcx-form-heading-copy"><h1>@yield('title')</h1></div></div>
+<div class="dcx-form-content">
+
 <form method="post" enctype="multipart/form-data"  action="{{ route('admin.submit-other-rental') }}">
 	@csrf
 	<!-- Progress Bar -->
@@ -100,8 +103,8 @@
              style="width: 0%;" aria-valuemin="0" aria-valuemax="100"></div>
     </div>
     <div class="form-step active">
-		<div class="bg-white card-box border-20">
-			<h4 class="dash-title-three">Address & Location</h4>
+		<div class="bg-white card-box border-20 dcx-form-section">
+			<h4 class="dash-title-three">{{ __('Address & Location') }}</h4>
 			<input type="hidden" name="latitude" id="latitude">
 			<input type="hidden" name="longitude" id="longitude">
 			<div class="row">
@@ -146,13 +149,13 @@
 		        </div>
 				<div class="col-md-6 notranslate">
                     <div class="dash-input-wrapper mb-25">
-                        <label for="street">Street</label>
+                        <label for="street">{{ __('Street') }}</label>
                         <input type="text" name="street" value="{{ old('street') }}" id="street" placeholder="145/A, Ranchview">
                     </div>
                 </div>
                 <div class="col-md-6 notranslate">
                     <div class="dash-input-wrapper mb-25">
-                        <label for="home">Home</label>
+                        <label for="home">{{ __('Home') }}</label>
                         <input type="text" name="home" value="{{ old('home') }}" id="home" placeholder="145/A, Ranchview">
                     </div>
                 </div>
@@ -164,33 +167,33 @@
 		        </div> --}}
                 <div class="col-12">
                     <div class="dash-input-wrapper mb-25">
-                        <label for="address">Address</label>
-                        <input type="text" name="address" value="{{ old('address') }}" id="address" placeholder="Address will auto-generate" readonly style="background-color: #f3f4f6; cursor: not-allowed;">
+                        <label for="address">{{ __('Address') }}</label>
+                        <input type="text" name="address" value="{{ old('address') }}" id="address" placeholder="{{ __('Address will auto-generate') }}" readonly style="background-color: #f3f4f6; cursor: not-allowed;">
                     </div>
                 </div>
 			</div>
 			<br>
-			<label class="d-none" id="map-label" >Drag and Drop the Marker to Select the Location:</label>
+			<label class="d-none" id="map-label" >{{ __('Drag and Drop the Marker to Select the Location:') }}</label>
 			<div id="map"></div>
 			<div class="grid">
-                <button type="button" class="btn-two btn-block w-100 next-step mt-3">Next</button>
+                <button type="button" class="btn-two btn-block w-100 next-step mt-3">{{ __('Next') }}</button>
             </div>
 		</div>
 		<!-- /.card-box -->
 	</div>
 
 	<div class="form-step">
-		<div class="bg-white card-box border-20 mt-40">
+		<div class="bg-white card-box border-20 mt-40 dcx-form-section">
 		    <h4 class="dash-title-three">{{ __('contents.overview') }}</h4>
 		    <div class="row">
 			    <div class="dash-input-wrapper mb-30">
-			        <label for="title">Rental Title*</label>
-			        <input id="title" type="text" name="title" value="{{ old('title') }}"  placeholder="Your Rental Name" data-error="Rental title is required" required>
+			        <label for="title">{{ __('Rental Title*') }}</label>
+			        <input id="title" type="text" name="title" value="{{ old('title') }}"  placeholder="{{ __('Your Rental Name') }}" data-error="Rental title is required" required>
 			    </div>
 			    <!-- /.dash-input-wrapper -->
 			    <div class="dash-input-wrapper mb-30">
 			        <label for="description">{{ __('contents.descEN') }}</label>
-			        <textarea id="description" name="description" class="size-lg" placeholder="Write about Rental..." data-error="{{ __('contents.descEN') }}  is required.">{{ old('description') }}</textarea>
+			        <textarea id="description" name="description" class="size-lg" placeholder="{{ __('Write about Rental...') }}" data-error="{{ __('contents.descEN') }}  is required.">{{ old('description') }}</textarea>
 			    </div>
 			    <!-- /.dash-input-wrapper -->
 		    </div>
@@ -200,60 +203,62 @@
 		    	@if(empty($variations))
 		        <div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
-						<label for="price">Price*<span class="d-none" id="avrPrice"><br><small>{{ __('contents.avrPrice') }}</small></span></label>
-		                <input  name="price" id="price" type="number" min="0.01" step="0.01" placeholder="Your Price" value="{{ old('price') }}" required data-error="Price is required.">
+						<label for="price">{{ __('Price*') }}<span class="d-none" id="avrPrice"><br><small>{{ __('contents.avrPrice') }}</small></span></label>
+		                <input  name="price" id="price" type="number" min="0.01" step="0.01" placeholder="{{ __('Your Price') }}" value="{{ old('price') }}" required data-error="Price is required.">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
 		        @endif
 		        <div class="<?= (empty($variations))?'col-md-6':'col-md-12'; ?>">
 		            <div class="dash-input-wrapper mb-30">
-						<label for="contact">Contact No.*</label>
-		                <input  id="contact" name="contact" type="tel" value="{{ old('contact') }}" placeholder="Your Contact Number." required="required" data-error="Contact No. is required" value="{{ old('contact') }}">
+						<label for="contact">{{ __('Contact No.*') }}</label>
+		                <input  id="contact" name="contact" type="tel" value="{{ old('contact') }}" placeholder="{{ __('Your Contact Number.') }}" required="required" data-error="Contact No. is required" value="{{ old('contact') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
 		    </div>
 		    <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-two w-100 next-step mt-3">Next</button>
+                    <button type="button" class="btn btn-two w-100 next-step mt-3">{{ __('Next') }}</button>
                 </div>
             </div>
 		</div>
 		<!-- /.card-box -->
 	</div>
 	<div class="form-step">
-		<div class="bg-white card-box border-20 mt-40">
-			<h4 class="dash-title-three">Photo*</h4>
+		<div class="bg-white card-box border-20 mt-40 dcx-form-section">
+			<h4 class="dash-title-three">{{ __('Photo*') }}</h4>
 			
 			<input type="hidden" name="cover_image" id="cover_image_input" value="0">
 			
 			<input type="file" id="file-upload" name="gallery[]" multiple required data-error="At least 5 pictures are required." />
-			<small>Upload file .jpg, .png</small>
+			<small>{{ __('Upload file .jpg, .png') }}</small>
 
 			<p id="file-error-msg" class="text-danger mt-2 fw-500" style="font-size: 0.9rem;">
-				* Please select at least 5 images to continue.
+				{{ __('* Please select at least 5 images to continue.') }}
 			</p>
 
 			@if(!empty($info) || !empty($others) )
 			<div class="row">
 				<div class="col-md-6">
-					<button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+					<button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
 				</div>
 				<div class="col-md-6">
-					<button type="button" id="btn-next-photo" class="btn btn-two w-100 next-step mt-3" disabled>Next</button>
+					<button type="button" id="btn-next-photo" class="btn btn-two w-100 next-step mt-3" disabled>{{ __('Next') }}</button>
 				</div>
 			</div>
 			@else
 			<div class="row">
 				<div class="col-md-6">
-					<button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+					<button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
 				</div>
 				<div class="col-md-6">
-					<button type="submit" id="btn-submit-photo" class="btn btn-two w-100 mt-3" disabled>Submit</button>
+                    @adminRoute('admin.submit-other-rental')
+                        <button type="submit" id="btn-submit-photo" class="btn btn-two w-100 mt-3" disabled>{{ __('Submit') }}</button>
+                    @endadminRoute
 				</div>
 			</div>
 			@endif
@@ -263,7 +268,7 @@
 
 	@if(!empty($info))
 	<div class="form-step">
-		<div class="bg-white card-box border-20 mt-40">
+		<div class="bg-white card-box border-20 mt-40 dcx-form-section">
 			<h4 class="dash-title-three">{{ __('contents.Rinfo') }}</h4>
 			<div class="row align-items-end">
 				@if(in_array("Body Type",$info))
@@ -272,28 +277,28 @@
 		            	<label for="">{{ __('contents.bodyType') }}</label>
 		                <select name="info_body_type" class="nice-select">
 		                	<option value=" "> {{ __('contents.select') }}</option>
-		                	<option>Hatchback</option>
-		                	<option>Compact Hatchback</option>
-		                	<option>Subcompact Hatchback</option>
-		                	<option>Sedan</option>
-		                	<option>Compact Sedan</option>
+		                	<option>{{ __('Hatchback') }}</option>
+		                	<option>{{ __('Compact Hatchback') }}</option>
+		                	<option>{{ __('Subcompact Hatchback') }}</option>
+		                	<option>{{ __('Sedan') }}</option>
+		                	<option>{{ __('Compact Sedan') }}</option>
 		                	<option>SUV</option>
-		                	<option>Compact SUV</option>
-		                	<option>Crossover</option>
-		                	<option>Mini Van</option>
-		                	<option>Van</option>
-		                	<option>Micro Van</option>
+		                	<option>{{ __('Compact SUV') }}</option>
+		                	<option>{{ __('Crossover') }}</option>
+		                	<option>{{ __('Mini Van') }}</option>
+		                	<option>{{ __('Van') }}</option>
+		                	<option>{{ __('Micro Van') }}</option>
 		                	<option>MPV</option>
-		                	<option>Single Cabin</option>
-		                	<option>Double Cabin</option>
-		                	<option>Pickup</option>
-		                	<option>Station Wagon</option>
-		                	<option>Mini Vehicles</option>
-		                	<option>Truck</option>
-		                	<option>Coupe</option>
-		                	<option>Convertible</option>
-		                	<option>High Roof</option>
-		                	<option>Off-Road Vehicles</option>
+		                	<option>{{ __('Single Cabin') }}</option>
+		                	<option>{{ __('Double Cabin') }}</option>
+		                	<option>{{ __('Pickup') }}</option>
+		                	<option>{{ __('Station Wagon') }}</option>
+		                	<option>{{ __('Mini Vehicles') }}</option>
+		                	<option>{{ __('Truck') }}</option>
+		                	<option>{{ __('Coupe') }}</option>
+		                	<option>{{ __('Convertible') }}</option>
+		                	<option>{{ __('High Roof') }}</option>
+		                	<option>{{ __('Off-Road Vehicles') }}</option>
 						</select>
 		            </div>
 		            <!-- /.dash-input-wrapper -->
@@ -303,7 +308,7 @@
 				<div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		            	<label for="">{{ __('contents.brand') }}</label>
-		                <input  name="info_brand" value="{{ old('info_brand') }}" placeholder="Enter the Brand">
+		                <input  name="info_brand" value="{{ old('info_brand') }}" placeholder="{{ __('Enter the Brand') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -311,8 +316,8 @@
 		        @if(in_array("Engine",$info))
 				<div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
-		            	<label for="">Engine</label>
-		                <input  name="info_engine" value="{{ old('info_engine') }}" placeholder="Enter engine size, e.g. 125cc">
+		            	<label for="">{{ __('Engine') }}</label>
+		                <input  name="info_engine" value="{{ old('info_engine') }}" placeholder="{{ __('Enter engine size, e.g. 125cc') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -320,8 +325,8 @@
 		        @if(in_array("Seats",$info))
 				<div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
-		            	<label for="">Seats</label>
-		                <input  name="info_seats" value="{{ old('info_seats') }}" placeholder="Enter number of seats">
+		            	<label for="">{{ __('Seats') }}</label>
+		                <input  name="info_seats" value="{{ old('info_seats') }}" placeholder="{{ __('Enter number of seats') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -330,7 +335,7 @@
 				<div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		            	<label for="">{{ __('contents.bedrooms') }}</label>
-		                <input name="info_bedrooms" type="number" min="0" step="1" value="{{ old('info_bedrooms') }}" placeholder="Enter number of bedrooms">
+		                <input name="info_bedrooms" type="number" min="0" step="1" value="{{ old('info_bedrooms') }}" placeholder="{{ __('Enter number of bedrooms') }}">
 		            </div>
 		        </div>
 		        @endif
@@ -338,7 +343,7 @@
 				<div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		            	<label for="">{{ __('contents.bathrooms') }}</label>
-		                <input name="info_bathrooms" type="number" min="0" step="1" value="{{ old('info_bathrooms') }}" placeholder="Enter number of bathrooms">
+		                <input name="info_bathrooms" type="number" min="0" step="1" value="{{ old('info_bathrooms') }}" placeholder="{{ __('Enter number of bathrooms') }}">
 		            </div>
 		        </div>
 		        @endif
@@ -348,9 +353,9 @@
 		            	<label for="">{{ __('contents.furnished') }}</label>
 		                <select name="info_furnished" class="nice-select">
 		                	<option value=" ">{{ __('contents.select') }}</option>
-		                	<option value="No" {{ old('info_furnished') == 'No' ? 'selected' : '' }}>No</option>
-		                	<option value="Partial" {{ old('info_furnished') == 'Partial' ? 'selected' : '' }}>Partial</option>
-		                	<option value="Full" {{ old('info_furnished') == 'Full' ? 'selected' : '' }}>Full</option>
+		                	<option value="No" {{ old('info_furnished') == 'No' ? 'selected' : '' }}>{{ __('No') }}</option>
+		                	<option value="Partial" {{ old('info_furnished') == 'Partial' ? 'selected' : '' }}>{{ __('Partial') }}</option>
+		                	<option value="Full" {{ old('info_furnished') == 'Full' ? 'selected' : '' }}>{{ __('Full') }}</option>
 						</select>
 		            </div>
 		        </div>
@@ -359,7 +364,7 @@
 				<div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		            	<label for="">{{ __('contents.carParking') }}</label>
-		                <input name="info_car_parking" type="number" min="0" step="1" value="{{ old('info_car_parking') }}" placeholder="Enter number of car parking spaces">
+		                <input name="info_car_parking" type="number" min="0" step="1" value="{{ old('info_car_parking') }}" placeholder="{{ __('Enter number of car parking spaces') }}">
 		            </div>
 		        </div>
 		        @endif
@@ -367,7 +372,7 @@
 				<div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		            	<label for="">{{ __('contents.motorParking') }}</label>
-		                <input name="info_motor_parking" type="number" min="0" step="1" value="{{ old('info_motor_parking') }}" placeholder="Enter number of motor parking spaces">
+		                <input name="info_motor_parking" type="number" min="0" step="1" value="{{ old('info_motor_parking') }}" placeholder="{{ __('Enter number of motor parking spaces') }}">
 		            </div>
 		        </div>
 		        @endif
@@ -375,7 +380,7 @@
 				<div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		            	<label for="">{{ __('contents.model') }}</label>
-		                <input  name="info_model" value="{{ old('info_model') }}" placeholder="Enter the Model">
+		                <input  name="info_model" value="{{ old('info_model') }}" placeholder="{{ __('Enter the Model') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -384,7 +389,7 @@
 				<div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		            	<label for="">{{ __('contents.year') }}</label>
-		                <input  name="info_year" value="{{ old('info_year') }}" placeholder="Enter the Make Year">
+		                <input  name="info_year" value="{{ old('info_year') }}" placeholder="{{ __('Enter the Make Year') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -393,7 +398,7 @@
 				<div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		            	<label for="">{{ __('contents.fuel') }}</label>
-		                <input  name="info_fuel" value="{{ old('info_fuel') }}" placeholder="Enter the Fuel Type">
+		                <input  name="info_fuel" value="{{ old('info_fuel') }}" placeholder="{{ __('Enter the Fuel Type') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -404,8 +409,8 @@
 		            	<label for="">{{ __('contents.Transmission') }}</label>
 		                <select name="info_transmission" class="nice-select">
 		                	<option value=" "> {{ __('contents.select') }}</option>
-		                	<option>Automatic</option>
-		                	<option>Manual</option>
+		                	<option>{{ __('Automatic') }}</option>
+		                	<option>{{ __('Manual') }}</option>
 						</select>
 		            </div>
 		            <!-- /.dash-input-wrapper -->
@@ -415,19 +420,21 @@
 		    @if(!empty($others) )
 		    <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-two w-100 next-step mt-3">Next</button>
+                    <button type="button" class="btn btn-two w-100 next-step mt-3">{{ __('Next') }}</button>
                 </div>
             </div>
             @else
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="submit" class="btn btn-two w-100 mt-3">Submit</button>
+                    @adminRoute('admin.submit-other-rental')
+                        <button type="submit" class="btn btn-two w-100 mt-3">{{ __('Submit') }}</button>
+                    @endadminRoute
                 </div>
             </div>
             @endif
@@ -438,7 +445,7 @@
 
 	@if(!empty($others))
 	<div class="form-step">
-		<div class="bg-white card-box border-20 mt-40">
+		<div class="bg-white card-box border-20 mt-40 dcx-form-section">
 			<h4 class="dash-title-three">{{ __('contents.otherTerms') }}</h4>
 			<div class="row align-items-end">
 				@if(in_array("Minimum Deposit",$others))
@@ -467,7 +474,7 @@
 			            <div class="dash-input-wrapper mb-30">
 			                <label for="">{{ __('contents.minimumRentalContract') }}</label>
 			                <select name="others_contract_type" class="nice-select">
-			                	<option value=" "> Select Contract Period</option>
+			                	<option value=" "> {{ __('Select Contract Period') }}</option>
 			                	@foreach($contract_types as $cType)
 								<option value="{{ $cType->id }}">{{ $cType->{'title_' . app()->getLocale()} }}</option>
 								@endforeach
@@ -480,10 +487,12 @@
 		    </div>
 		    <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="submit" class="btn btn-two w-100 mt-3">Submit</button>
+                    @adminRoute('admin.submit-other-rental')
+                        <button type="submit" class="btn btn-two w-100 mt-3">{{ __('Submit') }}</button>
+                    @endadminRoute
                 </div>
             </div>
 		</div>
@@ -492,6 +501,9 @@
 	<!-- /.card-box -->
 	
 </form>
+
+</div>
+</section>
 @endsection
 @section('script')
 <script>
@@ -594,6 +606,7 @@
                 url: `{{ route('getDistricts', [':provinceCode']) }}`.replace(':provinceCode', provinceCode),
                 type: "GET",
                 success: function (res) {
+                    if (String($('#province').val() || '') !== String(provinceCode)) return;
                     $.each(res, function (key, item) {
                         $('#district').append('<option value="' + item.code + '"><span class="notranslate">' + item.name + '</span></option>');
                     });
@@ -616,6 +629,7 @@
                 url: `{{ route('getCommunes', [':districtCode']) }}`.replace(':districtCode', districtCode),
                 type: "GET",
                 success: function (res) {
+                    if (String($('#district').val() || '') !== String(districtCode)) return;
                     $.each(res, function (key, item) {
                         $('#commune').append('<option value="' + item.code + '"><span class="notranslate">' + item.name + '</span></option>');
                     });
@@ -654,6 +668,7 @@
                 type: "GET",
                 dataType: "json",
                 success: function (res) {
+                    if (String($('#commune').val() || '') !== String(communeCode)) return;
                     if (res && res.length > 0) {
                         $.each(res, function (key, item) {
                             // Helper to check for English name, then standard name
@@ -694,16 +709,7 @@
 
         if (lat && lng) {
             // Update Map directly using coordinates
-            const newLatLng = new google.maps.LatLng(lat, lng);
-            marker.setPosition(newLatLng);
-            map.setCenter(newLatLng);
-            map.setZoom(17); // Zoom in closer for Village level
-            
-            // Fill hidden inputs
-            $('#latitude').val(lat);
-            $('#longitude').val(lng);
-            $('#map').show();
-            google.maps.event.trigger(map, 'resize');
+            setRentalLocation(lat, lng);
         } 
         else {
             if (villageText && communeText) {
@@ -771,95 +777,7 @@
         $('#submit-btn').removeClass('disabled').removeAttr('disabled');
     });
 </script>
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= $settings->map_api_key; ?>&callback=initMap" async defer></script>
-<script>
-    let map, marker, geocoder;
-
-    function initMap() {
-        geocoder = new google.maps.Geocoder();
-
-        map = new google.maps.Map(document.getElementById('map'), {
-            zoom: 16,
-            center: { lat: 12.533911, lng: 103.453864 }, // Default center
-        });
-
-        marker = new google.maps.Marker({
-            position: map.getCenter(),
-            map: map,
-            draggable: true
-        });
-
-        google.maps.event.addListener(marker, 'dragend', function () {
-            const pos = marker.getPosition();
-            const lat = pos.lat();
-            const lng = pos.lng();
-
-            $('#latitude').val(lat);
-            $('#longitude').val(lng);
-
-            reverseGeocodeToAddress(lat, lng);
-        });
-    }
-
-    function reverseGeocodeToAddress(lat, lng) {
-        if (!geocoder) geocoder = new google.maps.Geocoder();
-
-        geocoder.geocode(
-            { location: { lat: parseFloat(lat), lng: parseFloat(lng) } },
-            function (results, status) {
-                if (status !== 'OK' || !results || !results.length) return;
-
-                const comps = results[0].address_components || [];
-                const country = comps.find(c => c.types.includes('country'));
-                if (!country || country.short_name !== 'KH') {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Invalid Location',
-                        text: 'Please select an address from Cambodia.'
-                    });
-                    return;
-                }
-                $('#address').val(results[0].formatted_address);
-            }
-        );
-    }
-
-    function geocodeIfCambodia(address) {
-        if (!geocoder) geocoder = new google.maps.Geocoder();
-
-        geocoder.geocode({ address }, function (results, status) {
-            if (status === 'OK') {
-                const location = results[0].geometry.location;
-                const country = results[0].address_components.find(component =>
-                    component.types.includes('country')
-                );
-                if (!country || country.short_name !== 'KH') {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Invalid Location',
-                        text: 'Please select an address from Cambodia.'
-                    });
-                    return;
-                }
-                map.setZoom(18);
-                map.setCenter(location);
-                marker.setPosition(location);
-
-                $('#latitude').val(location.lat());
-                $('#longitude').val(location.lng());
-                $('#map').show();
-                $('#address').val(results[0].formatted_address);
-
-            } else {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Geocoding Error',
-                    text: 'Geocoding failed: ' + status
-                });
-            }
-        });
-    }
-</script>
+@include('shared.rental-location-scripts')
 <script>
 $(document).ready(function() {
 

@@ -13,11 +13,8 @@ use App\Models\Contract_Type;
 use App\Models\Property;
 use App\Models\Setting;
 use App\Models\Wishlist;
-use App\Models\Download;
-use App\Models\Affiliate_Service;
 use App\Models\Plan;
 use App\Models\Subscription;
-use App\Models\Page;
 use App\Models\Province;
 use App\Models\District;
 use App\Models\Commune;
@@ -30,10 +27,6 @@ use Auth;
 use Hash;
 use Str;
 use File;
-use Illuminate\Support\Facades\Blade;
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-use PhpOffice\PhpSpreadsheet\IOFactory;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\DB;
 use Intervention\Image\ImageManager;
@@ -57,21 +50,25 @@ class AdminController extends Controller
         return view('admin.edit-profile',compact('admin'));
     }
     public function updateProfile(Request $request){
+        $admin = Auth::guard('admin')->user();
         $request->validate([
             'name' => 'required',
-            'phone' => 'required',
+            'phone' => ['required', \Illuminate\Validation\Rule::unique('admins', 'phone')->ignore($admin->id)],
+            'email' => ['sometimes', 'required', 'email', \Illuminate\Validation\Rule::unique('admins', 'email')->ignore($admin->id)],
             'profile_Pic' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
-        $admin = Auth::guard('admin')->user();
         $admin->name = $request->name;
         $admin->phone = $request->phone;
-        if($request->has('profile_Pic')){
+        if ($request->filled('email')) {
+            $admin->email = $request->email;
+        }
+        if($request->hasFile('profile_Pic')){
             $image = $request->file('profile_Pic');
             $file_name = "Prifle Pic-" . md5(microtime()) . '.' . $image->getClientOriginalExtension();
-            $image->move("main/images/admin/", $file_name);
+            $image->move(public_path("main/images/admin"), $file_name);
             $admin->profile_picture = $file_name;
         }
-        if($request->has('password')){
+        if($request->filled('password')){
             $admin->password = Hash::make($request->password);
         }
         $admin->update();
@@ -80,7 +77,10 @@ class AdminController extends Controller
     }
     public function deleteProfilePicture(){
         $admin = Auth::guard('admin')->user();
-        unlink("main/images/admin/".$admin->profile_picture);
+        $path = public_path("main/images/admin/".$admin->profile_picture);
+        if (is_file($path)) {
+            unlink($path);
+        }
         $admin->profile_picture = null;
         $admin->update();
         return redirect()->back()->with('success','Success, Profile Picture Deleted.');
@@ -162,123 +162,6 @@ class AdminController extends Controller
         return redirect()->back()->with('success','Admin Registered successfully!');
     }
 
-    public function manageAffiliate(){
-        $affiliates = Affiliate_Service::orderBy('id','desc')->get();
-        return view('admin.affiliates',compact('affiliates'));
-    }
-    public function addAffiliate(Request $request){
-        $request->validate([
-            'title_en' => 'required',
-            'title_km' => 'required',
-            'logo' => 'required',
-            'contact' => 'required',
-        ]);
-        $affiliate = new Affiliate_Service();
-        $affiliate->title_en = $request->title_en;
-        $affiliate->title_km = $request->title_km;
-        $affiliate->contact = $request->contact;
-        if($request->has('link')){
-            $affiliate->link = $request->link;
-        }
-        if($request->has('logo')){
-            $image = $request->file('logo');
-            $file_name = "Services-" . md5(microtime()) . '.' . $image->getClientOriginalExtension();
-            $image->move("uploads/Services/", $file_name);
-            $affiliate->logo = $file_name;
-        }
-        $affiliate->save();
-        return redirect()->back()->with('success','Affiliate Added Successfully.');
-    }
-    public function editAffiliate(Request $request){
-        $affiliate = Affiliate_Service::findorfail($request->id);
-        $affiliates = Affiliate_Service::orderBy('id','desc')->get();
-        return view('admin.edit-affiliate',compact('affiliate','affiliates'));
-    }
-    public function updateAffiliate(Request $request){
-         $request->validate([
-            'id' => 'required',
-            'title_en' => 'required',
-            'title_km' => 'required',
-            'contact' => 'required',
-        ]);
-        $affiliate = Affiliate_Service::findorfail($request->id);
-        $affiliate->title_en = $request->title_en;
-        $affiliate->title_km = $request->title_km;
-        $affiliate->contact = $request->contact;
-        $affiliate->link = $request->link;
-        if($request->has('logo')){
-            unlink("uploads/Services/".$affiliate->logo);
-            $image = $request->file('logo');
-            $file_name = "Service-" . md5(microtime()) . '.' . $image->getClientOriginalExtension();
-            $image->move("uploads/Services/", $file_name);
-            $affiliate->logo = $file_name;
-        }
-        $affiliate->update();
-        return redirect()->back()->with('success','Download Updated Successfully.');
-    }
-    public function deleteAffiliate(Request $request){
-        $affiliate = Affiliate_Service::findorfail($request->id);
-        unlink("uploads/Services/".$download->file);
-        //count code here
-        $affiliate->delete();
-        return redirect()->back()->with('success','Affiliate Service Deleted Successfully');
-    }
-
-
-    public function manageDownloads(){
-        $downloads = Download::orderBy('id','desc')->get();
-        return view('admin.downloads',compact('downloads'));
-    }
-    public function addDownload(Request $request){
-        $request->validate([
-            'title_en' => 'required',
-            'title_km' => 'required',
-            'file' => 'required',
-        ]);
-        $download = new Download();
-        $download->title_en = $request->title_en;
-        $download->title_km = $request->title_km;
-        if($request->has('file')){
-            $image = $request->file('file');
-            $file_name = "Document-" . md5(microtime()) . '.' . $image->getClientOriginalExtension();
-            $image->move("uploads/Documents/", $file_name);
-            $download->file = $file_name;
-        }
-        $download->save();
-        return redirect()->back()->with('success','Download Added Successfully.');
-    }
-    public function editDownload(Request $request){
-        $download = Download::findorfail($request->id);
-        $downloads = Download::orderBy('id','desc')->get();
-        return view('admin.edit-download',compact('download','downloads'));
-    }
-    public function updateDownload(Request $request){
-        $request->validate([
-            'id' => 'required',
-            'title_en' =>'required',
-            'title_km' =>'required',
-        ]);
-        $download = Download::findorfail($request->id);
-        $download->title_en = $request->title_en;
-        $download->title_km = $request->title_km;
-        if($request->has('file')){
-            unlink("uploads/Documents/".$download->file);
-            $image = $request->file('file');
-            $file_name = "Document-" . md5(microtime()) . '.' . $image->getClientOriginalExtension();
-            $image->move("uploads/Documents/", $file_name);
-            $download->file = $file_name;
-        }
-        $download->update();
-        return redirect()->back()->with('success','Download Updated Successfully.');
-    }
-    public function deleteDownload(Request $request){
-        $download = Download::findorfail($request->id);
-        unlink("uploads/Documents/".$download->file);
-        //count code here
-        $download->delete();
-        return redirect()->back()->with('success','Download Deleted Successfully');
-    }
-
     public function manageAminities(){
         $aminites = Aminity::orderBy('id','desc')->get();
         $property_types = Property_Type::where('status','active')->get();
@@ -340,275 +223,6 @@ class AdminController extends Controller
         $aminity->delete();
         return redirect()->back()->with('success','Aminity Deleted Successfully');
     }
-    public function manageDistricts(){
-        return view('admin.manage-districts');
-    }
-    public function districtsTemplate(){
-        // Create new spreadsheet
-        $spreadsheet = new Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
-
-        // Set header row
-        $sheet->setCellValue('A1', 'Code');
-        $sheet->setCellValue('B1', 'Name (EN)');
-        $sheet->setCellValue('C1', 'Name (KM)');
-
-        // Style header
-        $sheet->getStyle('A1:C1')->getFont()->setBold(true);
-
-        // Fetch all districts
-        $districts = District::all();
-
-        // Start writing from row 2
-        $row = 2;
-        foreach ($districts as $district) {
-            $sheet->setCellValue('A' . $row, $district->code);
-            $sheet->setCellValue('B' . $row, $district->name_en);
-            $sheet->setCellValue('C' . $row, $district->name_km);
-            $row++;
-        }
-
-        // Auto-size columns
-        foreach (range('A', 'C') as $col) {
-            $sheet->getColumnDimension($col)->setAutoSize(true);
-        }
-
-        // Create file
-        $fileName = 'districts_template.xlsx';
-        $writer = new Xlsx($spreadsheet);
-        $filePath = storage_path($fileName);
-
-        // Save temporarily
-        $writer->save($filePath);
-
-        // Return as download and delete after sending
-        return response()->download($filePath)->deleteFileAfterSend(true);
-    }
-    public function postDistrictsTemplate(Request $request){
-        // Validate that file is uploaded
-        $request->validate([
-            'file' => 'required'
-        ]);
-
-        $file = $request->file('file');
-
-        // Load spreadsheet
-        $spreadsheet = IOFactory::load($file->getPathname());
-        $sheet = $spreadsheet->getActiveSheet();
-
-        // Get highest row number
-        $highestRow = $sheet->getHighestRow();
-
-        // Loop through rows (starting from row 2 because row 1 = headers)
-        for ($row = 2; $row <= $highestRow; $row++) {
-            $code    = trim($sheet->getCell('A' . $row)->getValue());
-            $name_en = trim($sheet->getCell('B' . $row)->getValue());
-            $name_km = trim($sheet->getCell('C' . $row)->getValue());
-
-            if ($code) {
-                // Find district by code
-                $district = District::where('code', $code)->first();
-                if ($district) {
-                    $district->update([
-                        'name_en' => $name_en,
-                        'name_km' => $name_km,
-                    ]);
-                }
-            }
-        }
-
-        return back()->with('success', 'Districts updated successfully from Excel file.');
-    }
-
-    public function manageCommunes(){
-        return view('admin.manage-communes');
-    }
-    public function communesTemplate(){
-        // Create new spreadsheet
-        $spreadsheet = new Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
-
-        // Set header row
-        $sheet->setCellValue('A1', 'Code');
-        $sheet->setCellValue('B1', 'Name (EN)');
-        $sheet->setCellValue('C1', 'Name (KM)');
-
-        // Style header
-        $sheet->getStyle('A1:C1')->getFont()->setBold(true);
-
-        // Fetch all districts
-        $districts = Commune::all();
-
-        // Start writing from row 2
-        $row = 2;
-        foreach ($districts as $district) {
-            $sheet->setCellValue('A' . $row, $district->code);
-            $sheet->setCellValue('B' . $row, $district->name_en);
-            $sheet->setCellValue('C' . $row, $district->name_km);
-            $row++;
-        }
-
-        // Auto-size columns
-        foreach (range('A', 'C') as $col) {
-            $sheet->getColumnDimension($col)->setAutoSize(true);
-        }
-
-        // Create file
-        $fileName = 'communes_template.xlsx';
-        $writer = new Xlsx($spreadsheet);
-        $filePath = storage_path($fileName);
-
-        // Save temporarily
-        $writer->save($filePath);
-
-        // Return as download and delete after sending
-        return response()->download($filePath)->deleteFileAfterSend(true);
-    }
-    public function postCommunesTemplate(Request $request){
-        // Validate that file is uploaded
-        $request->validate([
-            'file' => 'required'
-        ]);
-
-        $file = $request->file('file');
-
-        // Load spreadsheet
-        $spreadsheet = IOFactory::load($file->getPathname());
-        $sheet = $spreadsheet->getActiveSheet();
-
-        // Get highest row number
-        $highestRow = $sheet->getHighestRow();
-
-        // Loop through rows (starting from row 2 because row 1 = headers)
-        for ($row = 2; $row <= $highestRow; $row++) {
-            $code    = trim($sheet->getCell('A' . $row)->getValue());
-            $name_en = trim($sheet->getCell('B' . $row)->getValue());
-            $name_km = trim($sheet->getCell('C' . $row)->getValue());
-
-            if ($code) {
-                // Find district by code
-                $district = Commune::where('code', $code)->first();
-                if ($district) {
-                    $district->update([
-                        'name_en' => $name_en,
-                        'name_km' => $name_km,
-                    ]);
-                }
-            }
-        }
-
-        return back()->with('success', 'Communes updated successfully from Excel file.');
-    }
-
-    public function manageVillages(){
-        return view('admin.manage-villages');
-    }
-    public function villagesTemplate(){
-        // Create new spreadsheet
-        $spreadsheet = new Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
-
-        // Set header row
-        $sheet->setCellValue('A1', 'Code');
-        $sheet->setCellValue('B1', 'Name (EN)');
-        $sheet->setCellValue('C1', 'Name (KM)');
-
-        // Style header
-        $sheet->getStyle('A1:C1')->getFont()->setBold(true);
-
-        // Fetch all districts
-        $districts = Village::all();
-
-        // Start writing from row 2
-        $row = 2;
-        foreach ($districts as $district) {
-            $sheet->setCellValue('A' . $row, $district->code);
-            $sheet->setCellValue('B' . $row, $district->name_en);
-            $sheet->setCellValue('C' . $row, $district->name_km);
-            $row++;
-        }
-
-        // Auto-size columns
-        foreach (range('A', 'C') as $col) {
-            $sheet->getColumnDimension($col)->setAutoSize(true);
-        }
-
-        // Create file
-        $fileName = 'villages_template.xlsx';
-        $writer = new Xlsx($spreadsheet);
-        $filePath = storage_path($fileName);
-
-        // Save temporarily
-        $writer->save($filePath);
-
-        // Return as download and delete after sending
-        return response()->download($filePath)->deleteFileAfterSend(true);
-    }
-    public function postVillagesTemplate(Request $request){
-        // Validate that file is uploaded
-        $request->validate([
-            'file' => 'required'
-        ]);
-
-        $file = $request->file('file');
-
-        // Load spreadsheet
-        $spreadsheet = IOFactory::load($file->getPathname());
-        $sheet = $spreadsheet->getActiveSheet();
-
-        // Get highest row number
-        $highestRow = $sheet->getHighestRow();
-
-        // Loop through rows (starting from row 2 because row 1 = headers)
-        for ($row = 2; $row <= $highestRow; $row++) {
-            $code    = trim($sheet->getCell('A' . $row)->getValue());
-            $name_en = trim($sheet->getCell('B' . $row)->getValue());
-            $name_km = trim($sheet->getCell('C' . $row)->getValue());
-
-            if ($code) {
-                // Find district by code
-                $district = Village::where('code', $code)->first();
-                if ($district) {
-                    $district->update([
-                        'name_en' => $name_en,
-                        'name_km' => $name_km,
-                    ]);
-                }
-            }
-        }
-
-        return back()->with('success', 'Villages updated successfully from Excel file.');
-    }
-
-    public function manageProvince(){
-        $provinces = Province::all();
-        return view('admin.provinces',compact('provinces'));
-    }
-    public function editProvince(Request $request){
-        $provinces = Province::all();
-        $province = Province::findorfail($request->id);
-        return view('admin.edit-province',compact('province','provinces'));
-    }
-    public function updateProvince(Request $request){
-        $request->validate([
-            'id' => 'required',
-            'name_km' => 'required',
-        ]);
-        $province = Province::findorfail($request->id);
-        $province->name_km = $request->name_km;
-        if($request->has('image')){
-            if(!empty($province->image)){
-                unlink(public_path('uploads/Province/'.$province->image));
-            }
-            $image = $request->file('image');
-            $file_name = "Province-" . md5(microtime()) . '.' . $image->getClientOriginalExtension();
-            $image->move("uploads/Province/", $file_name);
-            $province->image = $file_name;
-        }
-        $province->update();
-        return redirect()->back()->with('success','Province Updated Successfully.');
-    }
-
     public function managePropertyType(){
         $property_types = Property_Type::orderBy('id','desc')->get();
         return view('admin.property-types',compact('property_types'));
@@ -873,8 +487,6 @@ class AdminController extends Controller
             'allowed_properties' => 'required',
             'get_market_price' => 'required',
             'social_media_boost' => 'required',
-            'access_downloads' => 'required',
-            'access_affiliates' => 'required',
             'enable_trial' => 'required',
         ]);
         $plan = new Plan();
@@ -885,8 +497,6 @@ class AdminController extends Controller
         $plan->allowed_properties = $request->allowed_properties;
         $plan->get_market_price = $request->get_market_price;
         $plan->social_media_boost = $request->social_media_boost;
-        $plan->access_downloads = $request->access_downloads;
-        $plan->access_affiliates = $request->access_affiliates;
         $plan->enable_trial = $request->enable_trial;
         if($request->has('status')){
             $plan->status = 'active';
@@ -923,8 +533,6 @@ class AdminController extends Controller
             'allowed_properties' => 'required',
             'get_market_price' => 'required',
             'social_media_boost' => 'required',
-            'access_downloads' => 'required',
-            'access_affiliates' => 'required',
             'enable_trial' => 'required',
         ]);
         $plan = Plan::findorfail($request->plan);
@@ -935,8 +543,6 @@ class AdminController extends Controller
         $plan->allowed_properties = $request->allowed_properties;
         $plan->get_market_price = $request->get_market_price;
         $plan->social_media_boost = $request->social_media_boost;
-        $plan->access_downloads = $request->access_downloads;
-        $plan->access_affiliates = $request->access_affiliates;
         $plan->enable_trial = $request->enable_trial;
         if($request->has('status')){
             $plan->status = 'active';
@@ -1002,7 +608,7 @@ class AdminController extends Controller
         $type = Contract_Type::findOrFail($request->id);
 
         // Count properties where JSON field "contract_type" matches
-        $propertiesCount = Property::whereRaw("JSON_UNQUOTE(JSON_EXTRACT(others, '$.contract_type')) = ?", [$request->id])
+        $propertiesCount = Property::whereRaw("others::jsonb->>'contract_type' = ?", [(string) $request->id])
             ->count();
 
         if ($propertiesCount > 0) {
@@ -1177,6 +783,7 @@ class AdminController extends Controller
         $fileName = $request->input('file_name');
 
         $property = OtherRental::findOrFail($propertyId);
+        $gallery = json_decode($property->gallery ?? '[]', true) ?: [];
         if (in_array($fileName, $gallery)) {
             $filePath = public_path('uploads/media/' . $fileName);
             if (file_exists($filePath)) {
@@ -1459,7 +1066,7 @@ class AdminController extends Controller
         $provinces = Province::all();
         $districts = District::where('province_code',$rental->province)->get();
         $communes = Commune::where('district_code',$rental->district)->get();
-        $villages = Village::where('commune_code',$rental->commune);
+        $villages = Village::where('commune_code',$rental->commune)->get();
         $type = Rental_Type::findorfail($rental->type);
         return view('admin.edit-other-rental',compact('rental','aminites','property_types','contract_types','settings','provinces','districts','communes','villages','type'));
     }
@@ -1643,7 +1250,7 @@ class AdminController extends Controller
         $user = auth('admin')->user();
 
         
-        $aminites = Aminity::where('status', 'active')->whereRaw('JSON_CONTAINS(property_type, ?)', [json_encode((string) $type->id)])->get();
+        $aminites = Aminity::where('status', 'active')->whereJsonContains('property_type', (string) $type->id)->get();
         // $aminites = Aminity::where('status','active')->get();
         $property_types = Property_Type::where('status','active')->get();
         $contract_types = Contract_Type::where('status','active')->get();
@@ -1978,43 +1585,6 @@ class AdminController extends Controller
         return redirect()->back()->with('success','Rental Deleted Successfully.');
     }
 
-    public function contentSettings(Request $request){
-        $englishContents = include resource_path('lang/en/contents.php');
-        $khmerContents = include resource_path('lang/km/contents.php');
-
-        $contents = [];
-        foreach ($englishContents as $key => $value) {
-            $contents[$key] = [
-                'en' => $value,
-                'km' => $khmerContents[$key] ?? '',
-            ];
-        }
-
-        return view('admin.content-settings', compact('contents'));
-    }
-    public function updateContentSettings(Request $request)
-    {
-        $updatedContents = $request->input('contents');
-
-        $englishContent = "<?php\n\nreturn [\n";
-        $khmerContent = "<?php\n\nreturn [\n";
-
-        foreach ($updatedContents['en'] as $key => $value) {
-            $englishValue = addslashes($value);
-            $khmerValue = addslashes($updatedContents['km'][$key] ?? '');
-
-            $englishContent .= "    '{$key}' => '{$englishValue}',\n";
-            $khmerContent .= "    '{$key}' => '{$khmerValue}',\n";
-        }
-
-        $englishContent .= "];";
-        $khmerContent .= "];";
-
-        File::put(resource_path('lang/en/contents.php'), $englishContent);
-        File::put(resource_path('lang/km/contents.php'), $khmerContent);
-
-        return redirect()->back()->with('success', 'Contents updated successfully!');
-    }
     public function manageSubscriptions(Request $request){
         $subscriptions = Subscription::orderBy('id','desc')->get();
         $settings = Setting::first();
@@ -2045,123 +1615,6 @@ class AdminController extends Controller
         return redirect()->back()->with('success','Subscription Mark Failed Successfully.');
     }
 
-    public function managePages(){
-        $settings = Setting::find(1);
-        $pages = Page::where('status','active')->orderBy('id','desc')->get();
-        return view('admin.pages',compact('pages','settings'));
-    }
-    public function editPage(Page $page){
-        $settings = Setting::find(1);
-        return view('admin.edit-page',compact('page','settings'));
-    }
-    public function updatePage(Request $request){
-        $request->validate([
-            'page' => 'required',
-            'title_en' => 'required',
-            'title_km' => 'required',
-        ]);
-        $page = Page::findorfail($request->page);
-        $page->title_en = $request->title_en;
-        $page->title_km = $request->title_km;
-        if($request->has('in_footer')){
-            $page->in_footer = $request->in_footer;
-        }else{
-            $page->in_footer = 'no';
-        }
-        if($request->has('in_header')){
-            $page->in_header = $request->in_header;
-        }else{
-            $page->in_header = 'no';
-        }
-        if($request->has('status')){
-            $page->status = $request->status;
-        }else{
-            $page->status = 'inactive';
-        }
-        $page->update();
-        return redirect()->back()->with('success','Success, Page Updated Successfully.');
-    }
-    public function postPage(){
-        return view('admin.add-page');
-    }
-    public function submitPage(Request $request){
-        $request->validate([
-            'title_en' => 'required',
-            'title_km' => 'required',
-        ]);
-        $page = new Page();
-        $slug = Str::slug($request->title_en);
-
-        // Ensure uniqueness
-        $originalSlug = $slug;
-        $count = 1;
-        while (Page::where('slug', $slug)->exists()) {
-            $slug = $originalSlug . '-' . $count++;
-        }
-        $page->slug = $slug;
-        $page->title_en = $request->title_en;
-        $page->title_km = $request->title_km;
-        if($request->has('in_footer')){
-            $page->in_footer = $request->in_footer;
-        }else{
-            $page->in_footer = 'no';
-        }
-        if($request->has('in_header')){
-            $page->in_header = $request->in_header;
-        }else{
-            $page->in_header = 'no';
-        }
-        if($request->has('status')){
-            $page->status = $request->status;
-        }else{
-            $page->status = 'inactive';
-        }
-        $page->save();
-        return redirect()->back()->with('success','Success, Page Added Successfully.');
-    }
-    public function deletePage(Request $request){
-        $page  = Page::findorfail($request->id);
-        if($page->status == 'active'){
-            return redirect()->back()->with('error','Cannot Delete Active Page');
-        }else{
-            $page->delete();
-            return redirect()->back()->with('success','Page Deleted Successfully.');
-        }
-    }
-    public function activatePage(Request $request){
-        $page  = Page::findorfail($request->id);
-        $page->status = 'active';
-        $page->update();
-        return redirect()->back()->with('success','Page Activated Successfully.');
-    }
-    public function deactivatePage(Request $request){
-        $page  = Page::findorfail($request->id);
-        $page->status = 'inactive';
-        $page->update();
-        return redirect()->back()->with('success','Page Deactivated Successfully.');
-    }
-    public function editContent(Request $request){
-        $page = Page::findorfail($request->id);
-        $lang = 'en';
-        $content = $page->description_en;
-        $settings = Setting::first();
-        if($request->lang == 'km'){
-            $lang = 'km';
-            $content = $page->description_km;
-        }
-        $content = Blade::render($content);
-        return view('admin.editor',compact('content','lang','page','settings'));
-    }
-    public function updateContent(Request $request){
-        $page = Page::findorfail($request->page_id);
-        $content = $request->content;
-        $page->{'description_'.$request->lang} = $content;
-        $page->update();
-        return response()->json([
-            'stat' => 'success',
-            'msg' => 'Page updated successfully!'
-        ]);
-    }
     public function manageRoles(){
         $admin = Auth::guard('admin')->user();
         $roles = Role::where('id','!=',$admin->role)->orderBy('id','desc')->get();
@@ -2173,11 +1626,13 @@ class AdminController extends Controller
     public function insertRole(Request $request){
         $request->validate([
             'role' => 'required',
-            'permissions' => 'required',
+            'permissions' => ['required', 'array', 'min:1'],
+            'permissions.*' => ['string', 'distinct', \Illuminate\Validation\Rule::in(\App\Support\AdminAccess::validPermissions())],
         ]);
+        \App\Support\AdminAccess::validateSelection($request->input('permissions'));
         $role = new Role();
         $role->role = $request->role;
-        $role->permissions = json_encode($request->permissions);
+        $role->permissions = json_encode(\App\Support\AdminAccess::forStorage($request->permissions, $request->integer('permission_schema') === 2));
         $role->save();
         return redirect()->back()->with('success','Role Added Successfully.');
     }
@@ -2190,11 +1645,13 @@ class AdminController extends Controller
         $request->validate([
             'id' => 'required',
             'role' =>'required',
-            'permissions' =>'required',
+            'permissions' => ['required', 'array', 'min:1'],
+            'permissions.*' => ['string', 'distinct', \Illuminate\Validation\Rule::in(\App\Support\AdminAccess::validPermissions())],
         ]);
+        \App\Support\AdminAccess::validateSelection($request->input('permissions'));
         $role = Role::findorfail($request->id);
         $role->role = $request->role;
-        $role->permissions = json_encode($request->permissions);
+        $role->permissions = json_encode(\App\Support\AdminAccess::forStorage($request->permissions, $request->integer('permission_schema') === 2));
         $role->update();
         return redirect()->back()->with('success','Role Updated Successfully.');
     }
@@ -2221,8 +1678,7 @@ class AdminController extends Controller
                 'payments.*', 
                 'users.name as user_name', 
                 'users.email', 
-                'users.phone',
-                'payments.plan_type' 
+                'users.phone'
             )
             ->where('payments.status', 'pending')
             ->orderBy('payments.created_at', 'desc')

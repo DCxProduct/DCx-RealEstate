@@ -5,7 +5,7 @@
 		@if ($paginator->onFirstPage())
         <li>&nbsp;</li>
 		@else
-		<li class="me-2"><a href="{{ $paginator->previousPageUrl() }}" class="d-flex align-items-center"><img src="{{ asset('main/images/icon/icon_75.svg') }}" alt="" class="me-2"> Next</a></li>
+		<li class="me-2"><a href="{{ $paginator->previousPageUrl() }}" class="d-flex align-items-center"><img src="{{ asset('main/images/icon/icon_75.svg') }}" alt="" class="me-2"> {{ __('Next') }}</a></li>
 		@endif
         
         {{-- Pagination Elements --}}
@@ -28,7 +28,7 @@
         @endforeach
 
         @if ($paginator->hasMorePages())
-        <li class="ms-2"><a href="{{ $paginator->nextPageUrl() }}" class="d-flex align-items-center">Last <img src="{{ asset('main/images/icon/icon_46.svg') }}" alt="" class="ms-2"></a></li>
+        <li class="ms-2"><a href="{{ $paginator->nextPageUrl() }}" class="d-flex align-items-center">{{ __('Last') }} <img src="{{ asset('main/images/icon/icon_46.svg') }}" alt="" class="ms-2"></a></li>
         @else
         <li class="ms-2">&nbsp;</li>
         @endif

@@ -1,0 +1,65 @@
+/* Shared public account forms, using the dashboard's colors and spacing. */
+:is(#loginModal,#accountRecovery){font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Khmer",Arial,sans-serif;color:#203d50;padding:0!important}
+:is(#loginModal,#accountRecovery) .modal-dialog{max-width:480px;width:calc(100% - 32px);height:auto;min-height:calc(100% - 40px);margin:20px auto}
+:is(#loginModal,#accountRecovery) .auth-panel{position:relative;display:block;max-height:calc(100dvh - 40px);overflow-y:auto;padding:28px;margin:0;border:1px solid #dfe8ee;border-radius:17px;background:#fff;box-shadow:0 24px 70px #173b4c26;scrollbar-width:thin;scrollbar-color:#c7d8df transparent}
+body:has(#loginModal.show)>.modal-backdrop{background:#163b4b;opacity:.45}
+:is(#loginModal,#accountRecovery) .form-wrapper{width:100%;max-width:none;margin:0}
+:is(#loginModal,#accountRecovery) .btn-close{position:absolute;top:17px;right:17px;width:14px;height:14px;padding:9px;background-color:#f1f6f7;border-radius:9px;opacity:.65;box-shadow:none;transition:background-color .15s,opacity .15s}
+:is(#loginModal,#accountRecovery) .btn-close:hover{background-color:#e5efef;opacity:1}
+:is(#loginModal,#accountRecovery) .auth-brand{display:flex;align-items:center;gap:10px;margin:0 38px 23px 0}
+:is(#loginModal,#accountRecovery) .auth-brand img{width:36px;height:36px;object-fit:contain;flex-shrink:0}
+:is(#loginModal,#accountRecovery) .auth-brand strong{display:block;font-size:15px;line-height:1.4;font-weight:650;color:#203d50}
+:is(#loginModal,#accountRecovery) .auth-brand span{display:block;font-size:10px;line-height:1.5;color:#8496a3;margin-top:1px}
+:is(#loginModal,#accountRecovery) .nav-tabs{display:flex;flex-wrap:nowrap;gap:4px;padding:4px;margin:0;border:1px solid #e7eef2;border-radius:10px;background:#f3f7f9}
+:is(#loginModal,#accountRecovery) .nav-tabs .nav-item{flex:1;width:auto;margin:0}
+:is(#loginModal,#accountRecovery) .nav-tabs .nav-link{width:100%;padding:8px 12px;border:0;border-radius:7px;background:transparent;box-shadow:none;color:#778b99;font-family:inherit;font-size:13px;font-weight:600;line-height:1.5}
+:is(#loginModal,#accountRecovery) .nav-tabs .nav-link.active{color:#0f766e;background:#fff;box-shadow:0 1px 5px #254b5b0b}
+:is(#loginModal,#accountRecovery) .nav-tabs .nav-link:focus{box-shadow:none}
+:is(#loginModal,#accountRecovery) .auth-heading{margin:23px 0 21px;text-align:left}
+:is(#loginModal,#accountRecovery) .auth-heading :is(h1,h2){margin:0 0 7px;color:#203d50;font-family:inherit;font-size:26px;line-height:1.35;font-weight:650;letter-spacing:-.025em}
+:is(#loginModal,#accountRecovery) .auth-heading p{margin:0;color:#7b8f9e;font-size:12px;line-height:1.7}
+:is(#loginModal,#accountRecovery) .auth-tab-link{display:inline;border:0;padding:0;background:transparent;color:#0f766e;font-family:inherit;font-size:inherit;font-weight:600;line-height:inherit;text-decoration:none}
+:is(#loginModal,#accountRecovery) .auth-tab-link:hover{text-decoration:underline}
+:is(#loginModal,#accountRecovery) .input-group-meta{margin:0 0 16px}
+:is(#loginModal,#accountRecovery) .input-group-meta>label{display:block;position:static;margin:0 0 7px;padding:0;color:#506d7f;font-family:inherit;font-size:12px;line-height:1.5;font-weight:500}
+:is(#loginModal,#accountRecovery) .input-group-meta>label span{color:#8198a5}
+:is(#loginModal,#accountRecovery) .input-group-meta>input{display:block;width:100%;height:45px;padding:11px 13px;border:1px solid #dce7ed;border-radius:9px;background:#f8fafc;color:#294c60;font-family:inherit;font-size:13px;line-height:1.5;box-shadow:none;transition:border-color .15s,box-shadow .15s}
+:is(#loginModal,#accountRecovery) .input-group-meta>input[type=password],:is(#loginModal,#accountRecovery) .input-group-meta>input.pass_log_id{padding-right:45px}
+:is(#loginModal,#accountRecovery) .input-group-meta>input::placeholder{color:#9aadb9;font-size:12px;opacity:1}
+:is(#loginModal,#accountRecovery) .input-group-meta>input:focus{outline:none;border-color:#57a69a;background:#fff;box-shadow:0 0 0 3px #127d7410}
+:is(#loginModal,#accountRecovery) .input-group-meta>input:-webkit-autofill{-webkit-text-fill-color:#294c60;-webkit-box-shadow:0 0 0 1000px #f8fafc inset}
+:is(#loginModal,#accountRecovery) .input-group-meta .placeholder_icon{position:absolute;top:auto;bottom:0;right:2px;display:flex;align-items:center;justify-content:center;width:40px;height:45px;line-height:1;margin:0;padding:0;z-index:1}
+:is(#loginModal,#accountRecovery) .passVicon{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0;padding:8px;border:0;border-radius:6px;background:transparent;line-height:1;cursor:pointer}
+:is(#loginModal,#accountRecovery) .passVicon:hover{background:#eaf3f2}
+:is(#loginModal,#accountRecovery) .passVicon img{display:block;width:18px;height:18px;max-height:none;opacity:.6;object-fit:contain}
+:is(#loginModal,#accountRecovery) .passVicon.eye-slash::after{content:"";position:absolute;width:21px;height:1.5px;background:#607e8d;transform:rotate(-45deg);border-radius:2px}
+:is(#loginModal,#accountRecovery) .agreement-checkbox{font-family:inherit;font-size:11px;line-height:1.65}
+:is(#loginModal,#accountRecovery) .agreement-checkbox>div{display:flex;align-items:flex-start;gap:7px;min-width:0}
+:is(#loginModal,#accountRecovery) .agreement-checkbox input[type=checkbox]{position:static;appearance:auto;display:block;flex:0 0 14px;width:14px;height:14px;opacity:1;padding:0;margin:2px 0 0;accent-color:#0f766e;cursor:pointer}
+:is(#loginModal,#accountRecovery) .agreement-checkbox label{display:block;position:static;margin:0;padding:0;color:#678191;font-size:11px;line-height:1.65;letter-spacing:0;font-weight:400}
+:is(#loginModal,#accountRecovery) .agreement-checkbox label::before{display:none}
+:is(#loginModal,#accountRecovery) .agreement-checkbox a{font-family:inherit;font-size:11px;line-height:1.65;color:#0f766e;text-decoration:none;font-weight:500}
+:is(#loginModal,#accountRecovery) .agreement-checkbox a:hover{text-decoration:underline}
+:is(#loginModal,#accountRecovery) .auth-login-options{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:2px 0 19px}
+:is(#loginModal,#accountRecovery) .auth-terms{margin:1px 0 18px}
+:is(#loginModal,#accountRecovery) .auth-submit{display:block;width:100%;min-height:44px;padding:11px 16px;margin:0;border:1px solid #0f766e;border-radius:9px;background:#0f766e;color:#fff;font-family:inherit;font-size:13px;font-weight:600;line-height:1.5;text-transform:none;letter-spacing:0;box-shadow:none}
+:is(#loginModal,#accountRecovery) .auth-submit:hover{background:#0b625b;border-color:#0b625b;color:#fff}
+:is(#loginModal,#accountRecovery) .auth-divider{display:flex;align-items:center;gap:12px;margin:22px 0 17px;color:#96a8b3;font-size:10px;line-height:1.5;text-align:center}
+:is(#loginModal,#accountRecovery) .auth-divider::before,:is(#loginModal,#accountRecovery) .auth-divider::after{content:"";height:1px;background:#e7eef2;flex:1}
+:is(#loginModal,#accountRecovery) .auth-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:43px;margin:0;padding:10px 14px;border:1px solid #dce7ed;border-radius:9px;background:#fff;color:#45677a;font-family:inherit;font-size:12px;font-weight:500;line-height:1.5;text-decoration:none}
+:is(#loginModal,#accountRecovery) .auth-google img{width:18px;height:18px;object-fit:contain;flex-shrink:0}
+:is(#loginModal,#accountRecovery) .auth-google:hover{border-color:#b8d6ce;background:#f5faf8;color:#0f766e}
+:is(#loginModal,#accountRecovery) :is(button,a,input):focus-visible{outline:2px solid #54a99b;outline-offset:3px}
+html[lang=km] :is(#loginModal,#accountRecovery) .auth-heading :is(h1,h2){font-size:24px;line-height:1.65;letter-spacing:0}
+html[lang=km] :is(#loginModal,#accountRecovery) :is(.auth-heading p,.agreement-checkbox,.agreement-checkbox label,.agreement-checkbox a){line-height:1.9}
+@media(max-width:575px){:is(#loginModal,#accountRecovery) .modal-dialog{width:calc(100% - 24px);margin:12px auto;min-height:calc(100% - 24px)}:is(#loginModal,#accountRecovery) .auth-panel{max-height:calc(100dvh - 24px);padding:23px 21px;border-radius:15px}:is(#loginModal,#accountRecovery) .auth-brand{margin-bottom:20px}:is(#loginModal,#accountRecovery) .auth-heading{margin:21px 0 19px}:is(#loginModal,#accountRecovery) .auth-heading :is(h1,h2){font-size:24px}:is(#loginModal,#accountRecovery) .auth-login-options{flex-wrap:wrap;gap:8px 14px}}
+@media(prefers-reduced-motion:reduce){:is(#loginModal,#accountRecovery) *{transition:none!important}}
+
+#accountRecovery{display:grid;place-items:center;min-height:680px;margin-top:115px;padding:64px 20px!important;background:#f5f7fb}
+#accountRecovery .auth-panel{width:100%;max-width:480px;max-height:none;overflow:visible;box-shadow:0 12px 40px #173b4c0a}
+#accountRecovery .auth-brand{margin-right:0}
+#accountRecovery .auth-heading{margin-top:0}
+#accountRecovery .auth-back{display:flex;align-items:center;justify-content:center;gap:7px;margin:21px auto 0;border:0;padding:3px;background:transparent;color:#0f766e;font-family:inherit;font-size:12px;font-weight:500;line-height:1.7;text-decoration:none}
+#accountRecovery .auth-back:hover{text-decoration:underline}
+#accountRecovery .input-group-meta>input[type=password]{padding-right:13px}
+@media(max-width:575px){#accountRecovery{min-height:570px;margin-top:100px;padding:40px 16px!important}#accountRecovery .auth-panel{max-height:none}}

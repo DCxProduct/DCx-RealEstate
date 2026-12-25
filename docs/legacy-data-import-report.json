@@ -1,0 +1,225 @@
+{
+  "tables": {
+    "roles": {
+      "source_rows": 2,
+      "inserted": 2,
+      "updated": 0,
+      "id_remaps": 1
+    },
+    "admins": {
+      "source_rows": 3,
+      "inserted": 3,
+      "updated": 0,
+      "id_remaps": 1
+    },
+    "users": {
+      "source_rows": 8,
+      "inserted": 8,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "provinces": {
+      "source_rows": 25,
+      "inserted": 25,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "districts": {
+      "source_rows": 203,
+      "inserted": 203,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "communes": {
+      "source_rows": 1646,
+      "inserted": 1646,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "villages": {
+      "source_rows": 14370,
+      "inserted": 14370,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "property_types": {
+      "source_rows": 14,
+      "inserted": 14,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "other_rental_types": {
+      "source_rows": 9,
+      "inserted": 9,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "contract_types": {
+      "source_rows": 4,
+      "inserted": 4,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "aminities": {
+      "source_rows": 4,
+      "inserted": 4,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "plans": {
+      "source_rows": 2,
+      "inserted": 0,
+      "updated": 2,
+      "id_remaps": 0
+    },
+    "properties": {
+      "source_rows": 21,
+      "inserted": 21,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "other_rentals": {
+      "source_rows": 4,
+      "inserted": 4,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "pages": {
+      "source_rows": 4,
+      "inserted": 0,
+      "updated": 4,
+      "id_remaps": 0
+    },
+    "settings": {
+      "source_rows": 1,
+      "inserted": 0,
+      "updated": 1,
+      "id_remaps": 0
+    },
+    "affiliate_services": {
+      "source_rows": 6,
+      "inserted": 6,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "downloads": {
+      "source_rows": 2,
+      "inserted": 2,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "testimonials": {
+      "source_rows": 3,
+      "inserted": 3,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "subscriptions": {
+      "source_rows": 18,
+      "inserted": 18,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "appointments": {
+      "source_rows": 35,
+      "inserted": 35,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "ratings": {
+      "source_rows": 6,
+      "inserted": 6,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "wishlist": {
+      "source_rows": 120,
+      "inserted": 120,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "notifications": {
+      "source_rows": 8,
+      "inserted": 8,
+      "updated": 0,
+      "id_remaps": 0
+    },
+    "password_resets": {
+      "source_rows": 5,
+      "inserted": 5,
+      "updated": 0,
+      "id_remaps": 0
+    }
+  },
+  "id_maps": {
+    "roles": {
+      "1": 4
+    },
+    "admins": {
+      "1": 4
+    },
+    "notifications": {
+      "fab48769-76b5-4895-ad70-67ddd5a21962": "11e134a7-914a-5bfe-8215-28b6b75dc695",
+      "e0789773-d696-4e92-87d8-d371a983c162": "d5a539d7-4de6-5d00-9f2a-2256e3e96764",
+      "691227a7-41e5-4300-b56c-c7f71779e30d": "72bf8d80-f86a-5666-84c7-13949b896685",
+      "0cc32fc5-4b0d-4396-89a0-be2ac0d4d4c7": "dd16a5af-67c9-5d76-b9f6-baec0eed8a23",
+      "1fcdb77d-a1fe-4068-a8a9-04cfa28137ab": "ddb16066-3130-5380-b1a8-f53fd86b43f0",
+      "a78414bd-b9af-454e-9a2c-d0c5bc51f64c": "a1643b13-d7b6-5405-94f9-2a8707eac517",
+      "706741ed-4cb9-416c-be7f-fae08d1aaec9": "702976c7-884e-5a90-97ac-4286dd757e49",
+      "5d375f64-5559-4701-afbe-261333a5c0ce": "25d8f7dc-634c-56c0-8f79-885964cc63aa"
+    }
+  },
+  "protected_counts": {
+    "valuation_records": 21703,
+    "valuation_boundaries": 4201,
+    "valuation_imports": 2,
+    "valuation_events": 15,
+    "payments": 0,
+    "migrations": 7
+  },
+  "source_sha256": "868458fbe4aee2d5019c4cf3c02a753dd9d9f788e5b2e41a3b8f261bbeebb120",
+  "source_file": "/Applications/XAMPP/xamppfiles/htdocs/Rental-X/database.sql",
+  "target_database": "realestate",
+  "imported_at_utc": "2026-12-22T02:21:27+00:00",
+  "current_counts": {
+    "properties": 21,
+    "other_rentals": 4,
+    "users": 9,
+    "admins": 4,
+    "roles": 3,
+    "plans": 2,
+    "subscriptions": 18,
+    "appointments": 35,
+    "ratings": 6,
+    "wishlist": 120,
+    "provinces": 25,
+    "districts": 203,
+    "communes": 1646,
+    "villages": 14370,
+    "valuation_records": 21703,
+    "valuation_boundaries": 4201,
+    "migrations": 7
+  },
+  "schema_changed_tables": [],
+  "normalizations": [
+    "Legacy location name mapped to existing name_en and name_km columns using the original name.",
+    "Legacy Info mapped to existing info column.",
+    "Appointment day/month/year and 12-hour times converted to equivalent PostgreSQL date/time values.",
+    "Coordinates stored at the existing seven-decimal precision.",
+    "Empty legacy view/impression counters mapped to zero and empty featured flags to no.",
+    "Existing accounts retained; colliding role/admin IDs remapped with related references.",
+    "Legacy notification IDs mapped to stable UUIDs for the existing notifications schema."
+  ],
+  "notes": [
+    "Existing PostgreSQL migration ledger retained. No database, migration or field created.",
+    "Historical wishlist rows referencing deleted properties retained; missing listings skipped in the UI.",
+    "One original province image copied from the old project.",
+    "One source header-image file absent in both projects; unavailable banner files are skipped in favor of available configured banners.",
+    "No payments, messages or notifications were sent during verification."
+  ],
+  "verification": {
+    "application_pages": 114,
+    "frontend_tests": 6,
+    "frontend_assertions": 87
+  }
+}

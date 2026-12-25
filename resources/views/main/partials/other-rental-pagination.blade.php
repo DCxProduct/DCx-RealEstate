@@ -19,7 +19,7 @@
         ->values();
 @endphp
 <div class="other-rental-pagination">
-    <a href="{{ $paginator->previousPageUrl() ?: '#' }}" class="other-rental-pagination-link {{ $paginator->onFirstPage() ? 'is-disabled' : '' }}" aria-label="Previous page">
+    <a href="{{ $paginator->previousPageUrl() ?: '#' }}" class="other-rental-pagination-link {{ $paginator->onFirstPage() ? 'is-disabled' : '' }}" aria-label="{{ __('Previous page') }}">
         <i class="bi bi-chevron-left"></i>
     </a>
     @foreach($pages as $page)
@@ -28,7 +28,7 @@
         @endif
         <a href="{{ $paginator->url($page) }}" class="other-rental-pagination-link {{ $page === $current ? 'is-active' : '' }}">{{ $page }}</a>
     @endforeach
-    <a href="{{ $paginator->nextPageUrl() ?: '#' }}" class="other-rental-pagination-link {{ $paginator->hasMorePages() ? '' : 'is-disabled' }}" aria-label="Next page">
+    <a href="{{ $paginator->nextPageUrl() ?: '#' }}" class="other-rental-pagination-link {{ $paginator->hasMorePages() ? '' : 'is-disabled' }}" aria-label="{{ __('Next page') }}">
         <i class="bi bi-chevron-right"></i>
     </a>
 </div>

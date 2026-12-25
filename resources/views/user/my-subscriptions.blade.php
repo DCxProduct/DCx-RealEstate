@@ -1,20 +1,7 @@
 @extends('layouts.user')
-@section('title') My Subscriptions @endsection
+@section('title') {{ __('My Subscriptions') }} @endsection
 @section('style')
 <style>
-    /* --- Table Header Styling (Black & Compact) --- */
-    #dataTable thead th {
-        background-color: #000000 !important; /* Black background */
-        color: #ffffff !important; /* White text */
-        font-size: 12px !important; /* Small font size */
-        text-transform: uppercase;
-        font-weight: 600;
-        padding: 12px 15px !important; /* Compact padding */
-        border-bottom: none !important;
-        white-space: nowrap;
-        vertical-align: middle;
-    }
-
     /* --- SPECIFIC FIX: Only make the Amount column (7th column) not wrap --- */
     #dataTable tbody td:nth-child(7) {
         white-space: nowrap !important;
@@ -27,14 +14,6 @@
         vertical-align: middle;
     } --}}
 
-    /* Makes sorting icons white */
-    table.dataTable thead .sorting:before, table.dataTable thead .sorting_asc:before, table.dataTable thead .sorting_desc:before,
-    table.dataTable thead .sorting:after, table.dataTable thead .sorting_asc:after, table.dataTable thead .sorting_desc:after {
-        color: #ffffff !important;
-        opacity: 0.6;
-    }
-
-
     .dataTables_wrapper .dataTables_paginate,
     .dataTables_wrapper .dataTables_info {
         border-top: 0 !important;
@@ -43,26 +22,23 @@
 </style>
 @endsection
 @section('content')
-<div class="row justify-content-start">
-    <div class="col-md-4">
-        {{-- <a class="btn-one mb-3" href="{{ route('admin.manage-roles') }}"><i class="fa-regular fa-plus"></i> Manage Roles</a> --}}
-        <a class="btn-one mb-3 float-start" href="{{ route('user.membership') }}"><i class="fa-regular fa-arrow-left"></i>Back</a>
-    </div>
-</div>
+
 <div class="row">
     <div class="col-md-12 mt-5">
-        <div class="bg-white card-box border-20">
+        <div class="bg-white card-box dcx-list-panel border-20">
+<div class="dcx-list-heading"><div><h1>@yield('title')</h1></div><a class="btn-one mb-3 float-start" href="{{ route('user.membership') }}"><i class="fa-regular fa-arrow-left"></i>{{ __('Back') }}</a></div>
+
                 <table id="dataTable" class="table property-list-table">
                     <thead>
                       <tr>
                         <th>#</th>
-                        <th>Hash</th>
-                        <th>Subscribed At</th>
-                        <th>Expiring At</th>
-                        <th>Subscription Type</th>
-                        <th>Plan</th>
-                        <th>Amount</th>
-                        <th>Status</th>
+                        <th>{{ __('Hash') }}</th>
+                        <th>{{ __('Subscribed At') }}</th>
+                        <th>{{ __('Expiring At') }}</th>
+                        <th>{{ __('Subscription Type') }}</th>
+                        <th>{{ __('Plan') }}</th>
+                        <th>{{ __('Amount') }}</th>
+                        <th>{{ __('Status') }}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -80,34 +56,30 @@
                             <td>{{ date('d-m-Y h:i:s A', strtotime($s->expiry_date) ) }}</td>
                             <td>
                                 @if($s->type == 'subscription')
-                                    <div class="badge bg-primary text-white">Subscription</div>
+                                    <div class="badge bg-primary text-white">{{ __('Subscription') }}</div>
                                 @elseif($s->type == 'trial')
-                                    <div class="badge bg-primary text-white">Trial</div>
+                                    <div class="badge bg-primary text-white">{{ __('Trial') }}</div>
                                 @endif
                             </td>
                             <td>{{ $plan->{"title_".app()->getLocale()} }}</td>
                             <td>{{ $settings->currency_symbol." ".$s->amount." ".$settings->currency_code }}</td>
                             <td>
                                 @if($s->status == 'active')
-                                    <div class="badge bg-success text-white">Active</div>
+                                    <div class="badge bg-success text-white">{{ __('Active') }}</div>
 								@elseif($s->status == 'pending')
-                                    <div class="badge bg-secondary text-white">Pending</div>
+                                    <div class="badge bg-secondary text-white">{{ __('Pending') }}</div>
                                 @elseif($s->status == 'inactive')
-                                    <div class="badge bg-warning text-white">Inactive</div>
+                                    <div class="badge bg-warning text-white">{{ __('Inactive') }}</div>
                                 @elseif($s->status == 'expired')
-                                    <div class="badge bg-danger text-white">Expired</div>
+                                    <div class="badge bg-danger text-white">{{ __('Expired') }}</div>
                                 @elseif($s->status == 'failed')
-                                    <div class="badge bg-danger text-white">Failed</div>
+                                    <div class="badge bg-danger text-white">{{ __('Failed') }}</div>
                                 @endif
                             </td>
                             </tr>
                             @endforeach
-                        @else
-                        <tr>
-                            <td colspan="8">No Subscriptions found</td>
-                        </tr>
                         @endif
-                    </tbody>
+				</tbody>
                 </table>
         </div>
     </div>
@@ -124,8 +96,8 @@
         @if(session('show_payment_message'))
             Swal.fire({
                 icon: 'success',
-                title: 'Thank you!',
-                text: 'Your payment submitted! Please wait for Admin approval.', // The text you requested
+                title: @js(__('Thank you!')),
+                text: @js(__('Your payment submitted! Please wait for Admin approval.')), // The text you requested
                 
                 confirmButtonText: 'OK',
                 confirmButtonColor: '#6f42c1', // Purple
@@ -147,6 +119,7 @@
 
         // --- DATATABLE LOGIC ---
         $('#dataTable').DataTable({
+        language: {emptyTable: @js(__('No Subscriptions found'))},
             dom: "<'row'<'col-md-4 col-sm-12'f><'col-md-5 col-sm-12 text-center'B><'col-md-3 col-sm-12'l>>" +
                "<'row'<'col-12'tr>>" +
                "<'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>",

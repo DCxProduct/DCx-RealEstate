@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use Socialite;
 
 class AuthController extends Controller
@@ -26,12 +27,15 @@ class AuthController extends Controller
     }
     public function login(Request $request){
         $request->validate([
-            'username' => 'required',
-            'password' => 'required',
+            'username' => 'required|string|max:255',
+            'password' => 'required|string',
         ]);
 
         // Determine whether the username is an email or phone number
         $type = identifyInputType($request->username);
+        if (!in_array($type, ['email', 'phone'], true)) {
+            throw ValidationException::withMessages(['username' => 'Enter a valid email address or phone number.']);
+        }
         $credentials = [
             $type => $request->username,
             'password' => $request->password,
@@ -280,11 +284,14 @@ class AuthController extends Controller
     public function register(Request $request){
         $request->validate([
             'name' => 'required',
-            'username' => 'required|unique:users,phone|unique:users,email',
-            'password' => 'required | min:8 | confirmed',
+            'username' => 'required|string|max:255|unique:users,phone|unique:users,email',
+            'password' => 'required|string|min:8|confirmed',
             // 'role' => 'required',
         ]);
         $type = identifyInputType($request->username);
+        if (!in_array($type, ['email', 'phone'], true)) {
+            throw ValidationException::withMessages(['username' => 'Enter a valid email address or phone number.']);
+        }
         if($type == 'phone'){
             $user  = new User();
             $user->name = $request->name;
@@ -441,10 +448,12 @@ class AuthController extends Controller
             ->with('success', 'Password changed successfully.');
     }
     public function Adminlogout(Request $request){
+        $locale = app()->getLocale();
         Auth::guard('admin')->logout();
         $request->session()->invalidate();
 
         $request->session()->regenerateToken();
+        $request->session()->put('locale', $locale);
 
         return redirect()->route('auth.admin-login')->with('success', 'You have been logged out successfully.');
     }

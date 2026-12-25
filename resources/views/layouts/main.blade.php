@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}" translate="no">
 @php $settings = \App\Models\Setting::find(1); @endphp
 
 <head>
 	<meta charset="UTF-8">
+    <meta name="google" content="notranslate">
 	<meta name="keywords" content="Real estate, Property sale, Property buy">
 	<meta name="description" content="Rental X | #1 Realestate Website Provider in Cambodia.">
 	<meta property="og:site_name" content="{{ env('APP_NAME') }}">
@@ -34,6 +35,9 @@
 	<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" />
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.2/dist/sweetalert2.min.css">
+    @if(session()->has('thanks'))
+    <link rel="stylesheet" href="{{ asset('main/css/booking-confirmation.css') }}?v={{ filemtime(public_path('main/css/booking-confirmation.css')) }}">
+    @endif
 	<link href="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap-switch-button@1.1.0/css/bootstrap-switch-button.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" integrity="sha512-nMNlpuaDPrqlEls3IX/Q56H36qvBASwb3ipuo3MxeWbsQB1881ox0cRv7UPTgBlriqoynt35KjEwgGUeUXIPnw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -42,14 +46,24 @@
 
 
 	@yield('style')
+    <link rel="stylesheet" href="{{ asset('main/css/auth-modal.css') }}?v={{ filemtime(public_path('main/css/auth-modal.css')) }}">
 	<!-- jQuery first, then Bootstrap JS -->
 	<!-- jQuery -->
 	<script src="{{ asset('main/vendor/jquery.min.js') }}"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 	<style type="text/css">
-		.skiptranslate {
-			display: none !important;
-		}
+        .wishlist-save-form { display: contents; }
+        .wishlist-save-button { cursor: pointer; padding: 0; }
+        .wishlist-save-button.is-saved { color: #c92b48 !important; background: #fff0f3 !important; }
+        .wishlist-save-button .wishlist-heart { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+        .wishlist-save-button:disabled { cursor: wait; opacity: .6; }
+        .wishlist-feedback { position: fixed; bottom: 24px; left: 24px; z-index: 9999; max-width: min(360px, calc(100vw - 48px)); padding: 12px 18px; border-radius: 10px; background: #146b62; color: #fff; font-size: 14px; box-shadow: 0 4px 18px #0002; }
+        .wishlist-feedback[data-kind="error"] { background: #a52b40; }
+        .wishlist-feedback[hidden] { display: none; }
+        .listing-card-one .action-icons li .wishlist-save-button, .listing-card-three .action-icons li .wishlist-save-button, .listing-card-seven .action-icons li .wishlist-save-button, .fancy-banner-one .action-icons li .wishlist-save-button { color: #bfbfbf; font-size: 1.1em; background: transparent; }
+        .action-icons li .wishlist-save-button:hover, .action-icons li .wishlist-save-button:focus { color: #1d3a8c; }
+        .theme-details-one .action-btns li .wishlist-save-button { width: 50px; height: 50px; border: 1px solid #000; background: #fff; color: #000; font-size: 1.1em; }
+        .theme-details-one .action-btns li .wishlist-save-button:hover, .theme-details-one .action-btns li .wishlist-save-button:focus { color: #fff; background: #1d3a8c; border-color: #1d3a8c; }
 
 		body {
 			top: 0px !important;
@@ -263,7 +277,7 @@
 			white-space: nowrap;
 		}
 
-		@if(session('locale', app()->getLocale()) === 'en')
+		@if(app()->getLocale() === 'en')
 		body,
 		.custom-site-header .nav-item .nav-link,
 		.custom-site-header .dropdown-menu .dropdown-item,
@@ -823,17 +837,19 @@
 			}
 		}
 	</style>
+@include('shared.ui-language')
+@include('shared.khmer-typography')
 </head>
 
 <body>
 	@if (session()->has('error'))
 	<script type="text/javascript">
-		toastr.error('{{ session("error") }}');
+		toastr.error('{{ __(session("error")) }}');
 	</script>
 	@endif
 	@if (session()->has('success'))
 	<script type="text/javascript">
-		toastr.success('{{ session("success") }}');
+		toastr.success('{{ __(session("success")) }}');
 	</script>
 	@endif
 	@if ($errors->any())
@@ -872,32 +888,22 @@
 					{{-- TOGGLER --}}
 					<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
 						data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
-						aria-label="Toggle navigation">
+						aria-label="{{ __('Toggle navigation') }}">
 						<span class="navbar-toggler-icon"></span>
 					</button>
 
 					@php
-					$oRental_types = \App\Models\Rental_Type::where('in_menu','yes')->get();
-					$menuRentalLocations = collect([
-						['label' => 'Phnom Penh', 'keyword' => 'Phnom Penh'],
-						['label' => 'Sihanoukville', 'keyword' => 'Sihanoukville'],
-						['label' => 'Battambong', 'keyword' => 'Battambang'],
-						['label' => 'Sieam Reap', 'keyword' => 'Siem Reap'],
-						['label' => 'Kompong Thom', 'keyword' => 'Kampong Thom'],
-						['label' => 'Kompong cham', 'keyword' => 'Kampong Cham'],
-						['label' => 'Kompong chnag', 'keyword' => 'Kampong Chhnang'],
-						['label' => 'Kosh Kong', 'keyword' => 'Koh Kong'],
-						['label' => 'Kom Pot', 'keyword' => 'Kampot'],
-						['label' => 'Kept', 'keyword' => 'Kep'],
-					]);
-					$menuRentalTypeColumns = $oRental_types->values()->chunk((int) ceil(max($oRental_types->count(), 1) / 2));
+					$oRental_types = \App\Models\Rental_Type::where('in_menu','yes')->where('status','active')->get();
+					$menuRentalLocations = \App\Models\Province::orderBy('name_'.app()->getLocale())->limit(10)->get()
+                        ->map(fn ($province) => ['label' => $province->{'name_'.app()->getLocale()} ?: $province->name_en, 'keyword' => $province->{'name_'.app()->getLocale()} ?: $province->name_en]);
+                    $menuRentalTypeColumns = $oRental_types->values()->chunk((int) ceil(max($oRental_types->count(), 1) / 2));
 					$menuLocationColumns = $menuRentalLocations->values()->chunk((int) ceil(max($menuRentalLocations->count(), 1) / 2));
 					$footerWhatsappMenu = trim($settings->whatsapp_link ?? '');
 					$menuPhoneLabel = '';
 					if ($footerWhatsappMenu !== '' && preg_match('/(\+?\d[\d\s\-()]{6,}\d)/', $footerWhatsappMenu, $menuPhoneMatch)) {
 						$menuPhoneLabel = trim($menuPhoneMatch[1]);
 					}
-					$currentLocale = session('locale', app()->getLocale());
+					$currentLocale = app()->getLocale();
 					$currentLocale = in_array($currentLocale, ['en', 'km']) ? $currentLocale : 'en';
 					$nextLocale = $currentLocale === 'en' ? 'km' : 'en';
 					$languageOptions = [
@@ -917,20 +923,23 @@
 						{{-- MAIN MENU (LEFT) --}}
 						<ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center custom-nav-links">
 							<li class="nav-item">
-								<a class="nav-link" href="{{ route('main.home') }}">Home</a>
+								<a class="nav-link" href="{{ route('main.home') }}">{{ __('Home') }}</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="{{ route('main.properties') }}">Properties rental</a>
+								<a class="nav-link" href="{{ route('main.properties') }}">{{ __('Properties rental') }}</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="{{ route('main.valuation-map') }}" @if(request()->routeIs('main.valuation-map')) aria-current="page" @endif>{{ __('Land Price Map') }}</a>
 							</li>
 
 							@if($oRental_types->count() > 0)
 							<li class="nav-item dropdown">
 								<div class="other-rental-trigger">
 									<a class="nav-link other-rental-page-link" href="{{ route('main.rentals') }}">
-										Other Rental
+										{{ __('Other Rental') }}
 									</a>
 									<button class="nav-link dropdown-toggle other-rental-toggle" type="button" data-bs-toggle="dropdown"
-										data-bs-auto-close="outside" aria-expanded="false" aria-label="Open Other Rental menu">
+										data-bs-auto-close="outside" aria-expanded="false" aria-label="{{ __('Open Other Rental menu') }}">
 									</button>
 								</div>
 								<div class="dropdown-menu other-rental-menu mega-menu">
@@ -956,7 +965,7 @@
 
 											<div class="other-rental-mega-col">
 												<div class="other-rental-mega-title">
-													<span>Search by Location</span>
+													<span>{{ __('Search by Location') }}</span>
 													<i class="bi bi-chevron-right"></i>
 												</div>
 												<div class="other-rental-link-columns">
@@ -974,12 +983,12 @@
 
 											<div class="other-rental-mega-col">
 												<a href="{{ route('main.contact') }}" class="other-rental-mega-title">
-													<span>Our Service</span>
+													<span>{{ __('Our Service') }}</span>
 													<i class="bi bi-chevron-right"></i>
 												</a>
 												<div class="other-rental-contact">
 													<a href="{{ route('main.contact') }}" class="other-rental-contact-item is-plain">
-														<span>Contact Us</span>
+														<span>{{ __('Contact Us') }}</span>
 													</a>
 													@if($footerWhatsappMenu !== '')
 													<a href="{{ $footerWhatsappMenu }}" target="_blank" rel="noopener noreferrer" class="other-rental-contact-item">
@@ -1006,7 +1015,7 @@
 							</li>
 							@else
 							<li class="nav-item">
-								<a class="nav-link" href="{{ route('main.rentals') }}">Other Rental</a>
+								<a class="nav-link" href="{{ route('main.rentals') }}">{{ __('Other Rental') }}</a>
 							</li>
 							@endif
 						</ul>
@@ -1015,7 +1024,7 @@
 						<div class="d-none d-lg-flex align-items-center custom-header-desktop">
 
 			{{-- Language --}}
-							<div class="custom-language-switch" aria-label="Language switcher">
+							<div class="custom-language-switch" aria-label="{{ __('Language switcher') }}">
 								<form method="POST" action="{{ route('switch.language') }}" class="language-option-form">
 									@csrf
 									<input type="hidden" name="locale" value="{{ $nextLocale }}">
@@ -1047,7 +1056,7 @@
 						<div class="d-lg-none pt-3 border-top mt-3">
 
 							{{-- Language (mobile) --}}
-							<div class="custom-language-switch mobile-switch mb-3" aria-label="Language switcher">
+							<div class="custom-language-switch mobile-switch mb-3" aria-label="{{ __('Language switcher') }}">
 								<form method="POST" action="{{ route('switch.language') }}" class="language-option-form">
 									@csrf
 									<input type="hidden" name="locale" value="{{ $nextLocale }}">
@@ -1090,7 +1099,7 @@
 		<!=====================================================
 			Footer=====================================================-->
 		@php
-			$footerLogoPath = asset('main/images/logo/logo_mark.svg');
+			$footerLogoPath = !empty($settings->footer_logo) ? asset('uploads/media/'.$settings->footer_logo) : asset('main/images/logo/logo_mark.svg');
 			$footerAddress = trim(strip_tags($settings->business_address ?? ''));
 			$footerEmail = trim($settings->support_email ?? '');
 			$footerWhatsapp = trim($settings->whatsapp_link ?? '');
@@ -1114,7 +1123,7 @@
 								</span>
 								<span class="footer-brand-name">{{ $footerBrandName }}</span>
 							</a>
-							<p class="footer-brand-text">Your trusted partner for finding the perfect rental property.</p>
+							<p class="footer-brand-text">{{ __('contents.frontend_footer_description') }}</p>
 							<div class="footer-socials">
 								@if(!empty($settings->facebook_link))
 								<a href="{{ $settings->facebook_link }}" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
@@ -1132,25 +1141,24 @@
 						</div>
 
 						<div>
-							<h5 class="footer-title">Link</h5>
+							<h5 class="footer-title">{{ __('Link') }}</h5>
 							<ul class="footer-links style-none">
 								<li><a href="{{ route('main.home') }}">{{ __('contents.home') }}</a></li>
-								<li><a href="{{ route('main.properties') }}">Properties Rental</a></li>
+								<li><a href="{{ route('main.properties') }}">{{ __('Properties Rental') }}</a></li>
 								<li><a href="{{ route('main.contact') }}">{{ __('contents.contact') }}</a></li>
 							</ul>
 						</div>
 
 						<div>
-							<h5 class="footer-title">Legal</h5>
+							<h5 class="footer-title">{{ __('Legal') }}</h5>
 							<ul class="footer-links style-none">
-								<li><a href="#">{{ __('contents.terms') }}</a></li>
-								<li><a href="#">{{ __('contents.privacyPolicy') }}</a></li>
-								<li><a href="{{ route('main.wishlist') }}">{{ __('contents.wishlist') }}</a></li>
+								<li><a href="{{ route('main.terms') }}">{{ __('contents.terms') }}</a></li>
+								<li><a href="{{ route('main.privacy-policy') }}">{{ __('contents.privacyPolicy') }}</a></li>
 							</ul>
 						</div>
 
 						<div>
-							<h5 class="footer-title">Contact Us</h5>
+							<h5 class="footer-title">{{ __('Contact Us') }}</h5>
 							<ul class="footer-contact-list style-none">
 								@if($footerAddress !== '')
 								<li class="footer-contact-item">
@@ -1175,184 +1183,16 @@
 					</div>
 
 					<div class="footer-skyline" aria-hidden="true">
-						<img src="{{ asset('main/images/shape/Footer_White.svg') }}" alt="">
+						<img src="{{ $settings->footer_image ? asset('uploads/media/'.$settings->footer_image) : asset('main/images/shape/Footer_White.svg') }}" alt="">
 					</div>
 
 					<div class="footer-bottom">
-						<p>@ {{ date('Y') }} {{ $footerBrandName }}. All Rights Reserved.</p>
+						<p>@ {{ date('Y') }} {{ $footerBrandName }}{{ __('. All Rights Reserved.') }}</p>
 					</div>
 				</div>
 			</footer>
 
-			<!-- ################### Login Modal ####################### -->
-			<!-- Modal -->
-			<div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
-				<div class="modal-dialog modal-fullscreen modal-dialog-centered">
-					<div class="container">
-						<div class="user-data-form modal-content">
-							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-							<div class="form-wrapper m-auto">
-								<ul class="nav nav-tabs w-100" role="tablist">
-									<li class="nav-item" role="presentation">
-										<button class="nav-link active" data-bs-toggle="tab" data-bs-target="#fc1" role="tab">{{ __('contents.login') }}</button>
-									</li>
-									<li class="nav-item" role="presentation">
-										<button class="nav-link" data-bs-toggle="tab" data-bs-target="#fc2" role="tab">{{ __('contents.signup') }}</button>
-									</li>
-								</ul>
-								<div class="tab-content mt-30">
-									<div class="tab-pane show active" role="tabpanel" id="fc1">
-										<div class="text-center mb-20">
-											<h2>{{ __('contents.welcome_back') }}</h2>
-											<p class="fs-20 color-dark">{{ __('contents.noaccount') }} <a href="javascript::void(0);" onclick="switchTab('#fc2')">{{ __('contents.signup') }}</a></p>
-										</div>
-										<form method="post" action="{{ route('auth.login') }}">
-											@csrf
-											<div class="row">
-												<div class="col-12">
-													<div class="input-group-meta position-relative mb-25">
-														<label>{{ __('contents.email') }} *</label>
-														<input name="username" placeholder="Enter number / Email address">
-													</div>
-												</div>
-												<div class="col-12">
-													<div class="input-group-meta position-relative mb-20">
-														<label>{{ __('contents.password') }} *</label>
-														<input name="password" type="password" placeholder="Enter Password" class="pass_log_id">
-														<span class="placeholder_icon"><span class="passVicon"><img src="{{ asset('main/images/icon/icon_68.svg') }}" alt=""></span></span>
-													</div>
-												</div>
-												<div class="col-12">
-													<div class="agreement-checkbox d-flex justify-content-between align-items-center">
-														<div>
-															<input name="remember" type="checkbox" value="remember" id="remember">
-															<label for="remember">{{ __('contents.remember') }}</label>
-														</div>
-														<a href="{{ route('auth.forgot-password') }}">{{ __('contents.forgot') }}</a>
-													</div> <!-- /.agreement-checkbox -->
-												</div>
-												<div class="col-12">
-													<button type="submit" class="btn-two w-100 text-uppercase d-block mt-20">{{ __('contents.login') }}</button>
-												</div>
-											</div>
-										</form>
-									</div>
-									<!-- /.tab-pane -->
-									<div class="tab-pane" role="tabpanel" id="fc2">
-										<div class="text-center mb-20">
-											<h2>{{ __('contents.register') }}</h2>
-											<p class="fs-20 color-dark">{{ __('contents.prev_account') }} <a href="javascript::void(0);" onclick="switchTab('#fc1')">{{ __('contents.login') }}</a></p>
-										</div>
-										<form method="post" action="{{ route('auth.register') }}">
-											@csrf
-											<div class="row">
-												<div class="col-12">
-													<div class="input-group-meta position-relative mb-25">
-														<label>{{ __('contents.name') }}*</label>
-														<input name="name" type="text" placeholder="Enter Full Name">
-													</div>
-												</div>
-												<div class="col-12">
-													<div class="input-group-meta position-relative mb-25">
-														<label>{{ __('contents.email') }}*</label>
-														<input name="username" type="text" placeholder="Enter Number / Email">
-													</div>
-												</div>
-												{{-- <div class="col-12">
-												<label>{{ __('contents.registerAs') }}*</label>
-												<div class="row bring-top mb-25">
-													<div class="col-4">
-														<div class="radio-with-Icon">
-															<p class="radioOption-Item float-right">
-																<input type="radio" name="role" id="BannerType1" value="owner" class="ng-valid ng-dirty ng-touched ng-empty" aria-invalid="false" style="">
-																<label for="BannerType1">
-																	<i class="fa-thin fa-user-secret fa-2x"></i> <br> {{ __('contents.owner') }} <br>
-																</label>
-															</p>
-														</div>
-													</div>
-													<div class="col-4">
-														<div class="radio-with-Icon">
-															<p class="radioOption-Item float-right">
-																<input type="radio" name="role" id="BannerType2" value="renter" class="ng-valid ng-dirty ng-touched ng-empty" aria-invalid="false" style="">
-																<label for="BannerType2">
-																	<i class="fa-solid fa-credit-card fa-2x"></i> <br> {{ __('contents.renter') }}
-																</label>
-															</p>
-														</div>
-													</div>
-													<div class="col-4">
-														<div class="radio-with-Icon">
-															<p class="radioOption-Item float-right">
-																<input type="radio" name="role" id="BannerType3" value="agent" class="ng-valid ng-dirty ng-touched ng-empty" aria-invalid="false" style="">
-																<label for="BannerType3">
-																	<i class="fa-solid fa-credit-card fa-2x"></i> <br>{{ __('contents.agent') }}
-																</label>
-															</p>
-														</div>
-													</div>
-												</div>
-											</div> --}}
-											<div class="col-12">
-												<div class="input-group-meta position-relative mb-20">
-													<label>{{ __('contents.password') }}*</label>
-													<input name="password" type="password" placeholder="Enter Password" class="pass_log_id">
-													<span class="placeholder_icon"><span class="passVicon"><img src="{{ asset('main/images/icon/icon_68.svg') }}" alt=""></span></span>
-												</div>
-											</div>
-											<div class="col-12">
-												<div class="input-group-meta position-relative mb-20">
-													<label>{{ __('contents.confirmPassword') }}*</label>
-													<input name="password_confirmation" type="password" placeholder="Re-enter Password" class="pass_log_id">
-													<span class="placeholder_icon"><span class="passVicon"><img src="{{ asset('main/images/icon/icon_68.svg') }}" alt=""></span></span>
-												</div>
-											</div>
-											<div class="col-12">
-												<div class="agreement-checkbox d-flex justify-content-between align-items-center">
-													<div>
-														<input type="checkbox" id="remember2">
-														<label for="remember2">{{ __('contents.agree') }}<a href="#">{{ __('contents.terms') }}</a> & <a href="#">{{ __('contents.privacyPolicy') }}</a></label>
-													</div>
-												</div> <!-- /.agreement-checkbox -->
-											</div>
-											<div class="col-12">
-												<button class="btn-two w-100 text-uppercase d-block mt-20">{{ __('contents.signup') }}</button>
-											</div>
-									</div>
-									</form>
-								</div>
-								<!-- /.tab-pane -->
-							</div>
-
-							<div class="d-flex align-items-center mt-30 mb-10">
-								<div class="line"></div>
-								<span class="pe-3 ps-3 fs-6">{{ __('contents.or') }}</span>
-								<div class="line"></div>
-							</div>
-							{{-- <div class="row"> --}}
-							<div class="row justify-content-center">
-								<div class="col-sm-6">
-									<a href="{{ route('auth.login-with','google') }}" class="social-use-btn d-flex align-items-center justify-content-center tran3s w-100 mt-10">
-										<img src="{{ asset('main/images/icon/google.png') }}" alt="">
-										<span class="ps-3">{{ __('contents.signupWith') }} Google</span>
-									</a>
-								</div>
-								{{-- <div class="col-sm-6">
-								<div class="col-sm-6">
-									<a href="{{ route('auth.login-with','facebook') }}" class="social-use-btn d-flex align-items-center justify-content-center tran3s w-100 mt-10">
-								<img src="{{ asset('main/images/icon/facebook.png') }}" alt="">
-								<span class="ps-3">{{ __('contents.signupWith') }} Facebook</span>
-								</a>
-							</div> --}}
-						</div>
-					</div>
-					<!-- /.form-wrapper -->
-				</div>
-				<!-- /.user-data-form -->
-			</div>
-	</div>
-	</div>
-
+            @include('shared.auth-modal')
 
 
 	<button class="scroll-top">
@@ -1387,8 +1227,10 @@
 	<!-- isotop -->
 	<script src="{{ asset('main/vendor/isotope.pkgd.min.js') }}"></script>
 	<!-- Google map js -->
+	@unless(request()->routeIs('main.valuation-map', 'main.view-property', 'main.view-rental'))
 	<script src="https://maps.google.com/maps/api/js?key={{ $settings->map_api_key }}"></script>
 	<script src="{{ asset('main/vendor/gmap.js') }}"></script>
+	@endunless
 
 	<!-- Theme js -->
 	<script src="{{ asset('main/js/theme.js') }}"></script>
@@ -1398,42 +1240,24 @@
 	@if (session()->has('thanks'))
 	<script>
 		Swal.fire({
-			title: 'Thank you!',
-			text: '{{ session("thanks") }}',
-			icon: "success"
+			title: @js(__('Thank you!')),
+			text: {{ Illuminate\Support\Js::from(session('thanks')) }},
+			icon: 'success',
+            iconColor: '#138580',
+            confirmButtonText: {{ Illuminate\Support\Js::from(app()->getLocale() === 'km' ? 'រួចរាល់' : 'Done') }},
+            buttonsStyling: false,
+            customClass: {
+                container: 'booking-confirmation-overlay',
+                popup: 'booking-confirmation',
+                confirmButton: 'booking-confirmation-button'
+            }
 		});
 	</script>
 	@endif
-	<div id="google_translate_element" style="display:none;"></div>
-	@if(session('locale') !== 'en')
-	<script type="text/javascript">
-		function googleTranslateElementInit() {
-			new google.translate.TranslateElement({
-					pageLanguage: "en",
-					includedLanguages: "en,km"
-				},
-				"google_translate_element"
-			);
-		}
-
-		function setLanguage(lang) {
-			var select = document.querySelector(".goog-te-combo");
-			if (select) {
-				select.value = lang;
-				select.dispatchEvent(new Event("change"));
-			}
-		}
-
-		document.addEventListener("DOMContentLoaded", function() {
-			var lang = "{{ session('locale') }}";
-			setTimeout(() => setLanguage(lang), 1000);
-		});
-	</script>
-
-	<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-	@endif
 
 
+    <div id="wishlist-feedback" class="wishlist-feedback" role="status" aria-live="polite" hidden></div>
+    <script src="{{ asset('main/js/wishlist.js') }}?v={{ filemtime(public_path('main/js/wishlist.js')) }}" defer></script>
 	@yield('script')
 	</div> <!-- /.main-page-wrapper -->
 </body>

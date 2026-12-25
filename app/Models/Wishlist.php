@@ -16,6 +16,11 @@ class Wishlist extends Model
         return $this->belongsTo(Property::class);
     }
 
+    public function rental()
+    {
+        return $this->belongsTo(OtherRental::class, 'property_id');
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);

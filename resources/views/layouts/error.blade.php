@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}" translate="no">
 @php $settings = \App\Models\Setting::find(1); @endphp
 <head>
 	<meta charset="UTF-8">
+    <meta name="google" content="notranslate">
 	<meta name="keywords" content="Real estate, Property sale, Property buy">
 	<meta name="description" content="Rental X | #1 Realestate Website Provider in Cambodia.">
     <meta property="og:site_name" content="{{ env('APP_NAME') }}">
@@ -36,9 +37,6 @@
 		nav.navbar.navbar-expand-lg.p0.order-lg-2{
 			margin-left: -50px !important;
 		}
-		.skiptranslate{
-			display: none !important;
-		}
 		body {
 		  top: 0px !important;
 		  position: static !important;
@@ -58,6 +56,7 @@
 	<!-- jQuery -->
 	<script src="{{ asset('main/vendor/jquery.min.js') }}"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js" ></script>
+@include('shared.khmer-typography')
 </head>
 
 <body>
@@ -96,8 +95,8 @@
 						@csrf
 						<div class="short-filter d-flex align-items-center">
 							<select class="nice-select" name="locale" onchange="this.form.submit()">
-								<option value="en" <?= session('locale') === 'en' ? 'selected' : '' ?> >🇺🇸 English </option>
-								<option value="km" <?= session('locale') === 'km' ? 'selected' : '' ?> > 🇰🇭 ខ្មែរ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</option>
+								<option value="en" <?= app()->getLocale() === 'en' ? 'selected' : '' ?> >🇺🇸 English </option>
+								<option value="km" <?= app()->getLocale() === 'km' ? 'selected' : '' ?> > 🇰🇭 ខ្មែរ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</option>
 							</select>
 						</div>
 					</form>
@@ -136,7 +135,7 @@
 						<nav class="navbar navbar-expand-lg p0 order-lg-2">
 							<button class="navbar-toggler d-block d-lg-none" type="button" data-bs-toggle="collapse"
 								data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
-								aria-label="Toggle navigation">
+								aria-label="{{ __('Toggle navigation') }}">
 								<span></span>
 							</button>
 							<div class="collapse navbar-collapse" id="navbarNav">
@@ -181,9 +180,9 @@
                 <div class="row">
                     <div class="col-xxl-8 col-xl-6 col-lg-7 col-md-8 m-auto">
                         <div class="title-one text-center mb-75 lg-mb-20 wow fadeInUp">
-                            <h3><span>Oops! <img src='{{ asset("main/images/lazy.svg") }}' data-src='{{ asset("main/images/shape/title_shape_02.svg") }}' alt="" class="lazy-img"></span>It looks like you're lost.</h3>
-                            <p class="fs-20 pb-45">The page you're looking for isn't available. Try to search again or use the go to</p>
-                            <a href="{{ route('main.home') }}" class="btn-five sm fw-normal text-uppercase">Back to home</a>
+                            <h3><span>{{ __('Oops!') }} <img src='{{ asset("main/images/lazy.svg") }}' data-src='{{ asset("main/images/shape/title_shape_02.svg") }}' alt="" class="lazy-img"></span>{{ __('It looks like you\'re lost.') }}</h3>
+                            <p class="fs-20 pb-45">{{ __('The page you\'re looking for isn\'t available. Try to search again or use the go to') }}</p>
+                            <a href="{{ route('main.home') }}" class="btn-five sm fw-normal text-uppercase">{{ __('Back to home') }}</a>
                         </div>
                         <!-- /.title-one -->
                     </div>
@@ -200,7 +199,7 @@
             <div class="modal-dialog modal-fullscreen modal-dialog-centered">
                 <div class="container">
                     <div class="user-data-form modal-content">
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
 						<div class="form-wrapper m-auto">
 							<ul class="nav nav-tabs w-100" role="tablist">
 								<li class="nav-item" role="presentation">
@@ -222,13 +221,13 @@
 											<div class="col-12">
 												<div class="input-group-meta position-relative mb-25">
 													<label>{{  __('contents.email') }} *</label>
-													<input name="username"  placeholder="Phone number / Email address">
+													<input name="username"  placeholder="{{ __('Phone number / Email address') }}">
 												</div>
 											</div>
 											<div class="col-12">
 												<div class="input-group-meta position-relative mb-20">
 													<label>{{ __('contents.password') }} *</label>
-													<input name="password" type="password" placeholder="Enter Password" class="pass_log_id">
+													<input name="password" type="password" placeholder="{{ __('Enter Password') }}" class="pass_log_id">
 													<span class="placeholder_icon"><span class="passVicon"><img src="{{ asset('main/images/icon/icon_68.svg') }}" alt=""></span></span>
 												</div>
 											</div>
@@ -259,13 +258,13 @@
 											<div class="col-12">
 												<div class="input-group-meta position-relative mb-25">
 													<label>{{ __('contnets.name') }}*</label>
-													<input name="name" type="text" placeholder="Enter Full Name">
+													<input name="name" type="text" placeholder="{{ __('Enter Full Name') }}">
 												</div>
 											</div>
 											<div class="col-12">
 												<div class="input-group-meta position-relative mb-25">
 													<label>{{ __('contents.email') }}*</label>
-													<input name="username" type="text" placeholder="Enter Username">
+													<input name="username" type="text" placeholder="{{ __('Enter Username') }}">
 												</div>
 											</div>
 											{{-- <div class="col-12">
@@ -306,14 +305,14 @@
 											<div class="col-12">
 												<div class="input-group-meta position-relative mb-20">
 													<label>{{ __('contents.password') }}*</label>
-													<input name="password" type="password" placeholder="Enter Password" class="pass_log_id">
+													<input name="password" type="password" placeholder="{{ __('Enter Password') }}" class="pass_log_id">
 													<span class="placeholder_icon"><span class="passVicon"><img src="{{ asset('main/images/icon/icon_68.svg') }}" alt=""></span></span>
 												</div>
 											</div>
 											<div class="col-12">
 												<div class="input-group-meta position-relative mb-20">
 													<label>{{ __('contents.confirmPassword') }}*</label>
-													<input name="password_confirmation" type="password" placeholder="Re-enter Password" class="pass_log_id">
+													<input name="password_confirmation" type="password" placeholder="{{ __('Re-enter Password') }}" class="pass_log_id">
 													<span class="placeholder_icon"><span class="passVicon"><img src="{{ asset('main/images/icon/icon_68.svg') }}" alt=""></span></span>
 												</div>
 											</div>
@@ -411,32 +410,6 @@
 		<script src="{{ asset('main/js/theme.js') }}"></script>
 		<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 		<!-- Custom JS ()If any -->
-		<div id="google_translate_element" style="display:none;"></div>
-		@if(session('locale') !== 'en')
-		<script type="text/javascript">
-		  function googleTranslateElementInit() {
-		    new google.translate.TranslateElement(
-		      { pageLanguage: "en", includedLanguages: "en,km" },
-		      "google_translate_element"
-		    );
-		  }
-
-		  function setLanguage(lang) {
-		    var select = document.querySelector(".goog-te-combo");
-		    if (select) {
-		      select.value = lang;
-		      select.dispatchEvent(new Event("change"));
-		    }
-		  }
-
-		  document.addEventListener("DOMContentLoaded", function () {
-		    var lang = "{{ session('locale') }}"; 
-		    setTimeout(() => setLanguage(lang), 1000);
-		  });
-		</script>
-
-		<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-		@endif
 		@yield('script')
 	</div> <!-- /.main-page-wrapper -->
 </body>

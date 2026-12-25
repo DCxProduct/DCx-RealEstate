@@ -1,0 +1,170 @@
+/* Appointment form and its two picker instances only. */
+.appointment-form {
+    padding: 32px;
+    border: 1px solid #e0e9ed;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgb(23 55 72 / 3%);
+}
+.appointment-form h4 { color: #18394b; margin-bottom: 26px; }
+.appointment-form .input-group-meta label {
+    display: block;
+    margin-bottom: 10px;
+    color: #355568;
+    font-size: 15px;
+    font-weight: 500;
+}
+.appointment-form .input-group-meta label span { color: #0e817f; }
+.appointment-form .input-group-meta input,
+.appointment-form .input-group-meta textarea {
+    width: 100%;
+    border: 1px solid #d9e4e9;
+    border-radius: 12px;
+    background: #fbfcfd;
+    color: #18394b;
+    font-size: 16px;
+    padding: 16px 18px;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.appointment-form .input-group-meta input { height: 58px; }
+.appointment-form .input-group-meta textarea { min-height: 150px; height: 150px; resize: vertical; }
+.appointment-form .input-group-meta input::placeholder,
+.appointment-form .input-group-meta textarea::placeholder { color: #8a9eaa; opacity: 1; }
+.appointment-form .input-group-meta input:focus,
+.appointment-form .input-group-meta textarea:focus {
+    outline: none;
+    background: #fff;
+    border-color: #148784;
+    box-shadow: 0 0 0 3px rgb(20 135 132 / 12%);
+}
+.appointment-picker-field { position: relative; }
+.appointment-form .appointment-picker-field input { padding-right: 62px; }
+.appointment-form .appointment-picker-trigger {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: #edf5f5;
+    color: #147f7e;
+    font-size: 20px;
+}
+.appointment-form .appointment-picker-trigger:hover { background: #dceeee; }
+.appointment-form .appointment-picker-trigger:focus-visible { outline: 2px solid #148784; outline-offset: 2px; }
+.appointment-form .appointment-field-help { display: block; margin-top: 9px; color: #7c929f; font-size: 13px; line-height: 1.5; }
+
+.xdsoft_datetimepicker.appointment-picker {
+    padding: 16px;
+    border: 1px solid #dce7eb;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 12px 40px rgb(20 49 65 / 15%);
+    color: #234557;
+    font-family: inherit;
+    font-size: 14px;
+    margin-top: 8px;
+}
+.appointment-picker .xdsoft_datepicker { width: 294px; margin: 0; }
+.appointment-picker .xdsoft_monthpicker { margin-bottom: 10px; }
+.appointment-picker .xdsoft_label {
+    height: 36px;
+    padding-top: 8px;
+    color: #18394b;
+    font-size: 15px;
+    font-weight: 600;
+    background: #fff;
+    border-radius: 8px;
+}
+.appointment-picker .xdsoft_label:hover { background-color: #edf5f5; }
+.appointment-picker .xdsoft_prev,
+.appointment-picker .xdsoft_next,
+.appointment-picker .xdsoft_today_button { height: 36px; border-radius: 8px; opacity: .65; }
+.appointment-picker .xdsoft_calendar table { border-collapse: separate; border-spacing: 3px; }
+.appointment-picker .xdsoft_calendar th {
+    height: 30px;
+    border: 0;
+    background: #fff;
+    color: #8397a3;
+    font-size: 11px;
+    font-weight: 500;
+}
+.appointment-picker .xdsoft_calendar td {
+    height: 38px;
+    border: 0;
+    border-radius: 9px;
+    background: #fff;
+    color: #355568;
+    text-align: center;
+    font-size: 14px;
+}
+.appointment-picker .xdsoft_calendar td > div { padding: 0; }
+.appointment-picker .xdsoft_calendar td.xdsoft_today { color: #0d817e; font-weight: 600; }
+.appointment-picker .xdsoft_calendar td.xdsoft_current,
+.appointment-picker .xdsoft_timepicker .xdsoft_time_box > div > div.xdsoft_current {
+    background: #117f7d;
+    color: #fff;
+    box-shadow: none;
+    font-weight: 600;
+}
+.appointment-picker .xdsoft_calendar td:hover,
+.appointment-picker .xdsoft_timepicker .xdsoft_time_box > div > div:hover {
+    background: #e5f3f1 !important;
+    color: #0b7371 !important;
+    box-shadow: none !important;
+}
+.appointment-picker .xdsoft_calendar td.xdsoft_disabled,
+.appointment-picker .xdsoft_calendar td.xdsoft_other_month { opacity: .3; }
+.appointment-picker .xdsoft_calendar td.xdsoft_disabled:hover { background: #fff !important; color: #355568 !important; }
+.appointment-picker .xdsoft_label > .xdsoft_select {
+    border: 1px solid #dce7eb;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgb(20 49 65 / 12%);
+}
+.appointment-picker .xdsoft_label > .xdsoft_select > div > .xdsoft_option { padding: 8px 12px; font-weight: 400; }
+.appointment-picker .xdsoft_label > .xdsoft_select > div > .xdsoft_option.xdsoft_current { background: #117f7d; box-shadow: none; }
+.appointment-picker .xdsoft_label > .xdsoft_select > div > .xdsoft_option:hover { background: #e5f3f1; color: #0b7371; }
+.appointment-time-picker .xdsoft_timepicker { width: 190px; margin: 0; }
+.appointment-time-picker .xdsoft_timepicker .xdsoft_time_box { height: 200px; border: 0; border-radius: 10px; }
+.appointment-time-picker .xdsoft_timepicker .xdsoft_time_box > div > div {
+    height: 40px;
+    line-height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    color: #355568;
+    font-size: 14px;
+}
+.appointment-time-picker .xdsoft_timepicker .xdsoft_prev,
+.appointment-time-picker .xdsoft_timepicker .xdsoft_next {
+    position: relative;
+    width: 100%;
+    height: 28px;
+    margin-left: 0;
+    background: none;
+}
+.appointment-time-picker .xdsoft_timepicker .xdsoft_prev::after,
+.appointment-time-picker .xdsoft_timepicker .xdsoft_next::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - 4px);
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid #355568;
+    border-left: 2px solid #355568;
+    transform: rotate(45deg);
+}
+.appointment-time-picker .xdsoft_timepicker .xdsoft_next::after { top: 7px; transform: rotate(225deg); }
+.appointment-picker .xdsoft_scrollbar { width: 4px; }
+.appointment-picker .xdsoft_scrollbar > .xdsoft_scroller { background: #bfd3d8 !important; }
+@media (max-width: 575px) {
+    .appointment-form { padding: 22px 18px; border-radius: 16px; }
+    .xdsoft_datetimepicker.appointment-picker { padding: 12px; }
+    .appointment-picker .xdsoft_datepicker { width: 266px; }
+    .appointment-picker .xdsoft_calendar td { height: 36px; }
+}

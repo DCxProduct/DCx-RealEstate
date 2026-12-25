@@ -1,6 +1,7 @@
 @extends('layouts.main')
 @section('title') {{ $property->{'title_'.app()->getLocale()} }} @endsection
 @section('style')
+@include('shared.rental-detail-map-styles')
 <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
 <style type="text/css">
 	.my-gallery {
@@ -98,6 +99,7 @@
 
 @endsection
 @section('content')
+@include('shared.rental-review-preview', ['listing' => $property])
 <!--
 =====================================================
 	Property Listing Details
@@ -122,7 +124,7 @@ $commune = \App\Models\Commune::where('code',$property->commune)->first();
 $district = \App\Models\District::where('code',$property->district)->first();
 $province = \App\Models\Province::where('code',$property->province)->first();
 
-$prop_info = json_decode($property->Info);
+$prop_info = json_decode($property->info);
 $prop_utilites = json_decode($property->utilities);
 $prop_others = json_decode($property->others);
 $prop_variations = json_decode($property->variations);
@@ -143,40 +145,33 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 		<div class="col-lg-6">
 			<h3 class="property-title">{{ $property->{'title_'.app()->getLocale() } }}</h3>
 			<div class="d-flex flex-wrap mt-10">
-				<div class="list-type text-uppercase border-20 mt-15 me-3">FOR RENT</div>
+				<div class="list-type text-uppercase border-20 mt-15 me-3">{{ __('FOR RENT') }}</div>
 				<div class="address mt-15">
 					<i class="bi bi-geo-alt"></i>
 					@if(!empty($property->home_number))
-					Home: {{ $property->home_number }},
+					{{ __('Home:') }} {{ $property->home_number }},
 					@endif
 					@if(!empty($property->street))
-					Street: {{ $property->street }},
+					{{ __('Street:') }} {{ $property->street }},
 					@endif
 					{{ $property->address." ," }}
 					<?= (!empty($village)) ? $village->{'name_' . app()->getLocale()} . " , " : ''; ?>
-					{{ $commune->{'name_'.app()->getLocale() }.", ".$district->{'name_'.app()->getLocale() }.", ".$province->{'name_'.app()->getLocale() } }}, Cambodia
+					{{ $commune->{'name_'.app()->getLocale() }.", ".$district->{'name_'.app()->getLocale() }.", ".$province->{'name_'.app()->getLocale() } }}{{ __(', Cambodia') }}
 				</div>
 			</div>
 		</div>
 		<div class="col-lg-6 text-lg-end">
 			<div class="d-inline-block md-mt-40">
 				<div class="price color-dark fw-500">
-					Price: {{ $settings->currency_symbol . ' ' . number_format($property->price, 0, '.', ',') . ' ' . $settings->currency_code }}
+					{{ __('Price:') }} {{ $settings->currency_symbol . ' ' . number_format($property->price, 2, '.', ',') . ' ' . $settings->currency_code }}
 				</div>
 				<ul class="style-none d-flex align-items-center action-btns">
-					<li id="shareButton" style="cursor:pointer;" class="me-auto fw-500 color-dark"><i class="fa-sharp fa-regular fa-share-nodes me-2"></i> Share</li>
+					<li id="shareButton" style="cursor:pointer;" class="me-auto fw-500 color-dark"><i class="fa-sharp fa-regular fa-share-nodes me-2"></i> {{ __('Share') }}</li>
 					<li>
-						<a href="{{ Auth::check() ? route('main.add-wishlist',[$property->id,'property']) : 'javascript:void(0)' }}"
-							class="d-flex align-items-center justify-content-center rounded-circle tran3s"
-							@if(!Auth::check())
-							data-bs-toggle="modal"
-							data-bs-target="#loginModal"
-							@endif>
-							<i class="fa-light fa-heart"></i>
-						</a>
+						@include('shared.wishlist-button', ['listingId' => $property->id, 'listingType' => 'property', 'wishlistClass' => 'd-flex align-items-center justify-content-center rounded-circle tran3s', 'wishlistIcon' => 'fa-light fa-heart'])
 					</li>
 					@if(empty($prop_variations))
-					<a href="{{ route('main.visit-property',[$property->slug]) }}" class="btn btn-two btn-lg btn-block"><i class="fa-light fa-eye"></i> Visit Property</a>
+					<a href="{{ route('main.visit-property',[$property->slug]) }}" class="btn btn-two btn-lg btn-block"><i class="fa-light fa-eye"></i> {{ __('Visit Property') }}</a>
 					@endif
 				</ul>
 			</div>
@@ -188,7 +183,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 				<div class="bg-white shadow4 border-20 p-30 md-mb-20">
 					<div class="position-relative z-1 overflow-hidden border-20">
 						<div class="img-fancy-btn border-10 fw-500 fs-16 color-dark">
-							Sell all {{ count($gallery) }} Photos
+							{{ __('Sell all') }} {{ count($gallery) }} {{ __('Photos') }}
 							@for($m=0; $m< count($gallery); $m++)
 								<a href='{{ asset("uploads/media/$gallery[$m]") }}' class="d-block" data-fancybox="mainImg" data-caption="{{ $property->{'title_'.app()->getLocale() } }}"></a>
 								@endfor
@@ -202,11 +197,11 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 					</div>
 					<button class="carousel-control-prev" type="button" data-bs-target="#media_slider" data-bs-slide="prev">
 						<i class="bi bi-chevron-left"></i>
-						<span class="visually-hidden">Previous</span>
+						<span class="visually-hidden">{{ __('Previous') }}</span>
 					</button>
 					<button class="carousel-control-next" type="button" data-bs-target="#media_slider" data-bs-slide="next">
 						<i class="bi bi-chevron-right"></i>
-						<span class="visually-hidden">Next</span>
+						<span class="visually-hidden">{{ __('Next') }}</span>
 					</button>
 				</div>
 			</div>
@@ -254,7 +249,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 		<li class="list-group-item d-flex align-items-center gap-3">
 			<i class="fa-thin fa-building fa-lg text-primary"></i>
 			<div>
-				<p class="mb-0 fw-bold">Stories</p>
+				<p class="mb-0 fw-bold">{{ __('Stories') }}</p>
 				<small class="text-muted">{{ $prop_info->story_number }}</small>
 			</div>
 		</li>
@@ -264,7 +259,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 		<li class="list-group-item d-flex align-items-center gap-3">
 			<i class="fa-thin fa-bed fa-lg text-primary"></i>
 			<div>
-				<p class="mb-0 fw-bold">Bedrooms</p>
+				<p class="mb-0 fw-bold">{{ __('Bedrooms') }}</p>
 				<small class="text-muted">{{ $prop_info->bedrooms }}</small>
 			</div>
 		</li>
@@ -274,7 +269,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 		<li class="list-group-item d-flex align-items-center gap-3">
 			<i class="fa-thin fa-bath fa-lg text-primary"></i>
 			<div>
-				<p class="mb-0 fw-bold">Bathrooms</p>
+				<p class="mb-0 fw-bold">{{ __('Bathrooms') }}</p>
 				<small class="text-muted">{{ $prop_info->bathrooms }}</small>
 			</div>
 		</li>
@@ -284,7 +279,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 		<li class="list-group-item d-flex align-items-center gap-3">
 			<i class="fa-thin fa-couch fa-lg text-primary"></i>
 			<div>
-				<p class="mb-0 fw-bold">Living Rooms</p>
+				<p class="mb-0 fw-bold">{{ __('Living Rooms') }}</p>
 				<small class="text-muted">{{ $prop_info->livingrooms }}</small>
 			</div>
 		</li>
@@ -293,7 +288,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 		<li class="list-group-item d-flex align-items-center gap-3">
 			<i class="fa-thin fa-house fa-lg text-primary"></i>
 			<div>
-				<p class="mb-0 fw-bold">Type</p>
+				<p class="mb-0 fw-bold">{{ __('Type') }}</p>
 				<small class="text-muted">{{ $type->{'title_'.app()->getLocale() } }}</small>
 			</div>
 		</li>
@@ -306,14 +301,14 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 <div class="row">
 	<div class="col-xl-8">
 		<div class="property-overview bg-white shadow4 border-20 p-40 mb-50">
-			<h4 class="mb-20">Overview</h4>
+			<h4 class="mb-20">{{ __('Overview') }}</h4>
 			<p style="text-align: justify;" class="fs-20 lh-lg">{!! $property->{'description_'.app()->getLocale() } !!}</p>
 		</div>
 		<!-- /.property-overview -->
 		@if(!empty($prop_info->story_number) || !empty($prop_info->bedrooms) || !empty($prop_info->bathrooms) || !empty($prop_info->living_rooms) || !empty($prop_info->kitchen) || !empty($prop_info->balcony) || !empty($prop_info->furnished) || !empty($prop_info->car_parking) || !empty($prop_info->motor_parking) || !empty($prop_info->building_width) || !empty($prop_info->building_length) || !empty($prop_info->building_area) || !empty($prop_info->land_width) || !empty($prop_info->land_length) || !empty($prop_info->land_area) ||!empty($prop_info->container_access) || !empty($prop_info->rooms) || !empty($prop_info->land_zone) || !empty($prop_info->access_road) || !empty($prop_info->space_width) || !empty($prop_info->space_length) || !empty($prop_info->space_area) )
 		<div class="property-feature-accordion bg-white shadow4 border-20 p-40 mb-50">
 			<h4 class="mb-20">{{ __('contents.Pinfo') }}</h4>
-			<p class="fs-20 lh-lg">You can check all the details of this property here.</p>
+			<p class="fs-20 lh-lg">{{ __('You can check all the details of this property here.') }}</p>
 			<div class="feature-list-two">
 				<ul class="style-none d-flex flex-wrap justify-content-between property-info-list">
 
@@ -386,7 +381,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 
 					@if(!empty($prop_info->building_area))
 					<li class="info-item">
-						<div class="label-group"><i class="fa-solid fa-maximize"></i><span>{{ __('contents.bulidingArea') }} (sqm):</span></div>
+						<div class="label-group"><i class="fa-solid fa-maximize"></i><span>{{ __('contents.bulidingArea') }} {{ __('(sqm):') }}</span></div>
 						<span class="value">{{ $prop_info->building_area }}</span>
 					</li>
 					@endif
@@ -408,7 +403,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 
 					@if(!empty($prop_info->land_area))
 					<li class="info-item">
-						<div class="label-group"><i class="fa-solid fa-vector-square"></i><span>{{ __('contents.landArea') }} (sqm):</span></div>
+						<div class="label-group"><i class="fa-solid fa-vector-square"></i><span>{{ __('contents.landArea') }} {{ __('(sqm):') }}</span></div>
 						<span class="value">{{ $prop_info->land_area }}</span>
 					</li>
 					@endif
@@ -427,7 +422,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 					<li class="info-item">
 						<div class="label-group">
 							<i class="fa-solid fa-fingerprint"></i>
-							<span>ID*:</span>
+							<span>{{ __('ID*:') }}</span>
 						</div>
 						<span class="fw-500 color-dark value" data-field="id"></span>
 					</li>
@@ -438,7 +433,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 					<li class="info-item">
 						<div class="label-group">
 							<i class="fa-solid fa-calendar-check"></i>
-							<span>Availability:</span>
+							<span>{{ __('Availability:') }}</span>
 						</div>
 						<span class="fw-500 color-dark value" data-field="Availability"></span>
 					</li>
@@ -449,7 +444,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 					<li class="info-item">
 						<div class="label-group">
 							<i class="fa-solid fa-tag"></i>
-							<span>Price*:</span>
+							<span>{{ __('Price*:') }}</span>
 						</div>
 						<span class="fw-500 color-dark value" data-field="price"></span>
 					</li>
@@ -460,7 +455,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 					<li class="info-item">
 						<div class="label-group">
 							<i class="fa-solid fa-stairs"></i>
-							<span>Floor:</span>
+							<span>{{ __('Floor:') }}</span>
 						</div>
 						<span class="fw-500 color-dark value" data-field="floor"></span>
 					</li>
@@ -471,7 +466,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 					<li class="info-item">
 						<div class="label-group">
 							<i class="fa-solid fa-ruler-horizontal"></i>
-							<span>Width:</span>
+							<span>{{ __('Width:') }}</span>
 						</div>
 						<span class="fw-500 color-dark value" data-field="width"></span>
 					</li>
@@ -482,7 +477,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 					<li class="info-item">
 						<div class="label-group">
 							<i class="fa-solid fa-ruler-vertical"></i>
-							<span>Length:</span>
+							<span>{{ __('Length:') }}</span>
 						</div>
 						<span class="fw-500 color-dark value" data-field="length"></span>
 					</li>
@@ -493,7 +488,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 					<li class="info-item">
 						<div class="label-group">
 							<i class="fa-solid fa-vector-square"></i>
-							<span>Area:</span>
+							<span>{{ __('Area:') }}</span>
 						</div>
 						<span class="fw-500 color-dark value" data-field="area"></span>
 					</li>
@@ -504,7 +499,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 					<li class="info-item">
 						<div class="label-group">
 							<i class="fa-solid fa-bed"></i>
-							<span>Bedroom #:</span>
+							<span>{{ __('Bedroom #:') }}</span>
 						</div>
 						<span class="fw-500 color-dark value" data-field="bedroom"></span>
 					</li>
@@ -515,7 +510,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 					<li class="info-item">
 						<div class="label-group">
 							<i class="fa-solid fa-bath"></i>
-							<span>Bathroom #:</span>
+							<span>{{ __('Bathroom #:') }}</span>
 						</div>
 						<span class="fw-500 color-dark value" data-field="bathroom"></span>
 					</li>
@@ -526,7 +521,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 					<li class="info-item">
 						<div class="label-group">
 							<i class="fa-solid fa-motorcycle"></i>
-							<span>Motor Parking:</span>
+							<span>{{ __('Motor Parking:') }}</span>
 						</div>
 						<span class="fw-500 color-dark value" data-field="motorParking"></span>
 					</li>
@@ -537,7 +532,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 					<li class="info-item">
 						<div class="label-group">
 							<i class="fa-solid fa-car"></i>
-							<span>Car Parking:</span>
+							<span>{{ __('Car Parking:') }}</span>
 						</div>
 						<span class="fw-500 color-dark value" data-field="carParking"></span>
 					</li>
@@ -547,7 +542,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 						@if(!empty($prop_variations))
 						<li class="w-100 mt-3">
 							<a href="{{ route('main.visit-property',[$property->slug]) }}" class="btn btn-two btn-block">
-								<i class="fa-light fa-eye me-2"></i> Visit Property
+								<i class="fa-light fa-eye me-2"></i> {{ __('Visit Property') }}
 							</a>
 						</li>
 						@endif
@@ -563,8 +558,8 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 		<!-- /.property-feature-accordion -->
 		@if(!empty($aminities) && $type->allow_amenities == 'yes')
 		<div class="property-amenities bg-white shadow4 border-20 p-40 mb-50">
-			<h4 class="mb-20">Amenities</h4>
-			<p class="fs-20 lh-lg pb-25">The property is equiped with:</p>
+			<h4 class="mb-20">{{ __('Amenities') }}</h4>
+			<p class="fs-20 lh-lg pb-25">{{ __('The property is equiped with:') }}</p>
 			<ul class="style-none d-flex flex-wrap justify-content-between list-style-two">
 				@foreach($aminities as $a)
 				@php $am = \App\Models\Aminity::findorfail($a); @endphp
@@ -579,7 +574,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 		@if(!empty($prop_utilites->electricity_price) || !empty($prop_utilites->water_price) || !empty($prop_utilites->garbage_price) || !empty($prop_utilites->other_price) || !empty($prop_utilites->phase) || !empty($prop_utilites->cable_price) || !empty($prop_utilites->cleaning_price)|| !empty($prop_utilites->security_price)|| !empty($prop_utilites->parking_price)|| !empty($prop_utilites->management_price) )
 		<div class="property-feature-accordion bg-white shadow4 border-20 p-40 mb-50">
 			<h4 class="mb-20">{{ __('contents.PU') }}</h4>
-			<p class="fs-20 lh-lg">You can check all the details of this property here.</p>
+			<p class="fs-20 lh-lg">{{ __('You can check all the details of this property here.') }}</p>
 			<div class="feature-list-two">
 				<ul class="style-none d-flex flex-wrap justify-content-between property-info-list">
 
@@ -706,7 +701,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 		@if(!empty($prop_others->minimum_deposit) || !empty($prop_others->contract_type))
 		<div class="property-feature-accordion bg-white shadow4 border-20 p-40 mb-50">
 			<h4 class="mb-20">{{ __('contents.otherTerms') }}</h4>
-			<p class="fs-20 lh-lg">You can check all the details of this property here.</p>
+			<p class="fs-20 lh-lg">{{ __('You can check all the details of this property here.') }}</p>
 			<div class="feature-list-two">
 				<ul class="style-none d-flex flex-wrap justify-content-between">
 					<li><span>{{ __('contents.minimumDeposit') }}: </span> <span class="fw-500 color-dark">{{ (!empty($prop_others->minimum_deposit))?$prop_others->minimum_deposit: '-' }}</span></li>
@@ -725,7 +720,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 
 		@if(count($videos) > 0)
 		<div class="property-video-tour mb-50">
-			<h4 class="mb-40">Video Tour</h4>
+			<h4 class="mb-40">{{ __('Video Tour') }}</h4>
 			<div class="bg-white shadow4 border-20 p-15">
 				@foreach($videos as $v)
 				<video id="my-video" class="video-js" controls preload="auto" width="800" height="400" poster="{{ asset('uploads/media/thumbnail.png') }}" data-setup='{"fluid": true}'>
@@ -743,12 +738,12 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 		<div class="review-panel-one bg-white shadow4 border-20 p-40 mb-50">
 			<div class="position-relative z-1">
 				<div class="d-sm-flex justify-content-between align-items-center mb-10">
-					<h4 class="m0 xs-pb-30">Reviews</h4>
+					<h4 class="m0 xs-pb-30">{{ __('Reviews') }}</h4>
           
 			@if(!empty($prop_others->minimum_deposit) || !empty($prop_others->contract_type))
 			<div class="property-feature-accordion bg-white shadow4 border-20 p-40 mb-50">
 				<h4 class="mb-20">{{ __('contents.otherTerms') }}</h4>
-				<p class="fs-20 lh-lg">You can check all the details of this property here.</p>
+				<p class="fs-20 lh-lg">{{ __('You can check all the details of this property here.') }}</p>
 				<div class="feature-list-two">
 					<ul class="style-none d-flex flex-wrap justify-content-between">
 						<li><span>{{ __('contents.minimumDeposit') }}: </span> <span class="fw-500 color-dark">{{ (!empty($prop_others->minimum_deposit))?$prop_others->minimum_deposit: '-' }}</span></li>
@@ -832,7 +827,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 				</div>
 				<!-- /.review-wrapper -->
 				@if($hidden == true)
-				<div class="load-more-review text-uppercase w-100 border-15 tran3s">VIEW ALL {{ count($ratings) }} REVIEWS <i class="bi bi-arrow-up-right"></i></div>
+				<div class="load-more-review text-uppercase w-100 border-15 tran3s">{{ __('VIEW ALL') }} {{ count($ratings) }} {{ __('REVIEWS') }} <i class="bi bi-arrow-up-right"></i></div>
 				@endif
 			</div>
 		</div>
@@ -840,17 +835,17 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 		@endif
 		@if(empty(auth()->user()))
 		<div class="review-form bg-white shadow4 border-20 p-40">
-			<h4 class="mb-20">Leave A Review</h4>
-			<p class="fs-20 lh-lg pb-15"><a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" class="color-dark fw-500 text-decoration-underline">Sign in</a> to post your review or signup if you don't have any account.</p>
+			<h4 class="mb-20">{{ __('Leave A Review') }}</h4>
+			<p class="fs-20 lh-lg pb-15"><a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" class="color-dark fw-500 text-decoration-underline">{{ __('Sign in') }}</a> {{ __('to post your review or signup if you don\'t have any account.') }}</p>
 		</div>
 		@elseif($property->user_id != auth()->user()->id)
 		<div class="review-form bg-white shadow4 border-20 p-40">
-			<h4 class="mb-20">Leave A Review</h4>
+			<h4 class="mb-20">{{ __('Leave A Review') }}</h4>
 			@php
 			$user_comments = \App\Models\Rating::where('property_id',$property->id)->where('user_id',auth()->user()->id)->count();
 			@endphp
 			@if($user_comments > 0)
-			<p class="fs-20 lh-lg pb-15"> You have already shared your thoughts. Thank you.</p>
+			<p class="fs-20 lh-lg pb-15"> {{ __('You have already shared your thoughts. Thank you.') }}</p>
 			@else
 			<form method="post" enctype="multipart/form-data" action="{{ route('user.submit-review') }}">
 				@csrf
@@ -858,13 +853,13 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 				<div class="row">
 					<div class="col-lg-12">
 						<div class="input-box-two mb-30">
-							<div class="label">Ratings*</div>
+							<div class="label">{{ __('Ratings*') }}</div>
 							<div class="star-rating d-flex flex-row-reverse justify-content-end">
-								<input type="radio" id="star5" name="score" value="5" /><label for="star5" title="5 stars"><i class="fa-solid fa-star"></i></label>
-								<input type="radio" id="star4" name="score" value="4" /><label for="star4" title="4 stars"><i class="fa-solid fa-star"></i></label>
-								<input type="radio" id="star3" name="score" value="3" /><label for="star3" title="3 stars"><i class="fa-solid fa-star"></i></label>
-								<input type="radio" id="star2" name="score" value="2" /><label for="star2" title="2 stars"><i class="fa-solid fa-star"></i></label>
-								<input type="radio" id="star1" name="score" value="1" /><label for="star1" title="1 star"><i class="fa-solid fa-star"></i></label>
+								<input type="radio" id="star5" name="score" value="5" /><label for="star5" title="{{ __('5 stars') }}"><i class="fa-solid fa-star"></i></label>
+								<input type="radio" id="star4" name="score" value="4" /><label for="star4" title="{{ __('4 stars') }}"><i class="fa-solid fa-star"></i></label>
+								<input type="radio" id="star3" name="score" value="3" /><label for="star3" title="{{ __('3 stars') }}"><i class="fa-solid fa-star"></i></label>
+								<input type="radio" id="star2" name="score" value="2" /><label for="star2" title="{{ __('2 stars') }}"><i class="fa-solid fa-star"></i></label>
+								<input type="radio" id="star1" name="score" value="1" /><label for="star1" title="{{ __('1 star') }}"><i class="fa-solid fa-star"></i></label>
 							</div>
 						</div>
 					</div>
@@ -872,14 +867,14 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 					<input type="hidden" name="type" value="property">
 					<br clear="all"><br><br>
 					<div class="col-12">
-						<div class="label">Comments*</div>
+						<div class="label">{{ __('Comments*') }}</div>
 						<div class="input-box-two mb-30">
-							<textarea name="comments" placeholder="Write your review here..." required></textarea>
+							<textarea name="comments" placeholder="{{ __('Write your review here...') }}" required></textarea>
 						</div>
 						<!-- /.input-box-two -->
 					</div>
 				</div>
-				<button class="btn-five text-uppercase sm">Post Review</button>
+				<button class="btn-five text-uppercase sm">{{ __('Post Review') }}</button>
 			</form>
 			@endif
 		</div>
@@ -891,7 +886,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 		<!-- /.property-video-tour -->
 		@if(count($other_properties) > 0)
 		<div class="similar-property">
-			<h4 class="mb-40 mt-40">Similar Rentals You May Like</h4>
+			<h4 class="mb-40 mt-40">{{ __('Similar Rentals You May Like') }}</h4>
 			<div class="similar-listing-slider-one">
 				@foreach($other_properties as $op)
 				@php
@@ -925,13 +920,13 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 						<!-- /.img-gallery -->
 						<div class="property-info pe-4 ps-4">
 							<a href="{{ route('main.view-property',$op->slug) }}" class="title tran3s">{{ (strlen($op->{'title_'.app()->getLocale() } ) > 50) ? substr($op->{'title_'.app()->getLocale() }, 0, 50)."..." : $op->{'title_'.app()->getLocale() } }}</a>
-							<div class="address m0 pb-5">{{ $commune->{'name_'.app()->getLocale() }." , ".$district->{'name_'.app()->getLocale() }." ,".$province->{'name_'.app()->getLocale() }.", Cambodia" }}</div>
+							<div class="address m0 pb-5">{{ $commune->{'name_'.app()->getLocale() }." , ".$district->{'name_'.app()->getLocale() }." ,".$province->{'name_'.app()->getLocale() }.__(", Cambodia") }}</div>
 							<div class="pl-footer m0 d-flex align-items-center justify-content-between">
 								<strong class="price fw-500 color-dark">
-									{{ $settings->currency_symbol . ' ' . number_format($op->price, 0, '.', ',') . ' ' . $settings->currency_code }}
+									{{ $settings->currency_symbol . ' ' . number_format($op->price, 2, '.', ',') . ' ' . $settings->currency_code }}
 								</strong>
 								<ul class="style-none d-flex action-icons">
-									<li><a href="{{ route('main.add-wishlist',[$op->id,'property']) }}"><i class="fa-light fa-heart"></i></a></li>
+									<li>@include('shared.wishlist-button', ['listingId' => $op->id, 'listingType' => 'property', 'wishlistClass' => '', 'wishlistIcon' => 'fa-light fa-heart'])</li>
 								</ul>
 							</div>
 						</div>
@@ -947,11 +942,11 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 
 
 		<div class="property-location mb-50">
-			<h4 class="mb-40">Location</h4>
+			<h4 class="mb-40">{{ __('Location') }}</h4>
 			<div class="bg-white shadow4 border-20 p-30">
 				<div class="map-banner overflow-hidden border-15">
 					<div class="gmap_canvas h-100 w-100">
-						<div class="google-map-home h-100" id="location-map" data-map-lat="{{ $property->latitude }}" data-map-lng="{{ $property->longitude }}" data-icon-path="{{ asset('main/images/map/map.svg') }}" data-map-title="{{ $property->{'title_'.app()->getLocale()} }} " data-map-zoom="28"></div>
+						@include('shared.rental-detail-map', ['listing' => $property, 'mapId' => 'location-map'])
 					</div>
 				</div>
 			</div>
@@ -976,10 +971,10 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 				<div class="divider-line mt-40 mb-45 pt-20">
 					<ul class="style-none">
 						@if(!empty($user->email))
-						<li>Email: <span><a href="mailto:{{ $user->email }}">{{ $user->email }}</a></span></li>
+						<li>{{ __('Email:') }} <span><a href="mailto:{{ $user->email }}">{{ $user->email }}</a></span></li>
 						@endif
 						@if(!empty($user->phone))
-						<li>Phone: <span><a href="tel:{{ $user->phone }}">{{ $user->phone }}</a></span></li>
+						<li>{{ __('Phone:') }} <span><a href="tel:{{ $user->phone }}">{{ $user->phone }}</a></span></li>
 						@endif
 					</ul>
 				</div>
@@ -992,7 +987,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 			@endif
 			@if(count($featured_properties) > 0)
 			<div class="feature-listing bg-white border-20 p-30">
-				<h5 class="mb-40">Featured Listing</h5>
+				<h5 class="mb-40">{{ __('Featured Listing') }}</h5>
 				<div id="F-listing" class="carousel slide">
 					<div class="carousel-indicators">
 						@for($i=0; $i< count($featured_properties); $i++)
@@ -1008,7 +1003,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 								<div class="img-gallery">
 									<div class="position-relative border-10 overflow-hidden">
 										<div class="tag bg-white text-dark fw-500 border-20">{{ $Ptype->{'title_'.app()->getLocale()} }}</div>
-										<a href="{{ route('main.add-wishlist',[$Ptype->id,'property']) }}" class="fav-btn tran3s"><i class="fa-light fa-heart"></i></a>
+										@include('shared.wishlist-button', ['listingId' => $Ptype->id, 'listingType' => 'property', 'wishlistClass' => 'fav-btn tran3s', 'wishlistIcon' => 'fa-light fa-heart'])
 										<img src='{{ asset("uploads/media/$image[0]") }}' class="w-100 border-10" alt="...">
 										<div class="img-slider-btn">
 											{{ count($image) }} <i class="fa-regular fa-image"></i>
@@ -1032,7 +1027,7 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 											$district = \App\Models\District::where('code',$fp->district)->first();
 											$province = \App\Models\Province::where('code',$fp->province)->first();
 											@endphp
-											<div class="address m0 pt-5">{{ $commune->{'name_'.app()->getLocale() }." , ".$district->{'name_'.app()->getLocale() }." ,".$province->{'name_'.app()->getLocale() }.", Cambodia" }}</div>
+											<div class="address m0 pt-5">{{ $commune->{'name_'.app()->getLocale() }." , ".$district->{'name_'.app()->getLocale() }." ,".$province->{'name_'.app()->getLocale() }.__(", Cambodia") }}</div>
 										</div>
 										<a href="{{ route('main.view-property',$fp->slug) }}" class="btn-four rounded-circle"><i class="bi bi-arrow-up-right"></i></a>
 									</div>
@@ -1093,8 +1088,8 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 <script>
 	document.getElementById('shareButton').addEventListener('click', async () => {
 		const shareData = {
-			title: 'Check out this Rental!',
-			text: 'I found this amazing Property for Rent. Take a look!',
+			title: @js(__('Check out this Rental!')),
+			text: @js(__('I found this amazing Property for Rent. Take a look!')),
 			url: window.location.href,
 		};
 
@@ -1110,126 +1105,6 @@ $aminities = (!empty($property->amenities)) ? json_decode($property->amenities) 
 		}
 	});
 </script>
-<script type="text/javascript">
-	"use strict";
-
-	function gMapHome() {
-		if ($('.google-map-home').length) {
-			$('.google-map-home').each(function() {
-				var Self = $(this);
-				var mapName = Self.attr('id');
-				var mapLat = Self.data('map-lat');
-				var mapLng = Self.data('map-lng');
-				var iconPath = Self.data('icon-path');
-				var mapZoom = Self.data('map-zoom');
-				var mapTitle = Self.data('map-title');
-				var styles = [{
-						featureType: "administrative",
-						elementType: "labels.text.fill",
-						stylers: [{
-							color: "#444444"
-						}]
-					},
-					{
-						featureType: "landscape",
-						elementType: "all",
-						stylers: [{
-							color: "#f2f2f2"
-						}]
-					},
-					{
-						featureType: "poi",
-						elementType: "all",
-						stylers: [{
-							visibility: "off"
-						}]
-					},
-					{
-						featureType: "road",
-						elementType: "all",
-						stylers: [{
-								saturation: -100
-							},
-							{
-								lightness: 45
-							}
-						]
-					},
-					{
-						featureType: "road.highway",
-						elementType: "all",
-						stylers: [{
-							visibility: "simplified"
-						}]
-					},
-					{
-						featureType: "road.arterial",
-						elementType: "labels.icon",
-						stylers: [{
-							visibility: "off"
-						}]
-					},
-					{
-						featureType: "transit",
-						elementType: "all",
-						stylers: [{
-							visibility: "off"
-						}]
-					},
-					{
-						featureType: "water",
-						elementType: "all",
-						stylers: [{
-								color: "#cbf0ff"
-							},
-							{
-								visibility: "on"
-							}
-						]
-					}
-				];
-
-				if (!mapZoom) {
-					mapZoom = 28;
-				}
-
-				var map;
-				map = new GMaps({
-					div: '#' + mapName,
-					scrollwheel: false,
-					lat: mapLat,
-					lng: mapLng,
-					styles: styles,
-					zoom: mapZoom
-				});
-				if (iconPath) {
-					map.addMarker({
-						icon: '{{ asset("main/images/map/map.svg") }}',
-						lat: {
-							{
-								$property - > latitude
-							}
-						},
-						lng: {
-							{
-								$property - > longitude
-							}
-						},
-						title: '{{ $property->{"title_".app()->getLocale() } }}',
-						infoWindow: {
-							content: '<img src="{{ asset("uploads/media/$first_image") }}" width="280" class="border-20 mb-10" alt="..."> <h5>{{ $property->{"title_".app()->getLocale() } }}</h5> <p>{{ $property->city." ,".$property->state }}</p>'
-						}
-					});
-
-				}
-			});
-		}
-	}
-
-	// Dom Ready Function
-	$(document).ready(function() {
-		gMapHome();
-	});
-</script>
+@include('shared.rental-detail-map-scripts')
 <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
 @endsection

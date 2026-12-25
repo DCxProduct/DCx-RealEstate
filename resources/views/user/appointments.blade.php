@@ -1,40 +1,54 @@
 @extends('layouts.user')
-@section('title') Appointment Requests @endsection
+@section('title') {{ __('Appointment Requests') }} @endsection
+@section('style')
+<link rel="stylesheet" href="{{ asset('main/css/booking-confirmation.css') }}?v={{ filemtime(public_path('main/css/booking-confirmation.css')) }}">
+<link rel="stylesheet" href="{{ asset('main/css/appointment-table.css') }}?v={{ filemtime(public_path('main/css/appointment-table.css')) }}">
+@endsection
 @section('content')
 <div class="row">
 	<div class="col-md-12 mt-5">
-		<div class="bg-white card-box table-responsive border-20">
-			<table id="dataTable" class="table property-list-table">
+		<div class="bg-white card-box table-responsive border-20 appointments-panel dcx-list-panel">
+            <div class="appointments-panel-heading dcx-list-heading">
+                <div><h2>{{ __('Visit requests') }} <span class="appointments-count">{{ number_format($appointments->count()) }}</span></h2><p>{{ __('Review appointment details and messages.') }}</p></div>
+                <span class="appointments-order-note">{{ __('Newest submissions first') }}</span>
+            </div>
+			<table id="dataTable" class="table property-list-table appointments-table appointments-table-member">
+                <colgroup><col style="width:5%"><col style="width:16%"><col style="width:18%"><col style="width:14%"><col style="width:12%"><col style="width:10%"><col style="width:14%"><col style="width:11%"></colgroup>
 	    		<thead>
 				  <tr>
-				    <th>Appointment With</th>
-				    <th>Email</th>
-				    <th>Contact Number</th>
-				    <th>Date</th>
-				    <th>Time</th>
-				    <th>Message</th>
+				    <th>#</th>
+				    <th>{{ __('Visitor') }}</th>
+				    <th>{{ __('Email') }}</th>
+				    <th>{{ __('Phone') }}</th>
+				    <th>{{ __('Visit date') }}</th>
+				    <th>{{ __('Visit time') }}</th>
+                    <th>{{ __('Submitted on') }}</th>
+				    <th>{{ __('Actions') }}</th>
 				  </tr>
 				</thead>
 				<tbody>
 					@if(count($appointments) > 0)
 						@foreach($appointments as $a)
 						<tr>
-							<td>{{ $a->first_name." ".$a->last_name }}</td>
-							<td><a href="mailto:{{ $a->email }}">{{ $a->email }}</a></td>
-							<td><a href="tel:{{ $a->contact }}">{{ $a->contact }}</a></td>
-							<td>{{ $a->date }}</td>
-							<td>{{ $a->time }}</td>
-							<td>
-								<i class="fa-solid fa-envelope fa-2x" style="color:#1d3a8c;cursor: pointer;" data-bs-toggle="tooltip" data-bs-placement="top" title="Show Message" onclick="showMessage(this)" data-message="{{ $a->message }}"></i>
+							<td class="appointment-row-number" data-label="#">{{ $loop->iteration }}</td>
+							<td class="appointment-person" data-label="Visitor"><span class="appointment-person-name">{{ $a->first_name." ".$a->last_name }}</span></td>
+							<td class="appointment-email-cell" data-label="Email"><a class="appointment-email" href="mailto:{{ $a->email }}">{{ $a->email }}</a></td>
+							<td class="appointment-contact" data-label="Phone"><a href="tel:{{ $a->contact }}">{{ $a->contact }}</a></td>
+							<td class="appointment-date" data-label="Visit date" data-order="{{ $a->date }}">{{ \Carbon\Carbon::parse($a->date)->format('d M Y') }}</td>
+							<td class="appointment-time" data-label="Visit time" data-order="{{ $a->time }}"><span>{{ \Carbon\Carbon::parse($a->time)->format('g:i A') }}</span></td>
+                            <td class="appointment-submitted" data-label="Submitted on" data-order="{{ $a->created_at?->getTimestamp() ?? 0 }}">
+                                @if($a->created_at)
+                                <time datetime="{{ $a->created_at->toIso8601String() }}"><span>{{ $a->created_at->format('d M Y') }}</span><small>{{ $a->created_at->format('g:i A') }}</small></time>
+                                @else
+                                <span title="{{ __('Submission date not recorded') }}">—</span>
+                                @endif
+                            </td>
+							<td class="appointment-action-cell" data-label="Actions">
 								<?php $property = \App\Models\Property::findorfail($a->property_id); ?>
-								<a href="{{ route('main.view-property',[$property->slug]) }}"><i class="fa-solid fa-eye fa-2x" style="color:#1d3a8c;" data-bs-toggle="tooltip" data-bs-placement="top" title="ViewProperty" ></i></a>
+                                @include('shared.appointment-actions', ['appointment' => $a, 'property' => $property])
 							</td>
 						</tr>
 						@endforeach
-					@else
-					<tr>
-						<td colspan="6"><center>No Appointments found</center></td>
-					</tr>
 					@endif
 				</tbody>
 	        </table>
@@ -44,20 +58,15 @@
 </div>
 @endsection
 @section('script')
+@include('shared.appointment-message-script')
 <script type="text/javascript">
-	function showMessage(el){
-		var message = $(el).data('message');
-		Swal.fire({
-		  title: "Message",
-		  text: message,
-		  icon: "info"
-		});
-	}
 	$('#dataTable').DataTable({
-		dom: "<'row'<'col-md-4 col-sm-12'f><'col-md-5 col-sm-12 text-center'B><'col-md-3 col-sm-12'l>>" +
-           "<'row'<'col-12'tr>>" +
-           "<'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>",
-      autoWidth: true,
+        language: {emptyTable: @js(__('No Appointments found'))},
+        order: [[0, 'asc']],
+		dom: "<'row appointments-table-top'<'appointments-search'f><'appointments-export'B>>" +
+            "<'appointments-table-content'tr>" +
+            "<'appointments-table-footer'<'appointments-length'l><'appointments-info'i><'appointments-pagination'p>>",
+      autoWidth: false,
       responsive: true,
       buttons: [
         { extend: 'copy', className: 'btn btn-sm btn-primary btn-bg' },
@@ -71,7 +80,7 @@
         [20, 30, 40,50,100, "All"]
       ],
       columnDefs: [
-        { orderable: false, targets: [1,2] },
+        { orderable: false, targets: [2,3] },
       ]
     });
 </script>

@@ -1,0 +1,65 @@
+/* Shared presentation for appointment confirmation and message dialogs. */
+.swal2-container.booking-confirmation-overlay.swal2-backdrop-show {
+    background: rgb(17 39 52 / 42%);
+    backdrop-filter: blur(3px);
+}
+.swal2-popup.booking-confirmation {
+    width: 440px;
+    max-width: calc(100vw - 32px);
+    padding: 34px 30px 28px;
+    border: 1px solid #e3ecef;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 24px 80px rgb(14 40 53 / 20%);
+    font-family: inherit;
+    font-size: 16px;
+}
+.booking-confirmation .swal2-icon {
+    margin: 0 auto 20px;
+    font-size: 13px;
+}
+.booking-confirmation .swal2-success .swal2-success-ring { border-color: rgb(19 133 128 / 16%); }
+.booking-confirmation .swal2-success [class^="swal2-success-line"] { background-color: #138580; }
+.booking-confirmation .swal2-title {
+    padding: 0;
+    color: #18394b;
+    font-size: 27px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -.4px;
+}
+.booking-confirmation .swal2-html-container {
+    margin: 12px 0 0;
+    padding: 0;
+    color: #728895;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+.booking-confirmation .swal2-actions { width: 100%; margin: 26px 0 0; padding: 0; }
+.booking-confirmation .booking-confirmation-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 1px solid #138580;
+    border-radius: 11px;
+    background: #138580;
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: background .15s, box-shadow .15s;
+}
+.booking-confirmation .booking-confirmation-button:hover { background: #0f706d; border-color: #0f706d; }
+.booking-confirmation .booking-confirmation-button:focus { outline: none; box-shadow: 0 0 0 4px rgb(19 133 128 / 18%); }
+@media (max-width: 480px) {
+    .swal2-popup.booking-confirmation { padding: 28px 24px 24px; border-radius: 18px; }
+    .booking-confirmation .swal2-title { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .booking-confirmation, .booking-confirmation *, .booking-confirmation *::before, .booking-confirmation *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

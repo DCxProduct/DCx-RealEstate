@@ -1,0 +1,22 @@
+<?php
+return [
+ 'search_button'=>'Search',
+ 'add_menu'=>'Add Valuations',
+ 'title'=>'My Valuations','create'=>'Add Valuation','edit'=>'Edit Valuation','back'=>'Back to my valuations',
+ 'intro'=>'Submit your own land valuation. Admin review and publication are required before it appears on the Land Price Map.',
+ 'details'=>'Valuation details','location'=>'Address & Location','case'=>'Case / reference number','type'=>'Property type',
+ 'rate'=>'Land rate (USD / m²)','year'=>'Valuation year','market_value'=>'Market valuation (USD)','area'=>'Land area (m²)',
+ 'province'=>'City / Province','district'=>'District / Khan','commune'=>'Commune / Sangkat','village'=>'Village / Phum',
+ 'address'=>'Address / location description','choose'=>'Select an option','confirm'=>'Click the map or drag the pin to confirm the valuation location.',
+ 'submit'=>'Submit for admin review','submitted'=>'Valuation submitted for admin review. It will appear on the map after approval and publication.',
+ 'empty'=>'You have not submitted any valuations yet.','status'=>'Status','actions'=>'Actions','search'=>'Search your case number or address',
+ 'pending_review'=>'Pending admin review','reviewed'=>'Approved — awaiting publication','published'=>'Published','rejected'=>'Returned for correction','draft'=>'Draft',
+ 'previous'=>'The previous published version stays on the map while your changes are reviewed.','public'=>'Visible on the Land Price Map','private'=>'Hidden from the public map','map'=>'Open Land Price Map',
+ 'year_hint'=>'Leave blank or enter 0 if the year is unknown.','rate_hint'=>'Enter the land valuation rate per square metre.',
+ 'geo_error'=>'The location list could not load. Reselect its parent or reload the page.',
+ 'map_ready'=>'Choose the address, then click the map or drag the pin to the valuation location.',
+ 'map_fallback'=>'Choose your area, then click the map or drag the pin to confirm the valuation location.',
+ 'map_selected'=>'Valuation location selected: :coordinates. You can submit for review.','map_required'=>'Confirm the valuation location on the map before submitting.',
+ 'map_pin'=>'Valuation location — drag to move','map_area'=>'Map centered on :area. Click the map or drag the pin to confirm the valuation location.',
+ 'map_parent'=>'Showing the mapped parent area, :area. Click the map or drag the pin to confirm the valuation location.',
+];

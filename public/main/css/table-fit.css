@@ -1,0 +1,40 @@
+/* All details stay visible; only dashboard table presentation changes. */
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-region { min-width: 0; max-width: 100%; container: dcx-table-fit / inline-size; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-region.dcx-table-wrapper { container-name: dcx-table dcx-table-fit; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-scroll { min-width: 0; max-width: 100%; overflow: visible !important; }
+:is(.dcx-admin, .dcx-ui-member) table.dcx-fit-table { table-layout: fixed; width: 100% !important; min-width: 0 !important; max-width: 100%; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table > thead > tr > :is(th, td) { width: auto !important; min-width: 0 !important; padding: 13px 10px !important; white-space: normal; overflow-wrap: anywhere; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table > thead > tr > .dcx-table-key-column { width: 46px !important; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table > thead > tr > .dcx-table-actions-column { width: 132px !important; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table > thead > tr > .dcx-table-image-column { width: 112px !important; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table > tbody > tr > :is(td, th) { min-width: 0 !important; max-width: 100%; padding: 14px 10px !important; vertical-align: middle; white-space: normal; overflow-wrap: anywhere; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table > tbody > tr > td.d-flex { display: table-cell !important; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table > tbody > tr > :is(td, th) :is(a, span, strong, small, code, .badge) { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table > tbody > tr > :is(td, th) :is(img, video, iframe, input, select, textarea) { max-width: 100%; min-width: 0; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table :is(.action-dots, .va-actions, .member-wishlist-actions) { max-width: 100%; min-width: 0; flex-wrap: wrap; }
+:is(.dcx-admin, .dcx-ui-member) .valuation-admin .dcx-fit-table .va-record-actions { width: auto; max-width: 100%; min-width: 0; flex-wrap: wrap; }
+:is(.dcx-admin, .dcx-ui-member) .valuation-admin .dcx-fit-table .va-more-actions { min-width: 0; max-width: 100%; }
+:is(.dcx-admin, .dcx-ui-member) .valuation-admin .dcx-fit-table .va-record-actions .btn { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table .action-dots .action-btn { min-width: 0; max-width: 100%; white-space: normal; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table .dropdown-menu { max-width: calc(100vw - 32px); }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table .member-wishlist-listing { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table .member-wishlist-title { display: block; -webkit-line-clamp: unset; overflow: visible; }
+:is(.dcx-admin, .dcx-ui-member) table.dcx-fit-table.dcx-table-cards { display: block; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > colgroup { display: none; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > thead { display: block; margin-bottom: 14px; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards:not(.dcx-table-sortable):not(.dcx-table-header-controls) > thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards:is(.dcx-table-sortable, .dcx-table-header-controls) > thead::before { content: attr(data-table-heading); display: block; margin-bottom: 8px; color: #8a9da8; font-size: 11px; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > thead > tr { display: flex; flex-wrap: wrap; gap: 6px; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > thead > tr > :is(th, td) { display: block; width: auto !important; max-width: 100%; padding: 8px 23px 8px 10px !important; border: 1px solid #e2ebef !important; border-radius: 7px; font-size: 10px; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > thead > tr > .sorting_disabled:not(.dcx-table-header-control) { display: none; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > thead > tr > [aria-sort] { background-color: #eaf5f2; color: #147c73; border-color: #c5e1d9 !important; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > tbody { display: block; width: 100%; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > tbody > tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 16px; padding: 18px; margin-bottom: 14px; border: 1px solid #e2ebef; border-radius: 13px; background: #fff; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > tbody > tr > :is(td, th) { display: block !important; width: auto !important; min-width: 0 !important; padding: 0 !important; margin: 0; border: 0 !important; background: transparent !important; grid-row: auto !important; grid-column: auto !important; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > tbody > tr > [data-label]::before { content: attr(data-label); display: block; margin-bottom: 5px; color: #8a9da8; font-size: 10px; font-weight: 400; letter-spacing: .02em; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > tbody > tr > :is(.dcx-table-key-cell, .dcx-table-primary-cell, .dcx-table-actions-cell) { grid-column: 1 / -1 !important; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > tbody > tr > .dcx-table-key-cell { color: #8a9da8; font-size: 12px; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > tbody > tr > .dcx-table-key-cell::before { display: inline; margin-right: 4px; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards > tbody > .dcx-table-full-row { display: block; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-fit-table.dcx-table-cards .member-wishlist-cover { width: 58px; }

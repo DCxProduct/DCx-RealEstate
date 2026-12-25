@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('title') Properties For Rent @endsection
+@section('title') {{ __('Properties For Rent') }} @endsection
 @section('style')
 <style type="text/css">
     @include('main.partials.property-rental-hero-styles')

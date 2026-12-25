@@ -50,7 +50,7 @@
 						<nav class="navbar navbar-expand-lg p0 order-lg-2">
 							<button class="navbar-toggler d-block d-lg-none" type="button" data-bs-toggle="collapse"
 								data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
-								aria-label="Toggle navigation">
+								aria-label="{{ __('Toggle navigation') }}">
 								<span></span>
 							</button>
 							<div class="collapse navbar-collapse" id="navbarNav">
@@ -131,7 +131,7 @@
 		                                            <div class="tag mb-20">{{ __('contents.forRent') }}</div>
 		                                            <h4 class="mb-70 sm-mb-40">{{ $offer->{'title_'.app()->getLocale() } }}.</h4>
 		                                            <ul class="style-none d-flex action-icons">
-		                                                <li><a href="{{ route('main.add-wishlist',[$offer->id,'property']) }}"><i class="fa-light fa-heart"></i></a></li>
+		                                                <li>@include('shared.wishlist-button', ['listingId' => $offer->id, 'listingType' => 'property', 'wishlistClass' => '', 'wishlistIcon' => 'fa-light fa-heart'])</li>
 		                                                
 		                                            </ul>
 		                                        </div>
@@ -212,8 +212,6 @@
                                             <li>{{ __('contents.planPropListing') }}</li>
                                             <li>{{ __('contents.planMarketPrice') }}</li>
                                             <li>{{ __('contents.planBoostListing') }}</li>
-                                            <li>{{ __('contents.planDownloads') }}</li>
-                                            <li>{{ __('contents.planAffiliates') }}</li>
                                         </ul>
                                     </div>
                                     <!-- /.left-panel -->
@@ -242,14 +240,6 @@
                                                 <span class="fw-500 color-dark">{{ __('contents.planBoostListing') }}</span>
                                                 <div class="icon d-flex align-items-center justify-content-center rounded-circle <?= ($plan->social_media_boost == 'yes')?'available':'';  ?>"><i class="fa-sharp fa-regular <?= ($plan->social_media_boost == 'yes')?'fa-check':'fa-xmark';  ?>"></i></div>
                                             </li>
-                                            <li>
-                                                <span class="fw-500 color-dark">{{ __('contents.planDownloads') }}</span>
-                                                <div class="icon d-flex align-items-center justify-content-center rounded-circle <?= ($plan->access_downloads == 'yes')?'available':'';  ?>"><i class="fa-sharp fa-regular <?= ($plan->access_downloads == 'yes')?'fa-check':'fa-xmark';  ?>"></i></div>
-                                            </li>
-                                            <li>
-                                                <span class="fw-500 color-dark">{{ __('contents.planAffiliates') }}</span>
-                                                <div class="icon d-flex align-items-center justify-content-center rounded-circle <?= ($plan->access_affiliates == 'yes')?'available':'';  ?>"><i class="fa-sharp fa-regular <?= ($plan->access_affiliates == 'yes')?'fa-check':'fa-xmark';  ?>"></i></div>
-                                            </li>
                                         </ul>
                                         <div class="pr-footer text-center">
                                         	@if(auth()->user())
@@ -271,8 +261,6 @@
                                             <li>{{ __('contents.planPropListing') }}</li>
                                             <li>{{ __('contents.planMarketPrice') }}</li>
                                             <li>{{ __('contents.planBoostListing') }}</li>
-                                            <li>{{ __('contents.planDownloads') }}</li>
-                                            <li>{{ __('contents.planAffiliates') }}</li>
                                         </ul>
                                     </div>
                                     <!-- /.left-panel -->
@@ -300,14 +288,6 @@
                                             <li>
                                                 <span class="fw-500 color-dark">{{ __('contents.planBoostListing') }}</span>
                                                 <div class="icon d-flex align-items-center justify-content-center rounded-circle <?= ($plan->social_media_boost == 'yes')?'available':'';  ?>"><i class="fa-sharp fa-regular <?= ($plan->social_media_boost == 'yes')?'fa-check':'fa-xmark';  ?>"></i></div>
-                                            </li>
-                                            <li>
-                                                <span class="fw-500 color-dark">{{ __('contents.planDownloads') }}</span>
-                                                <div class="icon d-flex align-items-center justify-content-center rounded-circle <?= ($plan->access_downloads == 'yes')?'available':'';  ?>"><i class="fa-sharp fa-regular <?= ($plan->access_downloads == 'yes')?'fa-check':'fa-xmark';  ?>"></i></div>
-                                            </li>
-                                            <li>
-                                                <span class="fw-500 color-dark">{{ __('contents.planAffiliates') }}</span>
-                                                <div class="icon d-flex align-items-center justify-content-center rounded-circle <?= ($plan->access_affiliates == 'yes')?'available':'';  ?>"><i class="fa-sharp fa-regular <?= ($plan->access_affiliates == 'yes')?'fa-check':'fa-xmark';  ?>"></i></div>
                                             </li>
                                         </ul>
                                         <div class="pr-footer text-center">
@@ -620,7 +600,7 @@
 									</ul>
 									@endif
 									<div class="pl-footer top-border d-flex align-items-center justify-content-between">
-										<strong class="price fw-500 color-dark">{{$settings->currency_symbol." ".$prop->price." ".$settings->currency_code }} / <sub>Month</sub> </strong>
+										<strong class="price fw-500 color-dark">{{$settings->currency_symbol." ".$prop->price." ".$settings->currency_code }} / <sub>{{ __('Month') }}</sub> </strong>
 										<a href="{{ route('main.view-property',$prop->slug) }}" class="btn-four rounded-circle"><i class="bi bi-arrow-up-right"></i></a>
 									</div>
 								</div>
@@ -643,7 +623,7 @@
 	</ul>
 									@endif
 									<div class="pl-footer top-border d-flex align-items-center justify-content-between">
-										<strong class="price fw-500 color-dark">{{$settings->currency_symbol." ".$prop->price." ".$settings->currency_code }} / <sub>Month</sub> </strong>
+										<strong class="price fw-500 color-dark">{{$settings->currency_symbol." ".$prop->price." ".$settings->currency_code }} / <sub>{{ __('Month') }}</sub> </strong>
 										<a href="{{ route('main.view-property',$prop->slug) }}" class="btn-four rounded-circle"><i class="bi bi-arrow-up-right"></i></a>
 									</div>
 								</div>

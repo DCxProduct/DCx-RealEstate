@@ -1,26 +1,27 @@
 @extends('layouts.admin')
-@section('title') Manage Rentals @endsection
+@section('title') {{ __('Manage Rentals') }} @endsection
 @section('content')
 <div class="row">
-	<div class="row justify-content-end mb-3">
-		<div class="col-md-4">
-			<a href="{{ route('admin.post-rental') }}" class="btn btn-two float-end"><i class="fa-regular fa-plus"></i>&nbsp;&nbsp; Add Rental</a>
-		</div>
-	</div>
+	
 	<div class="col-md-12 mt-5">
-		<div class="bg-white card-box border-20">
+		<div class="bg-white card-box dcx-list-panel border-20">
+<div class="dcx-list-heading"><div><h1>@yield('title')</h1></div>@adminRoute('admin.post-rental')
+                <a href="{{ route('admin.post-rental') }}" class="btn btn-two float-end"><i class="fa-regular fa-plus"></i>{{ __('   Add Rental') }}</a>
+            @endadminRoute</div>
+
 			<table id="dataTable" class="table property-list-table">
 	            <thead>
 				  <tr>
 				    <th>#</th>
-				    <th>Title</th>
-				    <th>Price</th>
-				    <th>Property Type</th>
+				    <th class="dcx-table-image-column">{{ __('Image') }}</th>
+                    <th data-table-primary>{{ __('Title') }}</th>
+				    <th>{{ __('Price') }}</th>
+				    <th>{{ __('Property Type') }}</th>
 				    @if($settings->verified_properties_only == 'yes')
-				    <th>Status</th>
+				    <th>{{ __('Status') }}</th>
 				    @endif
-				    <th>Featured</th>
-				    <th>Actions</th>
+				    <th>{{ __('Featured') }}</th>
+				    <th>{{ __('Actions') }}</th>
 				  </tr>
 				</thead>
 				<tbody>
@@ -41,15 +42,16 @@
 					?>
 					<tr>
 						<td>{{ $i++ }}</td>
-						<td class="d-flex align-items-center">
+						<td class="dcx-rental-image-cell">
 							@if(!empty($displayImage))
-								<img class="img-fluid me-3" width="80" src='{{ asset("uploads/media/$displayImage") }}' alt="Property Image" style="height: 60px; object-fit: cover; border-radius: 4px;">
+								<img class="img-fluid" width="80" src='{{ asset("uploads/media/$displayImage") }}' alt="Property Image" style="height: 60px; object-fit: cover; border-radius: 4px;">
 							@else
-								<div class="me-3 d-flex align-items-center justify-content-center bg-light text-muted border" style="width: 80px; height: 60px; border-radius: 4px;">
-									<small>No Img</small>
+								<div class="d-flex align-items-center justify-content-center bg-light text-muted border" style="width: 80px; height: 60px; border-radius: 4px;">
+									<small>{{ __('No Img') }}</small>
 								</div>
 							@endif
-							<span>{{ $p->{'title_' . app()->getLocale()} }}</span>
+						</td>
+						<td><span>{{ $p->{'title_' . app()->getLocale()} }}</span>
 						</td>
 						<td>{{ $settings->currency_symbol." ".number_format($p->price, 2)." ".$settings->currency_code }}</td>
 						@php $p_type = \App\Models\Property_Type::find($p->property_type); @endphp
@@ -59,61 +61,61 @@
 						@if($settings->verified_properties_only == 'yes')
 						<td>
 							@if($p->status == 'verified')
-								<div class="badge bg-success text-white">Verified</div>
+								<div class="badge bg-success text-white">{{ __('Verified') }}</div>
 							@elseif($p->status == 'pending' || empty($p->status))
-								<div class="badge bg-warning text-white">Pending</div>
+								<div class="badge bg-warning text-white">{{ __('Pending') }}</div>
 							@elseif($p->status == 'unverified')
-								<div class="badge bg-danger text-white">Disapproved</div>
+								<div class="badge bg-danger text-white">{{ __('Disapproved') }}</div>
 							@endif
 						</td>
 						@endif
 						<td>
 							@if($p->is_featured == 'yes')
-								<div class="badge bg-success text-white">Featured</div>
+								<div class="badge bg-success text-white">{{ __('Featured') }}</div>
 							@elseif($p->is_featured == 'no')
-								<div class="badge bg-danger text-white">No</div>
+								<div class="badge bg-danger text-white">{{ __('No') }}</div>
 							@endif
 						</td>
 						
 						<td>
 							<div class="action-dots float-end">
                 <button class="action-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <span></span>
+                                    <span class="adm-action-label">{{ __('Actions') }}</span><i class="bi bi-chevron-down" aria-hidden="true"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
-	                <li><a class="dropdown-item " href="{{ route('main.view-property',$p->slug) }}"><i class="fa-regular fa-eye"></i> View Property</a></li>
-	                <li><a class="dropdown-item " href="{{ route('admin.edit-rental',$p->slug) }}"><i class="fa-regular fa-pencil"></i> Edit Property</a></li>
+	                <li><a class="dropdown-item " href="{{ route('main.view-property',$p->slug) }}"><i class="fa-regular fa-eye"></i> {{ __('View Property') }}</a></li>
+	                <li>@adminRoute('admin.edit-rental')
+<a class="dropdown-item " href="{{ route('admin.edit-rental',$p->slug) }}"><i class="fa-regular fa-pencil"></i> {{ __('Edit Property') }}</a>
+@endadminRoute</li>
 	                @if($p->is_featured == 'no')
-	                <li><a class="dropdown-item " href="{{ route('admin.feature-rental',$p->id) }}"><i class="fa-regular fa-certificate"></i> Feature Property</a></li>
+	                <li>@adminRoute('admin.feature-rental')
+<a class="dropdown-item " href="{{ route('admin.feature-rental',$p->id) }}"><i class="fa-regular fa-certificate"></i> {{ __('Feature Property') }}</a>
+@endadminRoute</li>
 	                @elseif($p->is_featured == 'yes')
-	                <li><a class="dropdown-item " href="{{ route('admin.unfeature-rental',$p->id) }}"><i class="fa-regular fa-certificate"></i> Unfeature Property</a></li>
+	                <li>@adminRoute('admin.unfeature-rental')
+<a class="dropdown-item " href="{{ route('admin.unfeature-rental',$p->id) }}"><i class="fa-regular fa-certificate"></i> {{ __('Unfeature Property') }}</a>
+@endadminRoute</li>
 	                @endif
 	                @if($settings->verified_properties_only == 'yes')
 		                @if($p->status == 'verified' || $p->status == 'pending' || empty($p->status))
-		                <li><a class="dropdown-item " href="{{ route('admin.reject-rental',$p->id) }}"><i class="fa-regular fa-multiply"></i> Reject Property</a></li>
+		                <li>@adminRoute('admin.reject-rental')
+<a class="dropdown-item " href="{{ route('admin.reject-rental',$p->id) }}"><i class="fa-regular fa-multiply"></i> {{ __('Reject Property') }}</a>
+@endadminRoute</li>
 		                @endif
 		                @if($p->status == 'unverified' || $p->status == 'pending' || empty($p->status))
-		                <li><a class="dropdown-item " href="{{ route('admin.verify-rental',$p->id) }}"><i class="fa-regular fa-check"></i> Verify Property</a></li>
+		                <li>@adminRoute('admin.verify-rental')
+<a class="dropdown-item " href="{{ route('admin.verify-rental',$p->id) }}"><i class="fa-regular fa-check"></i> {{ __('Verify Property') }}</a>
+@endadminRoute</li>
 		                @endif
 		              @endif
-									<li><a class="dropdown-item delete" href="javascript::void(0);" data-id="{{ $p->id }}"><i class="fa-regular fa-trash"></i> Delete Property</a></li>
+									<li>@adminRoute('admin.delete-rental')
+<a class="dropdown-item delete" href="javascript::void(0);" data-id="{{ $p->id }}"><i class="fa-regular fa-trash"></i> {{ __('Delete Property') }}</a>
+@endadminRoute</li>
 	              </ul>
 	            </div>
 						</td>
 						</tr>
 						@endforeach
-					@else
-					<tr>
-						<td></td>
-						<td></td>
-						<td></td>
-						<td>No Properties found</td>
-						<td></td>
-						@if($settings->verified_properties_only == 'yes')
-						<td></td>
-						@endif
-						<td></td>
-					</tr>
 					@endif
 				</tbody>
 	        </table>
@@ -125,36 +127,48 @@
 @section('script')
 <script type="text/javascript">
 	$('#dataTable').DataTable({
+        language: { emptyTable: @js(__('No Properties found')) },
 		dom: "<'row'<'col-md-4 col-sm-12'f><'col-md-5 col-sm-12 text-center'B><'col-md-3 col-sm-12'l>>" +
            "<'row'<'col-12'tr>>" +
            "<'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>",
       autoWidth: true,
       responsive: true,
       buttons: [
-        { extend: 'copy', className: 'btn btn-sm btn-primary btn-bg' },
-        { extend: 'excel', className: 'btn btn-sm btn-primary btn-bg' },
-        { extend: 'csv', className: 'btn btn-sm btn-primary btn-bg' },
-        { extend: 'pdf', className: 'btn btn-sm btn-primary btn-bg' },
-        { extend: 'print', className: 'btn btn-sm btn-primary btn-bg' }
+        @adminCan('rentals', 'copy')
+{ extend: 'copy', className: 'btn btn-sm btn-primary btn-bg' },
+@endadminCan
+        @adminCan('rentals', 'export_excel')
+{ extend: 'excel', className: 'btn btn-sm btn-primary btn-bg' },
+@endadminCan
+        @adminCan('rentals', 'export_csv')
+{ extend: 'csv', className: 'btn btn-sm btn-primary btn-bg' },
+@endadminCan
+        @adminCan('rentals', 'export_pdf')
+{ extend: 'pdf', className: 'btn btn-sm btn-primary btn-bg' },
+@endadminCan
+        @adminCan('rentals', 'print')
+{ extend: 'print', className: 'btn btn-sm btn-primary btn-bg' }
+@endadminCan
       ],
       lengthMenu: [
         [20, 30, 40,50,100, -1],
         [20, 30, 40,50,100, "All"]
       ],
       columnDefs: [
-        { orderable: false, targets: 3 },
+        { orderable: false, targets: [1, 4] },
+        { searchable: false, targets: 1 },
       ]
     });
     $('.delete').click(function(){
 		var dataId = $(this).attr("data-id");
 		Swal.fire({
-		  title: "Are you sure?",
-		  text: "Once you confirm, this action cannot be undone!",
+		  title: @js(__('Are you sure?')),
+		  text: @js(__('Once you confirm, this action cannot be undone!')),
 		  icon: "warning",
 		  showCancelButton: true,
 		  confirmButtonColor: "#3085d6",
 		  cancelButtonColor: "#d33",
-		  confirmButtonText: "Yes, delete!"
+		  confirmButtonText: @js(__('Yes, delete!'))
 		}).then((result) => {
 		  if (result.isConfirmed) {
 		    window.open(`{{ route("admin.delete-rental", [":dataId"]) }}`.replace(':dataId', dataId),"_self");

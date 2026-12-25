@@ -7,8 +7,8 @@
     <div class="container">
         <div class="other-rental-hero-layout">
             <div class="other-rental-hero-copy">
-                <h1 class="other-rental-hero-title">Find the Perfect Rental Property</h1>
-                <p class="other-rental-hero-text">Choose what you need and discover the best options available</p>
+                <h1 class="other-rental-hero-title">{{ __('Find the Perfect Rental Property') }}</h1>
+                <p class="other-rental-hero-text">{{ __('Choose what you need and discover the best options available') }}</p>
             </div>
 
             <div class="other-rental-search-card">
@@ -20,10 +20,10 @@
                     @endif
 
                     <div class="other-rental-search-field">
-                        <label class="other-rental-search-label" for="hero-rental-type">I'm Looking For</label>
+                        <label class="other-rental-search-label" for="hero-rental-type">{{ __('I\'m Looking For') }}</label>
                         <div class="other-rental-search-select-wrap">
                             <select name="type" id="hero-rental-type" class="other-rental-search-control other-rental-search-select">
-                                <option value="">Select Rental Type</option>
+                                <option value="">{{ __('Select Rental Type') }}</option>
                                 @foreach($heroTypes as $heroType)
                                 <option value="{{ $heroType->id }}" @if(!empty($type) && (string) $type === (string) $heroType->id) selected @endif>
                                     {{ $heroType->{'title_'.app()->getLocale()} }}
@@ -35,7 +35,7 @@
                     </div>
 
                     <div class="other-rental-search-field">
-                        <label class="other-rental-search-label" for="hero-rental-location">Location</label>
+                        <label class="other-rental-search-label" for="hero-rental-location">{{ __('Location') }}</label>
                         <div class="other-rental-search-input-wrap">
                             <span class="other-rental-search-input-icon"><i class="bi bi-geo-alt"></i></span>
                             <input
@@ -44,13 +44,13 @@
                                 id="hero-rental-location"
                                 value="{{ $heroSearchValue }}"
                                 class="other-rental-search-control other-rental-search-input"
-                                placeholder="Enter Location">
+                                placeholder="{{ __('Enter Location') }}">
                         </div>
                     </div>
 
                     <button type="submit" class="other-rental-search-btn">
                         <i class="bi bi-search"></i>
-                        <span>Search</span>
+                        <span>{{ __('Search') }}</span>
                     </button>
                 </form>
             </div>

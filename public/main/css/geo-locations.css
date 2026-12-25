@@ -1,0 +1,44 @@
+.dcx-admin .adm-geo-workspace .adm-page-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}
+.dcx-admin .adm-geo-workspace .adm-page-toolbar h1{font-size:26px;letter-spacing:-.7px;margin:5px 0 8px;color:var(--adm-ink)}
+.dcx-admin .adm-geo-workspace .adm-page-toolbar p{margin:0;color:var(--adm-muted);font-size:13px;line-height:1.6}
+.dcx-admin .adm-geo-workspace .adm-page-toolbar .btn-two{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;padding:12px 18px;font-size:13px}
+.dcx-admin .adm-geo-workspace .adm-geo-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end}
+.dcx-admin .adm-geo-workspace .adm-geo-search{grid-column:auto}
+.dcx-admin .adm-geo-filters label{display:block;color:var(--adm-muted);font-size:12px;font-weight:600;margin-bottom:7px}
+.dcx-admin .adm-geo-filters input,.dcx-admin .adm-geo-filters select{display:block;min-width:0;width:100%;height:43px;border:1px solid var(--adm-line);border-radius:9px;background:#fff;color:var(--adm-ink);padding:8px 12px;font-size:13px}
+.dcx-admin .adm-geo-filters select:disabled{background:#f4f7fa;opacity:.7}
+.dcx-admin .adm-geo-filters .btn{height:43px;display:flex;align-items:center;justify-content:center}
+.dcx-admin .adm-geo-result-count{padding:20px 0 16px;color:var(--adm-muted);font-size:12px}
+.dcx-admin .adm-geo-table{min-width:740px}
+.dcx-admin .adm-geo-table td{vertical-align:middle}
+.dcx-admin .adm-geo-table td strong{display:block;font-weight:600;font-size:13px}
+.dcx-admin .adm-geo-table td small{display:block;color:var(--adm-muted);font-size:12px;margin-top:5px}
+.dcx-admin .adm-geo-table code{font-size:12px;color:#3b627a;background:#f0f5f8;border-radius:5px;padding:5px 8px}
+.dcx-admin .adm-geo-type{display:inline-block;padding:5px 9px;border-radius:6px;background:#eaf5f2;color:#267568;font-size:11px;font-weight:600;white-space:nowrap}
+.dcx-admin .adm-geo-type[data-type=district]{color:#35668e;background:#edf3fa}
+.dcx-admin .adm-geo-type[data-type=commune]{color:#7951a3;background:#f3eef9}
+.dcx-admin .adm-geo-type[data-type=village]{color:#856934;background:#f9f4e8}
+.dcx-admin .adm-geo-edit{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--adm-accent);white-space:nowrap}
+.dcx-admin .adm-geo-footer{display:flex;align-items:center;gap:24px;margin-top:22px;flex-wrap:wrap}
+.dcx-admin .adm-geo-per-page{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.dcx-admin .adm-geo-per-page label{margin:0;font-size:12px;color:var(--adm-muted);white-space:nowrap}
+.dcx-admin .adm-geo-per-page select{width:80px;height:40px;padding:7px 10px;border:1px solid var(--adm-line);border-radius:9px;background:#fff;color:var(--adm-ink);font-size:13px}
+.dcx-admin .adm-geo-pagination{flex:1;min-width:0}
+.dcx-admin .adm-geo-pagination .d-sm-flex{gap:16px;flex-wrap:wrap}
+.dcx-admin .adm-geo-pagination p,.dcx-admin .adm-geo-pagination .pagination{margin-bottom:0}
+@media(max-width:991px){.dcx-admin .adm-geo-workspace .adm-geo-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:575px){.dcx-admin .adm-geo-workspace .adm-page-toolbar{align-items:stretch;flex-direction:column}.dcx-admin .adm-geo-workspace .adm-geo-filters{grid-template-columns:minmax(0,1fr)}.dcx-admin .adm-geo-workspace .adm-geo-search{grid-column:auto}}
+@media(max-width:767px){.dcx-admin .adm-geo-pagination{flex-basis:100%}}
+
+.adm-geo-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.adm-geo-form-grid [hidden]{display:none!important}
+.adm-geo-form-grid .dash-input-wrapper{margin:0;min-width:0}
+.adm-geo-form-grid small{display:block;color:var(--adm-muted);font-size:12px;line-height:1.6;margin-top:8px}
+.adm-geo-form-grid select{width:100%;height:48px;padding:8px 12px;border:1px solid var(--adm-line);border-radius:9px;background:white;color:var(--adm-ink)}
+.adm-geo-form-grid input:read-only,.adm-geo-form-grid select:disabled{background:#f4f7fa}
+.adm-geo-form-grid .select2-container .select2-selection--single{height:48px;border-color:var(--adm-line);border-radius:9px}
+.adm-geo-form-grid .select2-selection--single .select2-selection__rendered{line-height:46px;font-size:13px}
+.adm-geo-form-grid .select2-selection--single .select2-selection__arrow{height:46px}
+.adm-geo-form-actions{display:flex;align-items:center;gap:24px;margin-top:28px}
+.adm-geo-image-preview{max-height:120px;max-width:180px;object-fit:contain;margin-top:12px}
+@media(max-width:767px){.adm-geo-form-grid{grid-template-columns:minmax(0,1fr)}}

@@ -25,5 +25,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Paginator::defaultView('vendor.pagination.custom');
+        \Illuminate\Support\Facades\View::composer('shared.wishlist-button', \App\View\Composers\WishlistButtonComposer::class);
+        \Illuminate\Support\Facades\Blade::if('adminCan', fn (string $module, string $action = 'view') =>
+            \App\Support\AdminAccess::allows(auth('admin')->user(), $module, $action));
+        \Illuminate\Support\Facades\Blade::if('adminRoute', fn (string $route) =>
+            \App\Support\AdminAccess::allowsRoute(auth('admin')->user(), $route));
     }
 }

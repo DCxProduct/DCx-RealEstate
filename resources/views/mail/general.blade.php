@@ -37,7 +37,7 @@
 															<td height="40"></td>
 														</tr>
 														<tr>
-															<td align="center" style="font-family: Open Sans, Arial, sans-serif; font-size: 22px;color:#414a51;font-weight: bold;">Dear {{ $data['name'] }}</td>
+															<td align="center" style="font-family: Open Sans, Arial, sans-serif; font-size: 22px;color:#414a51;font-weight: bold;">{{ __('Dear') }} {{ $data['name'] }}</td>
 														</tr>
 														<tr>
 															<td align="center" style="text-align:center;vertical-align:top;font-size:0;">
@@ -75,7 +75,7 @@
 														</tr>
 														<tr>
 															<td class="preference-link" align="center" style="font-family: Open sans, Arial, sans-serif; color:white; font-size:14px;">
-																© <?php echo date('Y'); ?> {{ config('app.name') }}&nbsp;.&nbsp;All Rights Reserved. </td>
+																© <?php echo date('Y'); ?> {{ config('app.name') }}{{ __(' . All Rights Reserved.') }} </td>
 														</tr>
 														<tr>
 															<td height="10"></td>

@@ -9,8 +9,11 @@ class LocalizationMiddleware
 {
     public function handle($request, Closure $next)
     {
-        $locale = session('locale', 'en'); // Default to English
+        $locale = $request->session()->get('locale', 'en');
+        if (!in_array($locale, ['en', 'km'], true)) $locale = 'en';
+        $request->session()->put('locale', $locale);
         App::setLocale($locale);
+        \Carbon\Carbon::setLocale($locale);
         return $next($request);
     }
 }
