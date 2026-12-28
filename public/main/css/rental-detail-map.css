@@ -1,0 +1,8 @@
+.rental-detail-map{height:100%;min-height:320px;isolation:isolate;font-family:inherit;background:#edf2f4}
+.rental-detail-map-message{margin:0;padding:24px;color:#426474;background:#f3f8fa;font-size:15px;line-height:1.7}
+.gmap_canvas:has(.rental-detail-map-message:not([hidden])){position:relative}
+.rental-detail-map-message:not([hidden]){position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center}
+.rental-detail-map .rental-detail-map-title{margin:0 0 8px;font-size:16px;font-weight:600;line-height:1.5}
+.rental-detail-map .rental-detail-map-address{margin:0;font-size:13px;line-height:1.6}
+.rental-detail-map .leaflet-control-attribution{font-size:11px}
+@media(max-width:575px){.theme-details-one .property-location .map-banner:has(.rental-detail-map){height:360px}}

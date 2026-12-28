@@ -1,0 +1,35 @@
+/* Shared footer for existing admin and member DataTables. */
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-wrapper { container: dcx-table / inline-size; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-footer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: 'info length pages';
+    align-items: center;
+    gap: 14px 20px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 0;
+}
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-footer > div { min-width: 0; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-footer > .dcx-table-info { grid-area: info; justify-self: start; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-footer > .dcx-table-length { grid-area: length; justify-self: center; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-footer > .dcx-table-pagination { grid-area: pages; justify-self: end; max-width: 100%; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-footer :is(.dataTables_length, .dataTables_info, .dataTables_paginate) {
+    float: none;
+    margin: 0 !important;
+    padding: 0;
+    color: #718a99;
+    font-size: 12px;
+}
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-footer .dataTables_length label { display: flex; align-items: center; gap: 8px; margin: 0; white-space: nowrap; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-footer .dataTables_length select { width: 65px; height: 36px; margin: 0; padding: 5px 8px; border: 1px solid #dce7ec; border-radius: 9px; background: #fff; color: #365c70; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-footer .dataTables_length .nice-select { height: 36px; margin: 0; line-height: 34px; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-footer .dataTables_info { display: flex; align-items: center; min-height: 36px; overflow-wrap: anywhere; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-footer .dataTables_paginate,
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-footer .dataTables_paginate > span { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; }
+:is(.dcx-admin, .dcx-ui-member) .dcx-table-footer .dataTables_paginate .paginate_button { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; margin: 0; padding: 6px 10px !important; line-height: 1.2; box-sizing: border-box; }
+@container dcx-table (max-width: 760px) {
+    :is(.dcx-admin, .dcx-ui-member) .dcx-table-footer { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'info' 'length' 'pages'; gap: 12px; }
+    :is(.dcx-admin, .dcx-ui-member) .dcx-table-footer > :is(.dcx-table-info, .dcx-table-length, .dcx-table-pagination) { justify-self: center; text-align: center; }
+    :is(.dcx-admin, .dcx-ui-member) .dcx-table-footer .dataTables_paginate { justify-content: center; }
+}

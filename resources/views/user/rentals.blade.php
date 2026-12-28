@@ -101,28 +101,30 @@
 @section('content')
 <div class="row">
 	<div class="col-md-12 mt-5">
-        <div class="other-rental-toolbar">
+
+
+		<div class="bg-white card-box dcx-list-panel border-20">
+<div class="dcx-list-heading other-rental-toolbar">
             <div class="other-rental-toolbar-copy">
-                <h3>Manage Other Rentals</h3>
-                <p>Create and manage the rental listings that appear on your Other Rental page.</p>
+                <h3>{{ __('Manage Other Rentals') }}</h3>
+                <p>{{ __('Create and manage the rental listings that appear on your Other Rental page.') }}</p>
             </div>
             <a href="{{ route('user.post-other-rental') }}" class="other-rental-create-btn">
                 <i class="fa-regular fa-plus"></i>
-                <span>Add Other Rental</span>
+                <span>{{ __('contents.addOtherRentals') }}</span>
             </a>
         </div>
 
-		<div class="bg-white card-box border-20">
             @if(count($rentals) === 0)
             <div class="other-rental-empty">
                 <div class="other-rental-empty-icon">
                     <i class="fa-regular fa-building"></i>
                 </div>
-                <h4>Create your first Other Rental</h4>
-                <p>Add your title, location, contact, price, and photos from the user dashboard. Once you submit it, the listing will appear here and on the public rentals page.</p>
+                <h4>{{ __('Create your first Other Rental') }}</h4>
+                <p>{{ __('Add your title, location, contact, price, and photos from the user dashboard. Once you submit it, the listing will appear here and on the public rentals page.') }}</p>
                 <a href="{{ route('user.post-other-rental') }}" class="other-rental-create-btn">
                     <i class="fa-regular fa-plus"></i>
-                    <span>Create Other Rental</span>
+                    <span>{{ __('Create Other Rental') }}</span>
                 </a>
             </div>
             @else
@@ -163,11 +165,11 @@
 						@if($settings->verified_properties_only == 'yes')
 						<td>
 							@if($r->status == 'verified')
-								<div class="badge bg-success text-white">Verified</div>
+								<div class="badge bg-success text-white">{{ __('Verified') }}</div>
 							@elseif($r->status == 'pending' || empty($r->status))
-								<div class="badge bg-warning text-white">Pending</div>
+								<div class="badge bg-warning text-white">{{ __('Pending') }}</div>
 							@elseif($r->status == 'unverified')
-								<div class="badge bg-danger text-white">Disaproved</div>
+								<div class="badge bg-danger text-white">{{ __('Disaproved') }}</div>
 							@endif
 						</td>
 						@endif
@@ -179,8 +181,8 @@
                 <ul class="dropdown-menu dropdown-menu-end">
 	                <li><a class="dropdown-item " href="{{ route('main.view-rental',$r->slug) }}"><i class="fa-regular fa-eye"></i> {{ __('contents.viewRental') }}</a></li>
 	                <li><a class="dropdown-item " href="{{ route('user.edit-other-rental',$r->slug) }}"><i class="fa-regular fa-pencil"></i> {{ __('contents.editRental') }}</a></li>
-	                <li><a class="dropdown-item " href="{{ route('user.share-on-telegram',[$r->id,'rental']) }}"><i class="fa-regular fa-share"></i> Share on Telegram <i class="fa-thin fa-crown"></i></a></li>
-					<li><a class="dropdown-item" href="{{ route('user.share-on-facebook', [$r->id, 'rental']) }}"><i class="fa-brands fa-facebook"></i>Share on Facebook<i class="fa-thin fa-crown"></i></a></li>
+	                <li><a class="dropdown-item " href="{{ route('user.share-on-telegram',[$r->id,'rental']) }}"><i class="fa-regular fa-share"></i> {{ __('Share on Telegram') }} <i class="fa-thin fa-crown"></i></a></li>
+					<li><a class="dropdown-item" href="{{ route('user.share-on-facebook', [$r->id, 'rental']) }}"><i class="fa-brands fa-facebook"></i>{{ __('Share on Facebook') }}<i class="fa-thin fa-crown"></i></a></li>
 									<li><a class="dropdown-item delete" href="javascript::void(0);" data-id="{{ $r->id }}"><i class="fa-regular fa-trash"></i> {{ __('contents.deleteRental') }}</a></li>
 	            </ul>
 	            </div>
@@ -189,7 +191,7 @@
 						@endforeach
 					@else
 					<tr>
-						<td colspan="{{ $settings->verified_properties_only == 'yes' ? 8 : 7 }}" class="text-center">No Rentals Found</td>
+						<td colspan="{{ $settings->verified_properties_only == 'yes' ? 8 : 7 }}" class="text-center">{{ __('No Rentals Found') }}</td>
 					</tr>
 					@endif
 				</tbody>
@@ -228,13 +230,13 @@
     $('.delete').click(function(){
 		var dataId = $(this).attr("data-id");
 		Swal.fire({
-		  title: "Are you sure?",
-		  text: "Once you confirm, this action cannot be undone!",
+		  title: @js(__('Are you sure?')),
+		  text: @js(__('Once you confirm, this action cannot be undone!')),
 		  icon: "warning",
 		  showCancelButton: true,
 		  confirmButtonColor: "#3085d6",
 		  cancelButtonColor: "#d33",
-		  confirmButtonText: "Yes, delete!"
+		  confirmButtonText: @js(__('Yes, delete!'))
 		}).then((result) => {
 		  if (result.isConfirmed) {
 		    window.open(`{{ route("user.delete-other-rental", [":dataId"]) }}`.replace(':dataId', dataId),"_self");

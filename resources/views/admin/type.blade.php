@@ -1,9 +1,12 @@
 @extends('layouts.admin')
 @section('title') {{ __('contents.newRental') }}  @endsection
 @section('content')
-<h2 class="main-title d-block d-lg-none">{{ __('contents.newRental') }}</h2>
-<div class="bg-white card-box border-20">
-	<h4 class="dash-title-three">{{ __('contents.selectPropertyType') }}</h4>
+<section class="dcx-form-panel">
+<div class="dcx-form-heading"><div class="dcx-form-heading-copy"><h4 class="dash-title-three">{{ __('contents.selectPropertyType') }}</h4>
+	</div></div>
+<div class="dcx-form-content">
+
+<div class="bg-white card-box border-20 dcx-form-section">
 	<div class="col-md-12">
 		<input type="hidden" id="selected" value=" ">
 		<div class="row justify-content-center bring-top mb-25" >
@@ -25,10 +28,13 @@
 			@endforeach
 		</div>
 		<div class="col-md-12 d-grid">
-			<button id="next" href="" class="btn btn-two btn-block" disabled> Next</button>
+			<button id="next" href="" class="btn btn-two btn-block" disabled> {{ __('Next') }}</button>
 		</div>
 	</div>
 </div>
+
+</div>
+</section>
 @endsection
 @section('script')
 <script type="text/javascript">

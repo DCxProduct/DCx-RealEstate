@@ -15,8 +15,6 @@ use App\Models\Contract_Type;
 use App\Models\Property;
 use App\Models\Setting;
 use App\Models\Rating;
-use App\Models\Download;
-use App\Models\Affiliate_Service;
 use App\Models\Plan;
 use App\Models\Subscription;
 use App\Models\Wishlist;
@@ -209,16 +207,7 @@ class UserController extends Controller
     public function dashboard(Request $request){
         $user = auth()->user(); 
         $properties = Property::where('user_id',$user->id)->where('user_type','user')->get();
-        $settings = Setting::first();
-        $ipAddress = $request->ip();
-
-        $wishlists = Wishlist::with('property')
-            ->when($user, function ($query) use ($user) {
-                return $query->where('user_id', $user->id);
-            }, function ($query) use ($ipAddress) {
-                return $query->where('ip_address', $ipAddress);
-            })
-            ->get();
+        $wishlists = Wishlist::where('user_id', $user->id)->whereIn('type', ['property', 'rental'])->get();
         return view('user.dashboard',compact('properties','wishlists'));
     }
     public function manageRentals(){
@@ -662,7 +651,7 @@ class UserController extends Controller
             $provinces = Province::all();
             $districts = District::where('province_code',$rental->province)->get();
             $communes = Commune::where('district_code',$rental->district)->get();
-            $villages = Village::where('commune_code',$rental->commune);
+            $villages = Village::where('commune_code',$rental->commune)->get();
             $type = Rental_Type::findorfail($rental->type);
             $contract_types = Contract_Type::where('status','active')->get();
             return view('user.edit-other-rental',compact('rental','rental_types','settings','provinces','districts','communes','villages','type','contract_types'));
@@ -1017,21 +1006,21 @@ class UserController extends Controller
         return view('user.edit-profile',compact('user'));
     }
     public function updateProfile(Request $request){
+        $user = Auth::user();
         $request->validate([
             'name' => 'required',
-            'phone' => 'required',
+            'phone' => ['required', \Illuminate\Validation\Rule::unique('users', 'phone')->ignore($user->id)],
             'profile_Pic' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
-        $user = Auth::user();
         $user->name = $request->name;
         $user->phone = $request->phone;
-        if($request->has('profile_Pic')){
+        if($request->hasFile('profile_Pic')){
             $image = $request->file('profile_Pic');
             $file_name = "Prifle Pic-" . md5(microtime()) . '.' . $image->getClientOriginalExtension();
-            $image->move("main/images/user/", $file_name);
+            $image->move(public_path("main/images/user"), $file_name);
             $user->profile_picture = $file_name;
         }
-        if($request->has('password')){
+        if($request->filled('password')){
             $user->password = Hash::make($request->password);
         }
         $user->update();
@@ -1041,51 +1030,26 @@ class UserController extends Controller
     }
     public function deleteProfilePicture(){
         $user = Auth::user();
-        unlink("main/images/user/".$user->profile_picture);
+        $path = public_path("main/images/user/".$user->profile_picture);
+        if (is_file($path)) {
+            unlink($path);
+        }
         $user->profile_picture = null;
         $user->update();
         return redirect()->back()->with('success','Success, Profile Picture Deleted.');
     }
     public function logout(Request $request){
+        $locale = app()->getLocale();
         // Invalidate the session
         Auth::logout();
 
         // Regenerate the session to prevent session fixation attacks
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+        $request->session()->put('locale', $locale);
 
         // Redirect the user to the login page or home page
         return redirect()->route('main.home')->with('success', 'Success! User logged out successfully.');
-    }
-    public function viewDownloads(Request $request){
-        $user = auth()->user();
-        $subscription = Subscription::where('user_id',$user->id)->where('status','active')->first();
-        if(!empty($subscription)){
-            $plan = Plan::findorfail($subscription->plan_id);
-            if($plan->access_downloads == 'yes'){
-                $downloads = Download::orderBy('id','desc')->get();
-                return view('user.downloads',compact('downloads'));
-            }else{
-                return redirect()->route('user.membership')->with('error','Your Plan does not include access to downloads.');
-            }
-        }else{
-            return redirect()->route('user.membership')->with('error','No Active Subscription Found. Please Subscribe a Plan to Continue.');
-        }
-    }
-    public function viewAffiliates(Request $request){
-        $user = auth()->user();
-        $subscription = Subscription::where('user_id',$user->id)->where('status','active')->first();
-        if(!empty($subscription)){
-            $plan = Plan::findorfail($subscription->plan_id);
-            if($plan->access_downloads == 'yes'){
-                $affiliates = Affiliate_Service::orderBy('id','desc')->get();
-                return view('user.affiliates',compact('affiliates'));
-            }else{
-                return redirect()->route('user.membership')->with('error','Your Plan does not include access to afilaite services.');
-            }
-        }else{
-            return redirect()->route('user.membership')->with('error','No Active Subscription Found. Please Subscribe a Plan to Continue.');
-        }
     }
     // public function subscribePlan(Request $request){
     //     $plan = Plan::findorfail($request->plan);
@@ -1417,17 +1381,17 @@ class UserController extends Controller
         $user = auth()->user();
         $subscription = Subscription::where('user_id',$user->id)->where('status','active')->first();
         $plans = Plan::where('status','active')->get();
-        $trialPlan = Plan::where('enable_trial','yes')->orderBy('id','desc')->limit(1)->first();
+        $trialPlan = Plan::where('status','active')->where('enable_trial','yes')->orderBy('id','desc')->limit(1)->first();
         if(!empty($subscription)){
             $currentPlan = Plan::findorfail($subscription->plan_id);
 
-            $otherPlan = Plan::where('id','!=',$currentPlan->id)->orderBy('id','desc')->limit(1)->first();
+            $otherPlan = Plan::where('status','active')->where('id','!=',$currentPlan->id)->orderBy('id','desc')->limit(1)->first();
         }else{
             $currentPlan = null;
             $otherPlan = null;
         }
         $settings = Setting::first();
-        return view('user.membership',compact('user','subscription','plans','settings','trialPlan','currentPlan'));
+        return view('user.membership',compact('user','subscription','plans','settings','trialPlan','currentPlan','otherPlan'));
     }
     public function mySubscriptions(Request $request){
         $user = auth()->user();
@@ -1445,7 +1409,7 @@ class UserController extends Controller
     public function viewAppointments(){
         $user = auth()->user();
         $my_properties = Property::where('user_type','user')->where('user_id',$user->id)->pluck('id');
-        $appointments = Appointment::whereIn('property_id',$my_properties)->get();
+        $appointments = Appointment::whereIn('property_id',$my_properties)->orderByDesc('id')->get();
         $settings = Setting::find(1);
         return view('user.appointments',compact('appointments','settings'));
     

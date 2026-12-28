@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('title') Properties @endsection
+@section('title') {{ __('Properties') }} @endsection
 @section('style')
 <style type="text/css">
     #keyword.form-control {
@@ -89,8 +89,8 @@
                             <div class="row gx-0 align-items-center">
                                 <div class="col-lg-3">
                                     <div class="input-box-one border-left">
-                                        <div class="label" style="transform: translateY(10px);">Keyword</div>
-                                        <input placeholder="Enter a Keyword ...." type="text" name="keyword" id="keyword" value="<?= (!empty($keyword)) ? $keyword : ''; ?>" class="form-control">
+                                        <div class="label" style="transform: translateY(10px);">{{ __('Keyword') }}</div>
+                                        <input placeholder="{{ __('Enter a Keyword ....') }}" type="text" name="keyword" id="keyword" value="<?= (!empty($keyword)) ? $keyword : ''; ?>" class="form-control">
                                         <i class="fa fa-search position-absolute text-muted" style="right: 15px; top: 50%; transform: translateY(35%); pointer-events: none;color: black;"></i>
                                     </div>
                                 </div>
@@ -99,9 +99,9 @@
                                 @endphp
                                 <div class="col-lg-3">
                                     <div class="input-box-one border-left">
-                                        <div class="label">I’m looking for...</div>
+                                        <div class="label">{{ __('I’m looking for...') }}</div>
                                         <select name="type" class="nice-select">
-                                            <option value="">Any Property Type</option>
+                                            <option value="">{{ __('Any Property Type') }}</option>
                                             @foreach($types as $t)
                                             <option value="{{ $t->id }}" @if(!empty($type))<?= ($type == $t->id) ? 'selected' : ''; ?> @endif>{{ $t->{'title_'.app()->getLocale()} }}</option>
                                             @endforeach
@@ -119,9 +119,9 @@
                                 @endphp
                                 <div class="col-lg-3">
                                     <div class="input-box-one border-left position-relative">
-                                        <div class="label">Location</div>
+                                        <div class="label">{{ __('Location') }}</div>
                                         <select class="form-control location-select select2" name="location" id="location">
-                                            <option value="">Any Location</option>
+                                            <option value="">{{ __('Any Location') }}</option>
                                             @foreach($location_names as $name)
                                             <option @if(!empty($location))<?= ($location == $name) ? 'selected' : ''; ?> @endif>{{ $name }}</option>
                                             @endforeach
@@ -135,7 +135,7 @@
                                             <a href="#" data-bs-toggle="modal" data-bs-target="#advanceFilterModal" class="search-modal-btn sm rounded-circle tran3s text-uppercase fw-500 d-inline-flex align-items-center justify-content-center me-3">
                                                 <i class="fa-light fa-sliders-up"></i>
                                             </a>
-                                            <button class="fw-500 text-uppercase tran3s search-btn w-auto m0">Search</button>
+                                            <button class="fw-500 text-uppercase tran3s search-btn w-auto m0">{{ __('Search') }}</button>
                                         </div>
                                     </div>
                                 </div>
@@ -148,7 +148,7 @@
                 <div class="listing-type-filter">
                     <div class="wrapper">
                         <ul class="style-none d-flex flex-wrap align-items-center justify-content-center justify-content-xxl-between">
-                            <li>Filters:</li>
+                            <li>{{ __('Filters:') }}</li>
                             @if(!empty($pr))
                             @php $p = \App\Models\Province::where('code', $pr)->first(); @endphp
                             @if($p)
@@ -194,16 +194,16 @@
                     <div class="col-md-9">
                         @if($properties->count() > 0)
                         <div class="listing-header-filter d-sm-flex justify-content-between align-items-center mb-40 lg-mb-30">
-                            <div>Showing <span class="color-dark fw-500">{{ $start }}–{{ $end }}</span> of <span class="color-dark fw-500">{{ $total }}</span> results</div>
+                            <div>{{ __('Showing') }} <span class="color-dark fw-500">{{ $start }}–{{ $end }}</span> {{ __('of') }} <span class="color-dark fw-500">{{ $total }}</span> {{ __('results') }}</div>
                             <div class="short-filter d-flex align-items-center xs-mt-20">
-                                <div class="fs-16 me-2">Sort by:</div>
+                                <div class="fs-16 me-2">{{ __('Sort by:') }}</div>
                                 <select id="sort-filter" class="nice-select">
                                     <option <?= (!empty($sort) && $sort == 'new') ? 'selected' : ''; ?> value="new">Newest</option>
                                     <option <?= (!empty($sort) && $sort == 'lth') ? 'selected' : ''; ?> value="lth">Price Low</option>
                                     <option <?= (!empty($sort) && $sort == 'htl') ? 'selected' : ''; ?> value="htl">Price High</option>
                                 </select>
-                                <a href="{{ route('main.switch-view','list') }}" class="tran3s layout-change rounded-circle ms-auto ms-sm-3" data-bs-toggle="tooltip" title="Switch To List View"><i class="fa-regular fa-bars"></i></a>
-                            <a href="{{ route('main.switch-view',['view'=>'grid','map'=>'true']) }}" class="tran3s layout-change rounded-circle ms-auto ms-sm-3" data-bs-toggle="tooltip" title="Show Map"><i class="fa-regular fa-location-dot"></i></a>
+                                <a href="{{ route('main.switch-view','list') }}" class="tran3s layout-change rounded-circle ms-auto ms-sm-3" data-bs-toggle="tooltip" title="{{ __('Switch To List View') }}"><i class="fa-regular fa-bars"></i></a>
+                            <a href="{{ route('main.switch-view',['view'=>'grid','map'=>'true']) }}" class="tran3s layout-change rounded-circle ms-auto ms-sm-3" data-bs-toggle="tooltip" title="{{ __('Show Map') }}"><i class="fa-regular fa-location-dot"></i></a>
                             </div>
                         </div>
 
@@ -237,14 +237,14 @@
                             ($province->{'name_'.app()->getLocale()} ?? '') . ", Cambodia";
 
                             $type = \App\Models\Property_Type::find($property->property_type);
-                            $info = !empty($property->Info) ? json_decode($property->Info, true) : [];
+                            $info = !empty($property->info) ? json_decode($property->info, true) : [];
                             @endphp
 
                             <div class="col-md-4 d-flex mb-40 wow fadeInUp">
                                 <div class="listing-card-one style-three border-30 w-100 h-100">
                                     <div class="img-gallery p-15">
                                         <div class="position-relative border-20 overflow-hidden">
-                                            <div class="tag bg-white text-dark fw-500 border-20">{{ $type->{'title_'.app()->getLocale()} ?? 'Property' }}</div>
+                                            <div class="tag bg-white text-dark fw-500 border-20">{{ $type->{'title_'.app()->getLocale()} ?? __('Property') }}</div>
                                             <img src='{{ $display_img }}' style="width: 100%; height: 260px; object-fit: cover;" class="w-100 border-20" alt="...">
                                             <a href="{{ route('main.view-property', $property->slug) }}" class="btn-four inverse rounded-circle position-absolute"><i class="bi bi-arrow-up-right"></i></a>
 
@@ -265,10 +265,10 @@
 
                                         <div class="pl-footer m0 d-flex align-items-center justify-content-between">
                                             <strong class="price fw-500 color-dark">
-                                                {{ $settings->currency_symbol }} {{ number_format($property->price) }} {{ $settings->currency_code }}
+                                                {{ $settings->currency_symbol }} {{ number_format($property->price, 2) }} {{ $settings->currency_code }}
                                             </strong>
                                             <ul class="style-none d-flex action-icons">
-                                                <li><a href="{{ route('main.add-wishlist', [$property->id, 'property']) }}"><i class="fa-light fa-heart"></i></a></li>
+                                                <li>@include('shared.wishlist-button', ['listingId' => $property->id, 'listingType' => 'property', 'wishlistClass' => '', 'wishlistIcon' => 'fa-light fa-heart'])</li>
                                             </ul>
                                         </div>
                                     </div>
@@ -281,7 +281,7 @@
 
                         @else
                         <div class="col-12 p-5 justify-content-center">
-                            <h5><span>Oops! <img src='{{ asset("main/images/shape/title_shape_02.svg") }}' alt="" class="lazy-img"></span>It looks like no relevant properties found.</h5>
+                            <h5><span>{{ __('Oops!') }} <img src='{{ asset("main/images/shape/title_shape_02.svg") }}' alt="" class="lazy-img"></span>{{ __('It looks like no relevant properties found.') }}</h5>
                         </div>
                         @endif
                     </div>
@@ -289,8 +289,8 @@
                     <div class="col-md-3 service-details">
                         <div class="service-sidebar mt-80 mb-80">
                             <div class="contact-banner text-center mt-45">
-                                <h4 class="mb-35 text-white">Any Questions? <br>Let’s talk</h4>
-                                <a href="{{ route('main.contact') }}" class="btn-two">Let’s Talk</a>
+                                <h4 class="mb-35 text-white">{{ __('Any Questions?') }} <br>{{ __('Let’s talk') }}</h4>
+                                <a href="{{ route('main.contact') }}" class="btn-two">{{ __('Let’s Talk') }}</a>
                             </div>
                         </div>
                         @if(!empty($settings->ad_image))
@@ -348,13 +348,13 @@
             <div class="row">
                 <div class="col-xl-8 m-auto">
                     <div class="modal-content">
-                        <button type="button" class="btn-close ms-auto mt-20 me-4" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-xmark"></i></button>
+                        <button type="button" class="btn-close ms-auto mt-20 me-4" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"><i class="fa-regular fa-xmark"></i></button>
                         <div class="advance-search-panel">
                             <div class="main-bg border-0">
                                 <form id="filer-form" action="{{ route('main.search-query') }}">
                                     <div class="row gx-lg-5">
                                         <div class="col-12">
-                                            <h6 class="block-title fw-bold mb-30">Amenities</h6>
+                                            <h6 class="block-title fw-bold mb-30">{{ __('Amenities') }}</h6>
                                             <ul class="style-none d-flex flex-wrap justify-content-between filter-input">
                                                 @foreach($all_amenities as $a)
                                                 <li>
@@ -367,14 +367,14 @@
                                         <div class="col-12">
                                             <button class="fw-500 text-uppercase tran3s apply-search w-100 mt-40 mb-25">
                                                 <i class="fa-light fa-magnifying-glass"></i>
-                                                <span>Search</span>
+                                                <span>{{ __('Search') }}</span>
                                             </button>
                                         </div>
                                         <div class="col-12">
                                             <div class="d-flex justify-content-between form-widget">
                                                 <a href="{{ route('main.properties') }}" class="tran3s">
                                                     <i class="fa-regular fa-arrows-rotate"></i>
-                                                    <span>Reset Filter</span>
+                                                    <span>{{ __('Reset Filter') }}</span>
                                                 </a>
                                             </div>
                                         </div>

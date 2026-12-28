@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('title') About Us @endsection
+@section('title', __('contents.about'))
 @section('content')
-{!! $content !!}
+@include(app()->getLocale() === 'km' ? 'main.static.about-km' : 'main.static.about-en')
 @endsection

@@ -1,6 +1,7 @@
 @extends('layouts.main')
 @section('title') {{ $property->{'title_'.app()->getLocale()} }} @endsection
 @section('style')
+<link rel="stylesheet" href="{{ asset('main/css/appointment.css') }}?v={{ filemtime(public_path('main/css/appointment.css')) }}">
 <style>
 	.ad{
         width: 100%;
@@ -24,7 +25,7 @@
                 <div class="row">
                     <div class="col-lg-6">
                         <div class="title-one mb-30 md-mb-20">
-                            <h3>Make <span>Appointment<img src="{{ asset('main/images/lazy.svg') }}" data-src="{{ asset('main/images/shape/title_shape_02.svg') }}" alt="" class="lazy-img"></span></h3>
+                            <h3>{{ __('Make') }} <span>{{ __('Appointment') }}<img src="{{ asset('main/images/lazy.svg') }}" data-src="{{ asset('main/images/shape/title_shape_02.svg') }}" alt="" class="lazy-img"></span></h3>
                         </div>
                     </div>
                     <div class="col-lg-6">
@@ -78,14 +79,14 @@
                         ", " . ($province->{'name_'.app()->getLocale()} ?? '') . ", Cambodia";
 
             $type = \App\Models\Property_Type::find($property->property_type);
-            $info = !empty($property->Info) ? json_decode($property->Info, true) : [];
+            $info = !empty($property->info) ? json_decode($property->info, true) : [];
         @endphp
 
         <div class="listing-card-seven border-20 p-20 mb-35 wow fadeInUp">
             <div class="d-flex flex-wrap layout-one">
                 {{-- 🟢 Correctly displays the "caught" cover image --}}
                 <div class="img-gallery position-relative border-20 overflow-hidden" style="background-image: url('{{ $display_img }}');">
-                    <a href="{{ route('main.add-wishlist',[$property->id,'property']) }}" class="fav-btn tran3s"><i class="fa-light fa-heart"></i></a>
+                    @include('shared.wishlist-button', ['listingId' => $property->id, 'listingType' => 'property', 'wishlistClass' => 'fav-btn tran3s', 'wishlistIcon' => 'fa-light fa-heart'])
                     <div class="img-slider-btn">
                         {{ count($gallery) }} <i class="fa-regular fa-image"></i>
                         @foreach($gallery as $m)
@@ -95,7 +96,7 @@
                 </div>
                 
                 <div class="property-info">
-                    <div class="tag border-20 fw-500 sale">{{ $type->{'title_'.app()->getLocale()} ?? 'Property' }}</div>
+                    <div class="tag border-20 fw-500 sale">{{ $type->{'title_'.app()->getLocale()} ?? __('Property') }}</div>
                     <div class="address fs-16 mt-20"><i class="bi bi-geo-alt"></i> {{ $address }}</div>
                     <br>
                     <a href="{{ route('main.view-property',$property->slug) }}" class="title tran3s mb-15">
@@ -112,19 +113,19 @@
                                 @if(!empty($info['bedrooms']))
                                     <li class="d-flex align-items-center mt-15">
                                         <img src="{{ asset('main/images/lazy.svg') }}" data-src="{{ asset('main/images/icon/icon_05.svg') }}" alt="" class="lazy-img icon me-2">
-                                        <span class="fs-16">{{ $info['bedrooms'] }} bed</span>
+                                        <span class="fs-16">{{ $info['bedrooms'] }} {{ __('bed') }}</span>
                                     </li>
                                 @endif
                                 @if(!empty($info['bathrooms']))
                                     <li class="d-flex align-items-center mt-15">
                                         <img src="{{ asset('main/images/lazy.svg') }}" data-src="{{ asset('main/images/icon/icon_06.svg') }}" alt="" class="lazy-img icon me-2">
-                                        <span class="fs-16">{{ $info['bathrooms'] }} bath</span>
+                                        <span class="fs-16">{{ $info['bathrooms'] }} {{ __('bath') }}</span>
                                     </li>
                                 @endif
                                 @if(!empty($info['car_parking']))
                                     <li class="d-flex align-items-center mt-15">
                                         <i class="fa-regular fa-car icon me-2"></i>
-                                        <span class="fs-16">{{ $info['car_parking'] }} Parking</span>
+                                        <span class="fs-16">{{ $info['car_parking'] }} {{ __('Parking') }}</span>
                                     </li>
                                 @endif
                             </ul>
@@ -133,7 +134,7 @@
 
                     <div class="pl-footer d-flex align-items-center justify-content-between">
                         <strong class="price fw-500 color-dark sm w-auto m0">
-                            {{ $settings->currency_symbol." ".number_format($property->price)." ".$settings->currency_code }}
+                            {{ $settings->currency_symbol." ".number_format($property->price, 2)." ".$settings->currency_code }}
                         </strong>
                         <a href="{{ route('main.view-property',$property->slug) }}" class="btn-four rounded-circle"><i class="bi bi-arrow-up-right"></i></a>
                     </div>
@@ -141,56 +142,62 @@
             </div>
         </div>
         {{-- ... rest of your Appointment Form code ... --}}
-                                <div class="form-style-one wow fadeInUp">
+                                <div class="form-style-one appointment-form wow fadeInUp">
 		                            <form method="post" action="{{ route('main.make-appointment') }}">
 		                            	@csrf
                                         <input type="hidden" name="property" value="{{ $property->id }}">
 		                                <div class="row controls">
-		                                	<h4>Make Appointment</h4>
+		                                	<h4>{{ __('Make Appointment') }}</h4>
 		                                	<div class="col-md-6">
 		                                        <div class="input-group-meta form-group mb-30">
-		                                            <label for="">Date of Visit*</label>
-		                                            <input id="date" type="text" placeholder="Date*" name="date" required="required">
-		                                            <i  class="fa-regular fa-calendar fa-2x" id="date-icon" style="cursor:pointer; position: absolute; right:10px; top: 40px; "></i>
+		                                            <label for="date">{{ __('Date of Visit') }} <span aria-hidden="true">*</span></label>
+                                                <div class="appointment-picker-field">
+		                                                <input id="date" type="text" placeholder="DD/MM/YYYY" name="date" value="{{ old('date') }}" autocomplete="off" aria-describedby="visit-date-help" required>
+                                                    <button type="button" class="appointment-picker-trigger" id="date-icon" aria-label="{{ __('Open visit calendar') }}"><i class="fa-regular fa-calendar" aria-hidden="true"></i></button>
+                                                </div>
+                                                <small id="visit-date-help" class="appointment-field-help">{{ __('Choose a date from tomorrow.') }}</small>
 		                                        </div>
 		                                    </div>
 		                                    <div class="col-md-6">
 		                                        <div class="input-group-meta form-group mb-30">
-		                                            <label for="">Visit Time*</label>
-		                                            <input id="time" type="text" placeholder="Time*" name="time" required="required">
-		                                            <i class="fa-regular fa-clock fa-2x" id="time-icon" style="cursor:pointer; position: absolute; right:10px; top: 40px; "></i>
+		                                            <label for="time">{{ __('Visit Time') }} <span aria-hidden="true">*</span></label>
+                                                <div class="appointment-picker-field">
+		                                                <input id="time" type="text" placeholder="{{ __('Choose a time') }}" name="time" value="{{ old('time') }}" autocomplete="off" aria-describedby="visit-time-help" required>
+                                                    <button type="button" class="appointment-picker-trigger" id="time-icon" aria-label="{{ __('Open visit times') }}"><i class="fa-regular fa-clock" aria-hidden="true"></i></button>
+                                                </div>
+                                                <small id="visit-time-help" class="appointment-field-help">{{ __('Times shown in AM / PM.') }}</small>
 		                                        </div>
 		                                    </div>
 		                                    <div class="col-12">
 		                                        <div class="input-group-meta form-group mb-35">
-		                                        	<label for="">Your Message to Landlord*</label>
-		                                            <textarea placeholder="Your message*" name="message" required="required" ></textarea>
+		                                        	<label for="visit-message">{{ __('Your Message to Landlord') }} <span aria-hidden="true">*</span></label>
+		                                            <textarea id="visit-message" placeholder="{{ __('Let the landlord know about your visit…') }}" name="message" required="required">{{ old('message') }}</textarea>
 		                                        </div>
 		                                    </div>
                                             @if(!(auth()->user()))
-		                                    <h4>How can they contact you?</h4>
+		                                    <h4>{{ __('How can they contact you?') }}</h4>
 		                                    <div class="col-md-6">
 		                                        <div class="input-group-meta form-group mb-30">
-		                                            <label for="">First Name*</label>
-		                                            <input type="text" placeholder="First Name*" name="first_name" required="required" >
+		                                            <label for="">{{ __('First Name*') }}</label>
+		                                            <input type="text" placeholder="{{ __('First Name*') }}" name="first_name" required="required" >
 		                                        </div>
 		                                    </div>
 		                                    <div class="col-md-6">
 		                                        <div class="input-group-meta form-group mb-30">
-		                                            <label for="">Last Name*</label>
-		                                            <input type="text" placeholder="Last Name*" name="last_name" required="required" >
+		                                            <label for="">{{ __('Last Name*') }}</label>
+		                                            <input type="text" placeholder="{{ __('Last Name*') }}" name="last_name" required="required" >
 		                                        </div>
 		                                    </div>
 		                                    <div class="col-md-6">
 		                                        <div class="input-group-meta form-group mb-30">
-		                                            <label for="">Contact Number*</label><br>
-		                                            <input type="tel" placeholder="Phone Number*" id="tel" name="contact" required="required" style="width:100%;" >
+		                                            <label for="">{{ __('Contact Number*') }}</label><br>
+		                                            <input type="tel" placeholder="{{ __('Phone Number*') }}" id="tel" name="contact" required="required" style="width:100%;" >
 		                                        </div>
 		                                    </div>
 		                                    <div class="col-md-6">
 		                                        <div class="input-group-meta form-group mb-30">
-		                                            <label for="">Email*</label>
-		                                            <input type="text" placeholder="Email*" name="email" required="required" >
+		                                            <label for="">{{ __('Email*') }}</label>
+		                                            <input type="text" placeholder="{{ __('Email*') }}" name="email" required="required" >
 		                                        </div>
 		                                    </div>
                                             @endif
@@ -204,7 +211,7 @@
     		                                    $image = (!empty($prop_user->profile_picture))? asset("main/images/user/$prop_user->profile_picture"): asset("main/images/user/user.png");
                                             }
 		                                    @endphp
-		                                    <h4>Will be sent to:</h4>
+		                                    <h4>{{ __('Will be sent to:') }}</h4>
                                             <div class="col-12 col-md-8 col-lg-6 mb-10">
                                                 <div class="d-flex align-items-center p-3" style="border:2px solid black; border-radius: 20px;">
                                                     
@@ -247,7 +254,7 @@
 		                                    	</div>
 		                                    </div> --}}
 		                                    <br>
-		                                    <div class="col-12"><button class="btn-nine text-uppercase rounded-3 fw-normal w-100">Submit</button></div>
+		                                    <div class="col-12"><button class="btn-nine text-uppercase rounded-3 fw-normal w-100">{{ __('Submit') }}</button></div>
                                             <br>
 		                                </div>
 		                            </form>
@@ -256,8 +263,8 @@
                             <div class="mt-3 mt-md-0 col-md-3 service-details">
                                 <div class="service-sidebar" style="margin-top: -44px;">
                                     <div class="contact-banner text-center mt-45">
-                                        <h4 class="mb-35 text-white">Any Questions? <br>Let’s talk</h4>
-                                        <a href="{{ route('main.contact') }}" class="btn-two">Let’s Talk</a>
+                                        <h4 class="mb-35 text-white">{{ __('Any Questions?') }} <br>{{ __('Let’s talk') }}</h4>
+                                        <a href="{{ route('main.contact') }}" class="btn-two">{{ __('Let’s Talk') }}</a>
                                     </div>
                                 </div>
                                 @if(!empty($settings->ad_image))
@@ -275,9 +282,29 @@
 @endsection
 @section('script')
 <script>
+    // The bundled formatter subtracts an hour when parsing AM/PM values.
+    // Correct that display parsing on this page while retaining its date formatter.
+    var appointmentDateFormatter = new DateFormatter();
+    $.datetimepicker.setDateFormatter({
+        parseDate: function (value, format) {
+            if (format === 'g:i A' && typeof value === 'string') {
+                var match = value.trim().match(/^(\d{1,2}):([0-5]\d)\s+(AM|PM)$/i);
+                if (!match || Number(match[1]) < 1 || Number(match[1]) > 12) return null;
+                var hour = Number(match[1]) % 12 + (match[3].toUpperCase() === 'PM' ? 12 : 0);
+                return new Date(2000, 0, 1, hour, Number(match[2]), 0, 0);
+            }
+            return appointmentDateFormatter.parseDate(value, format);
+        },
+        formatDate: function (date, format) {
+            return appointmentDateFormatter.formatDate(date, format);
+        }
+    });
 	$('#date').datetimepicker({
-        format: 'd/m/Y', // only date format
+        className: 'appointment-picker appointment-calendar',
+        format: 'd/m/Y',
         timepicker: false,
+        closeOnDateSelect: true,
+        scrollInput: false,
         minDate: (function(){
             let tomorrow = new Date();
             tomorrow.setDate(tomorrow.getDate() + 1);
@@ -285,20 +312,22 @@
         })()
     });
 
-    //$('#time').datetimepicker({
-    //    format: 'h:i A', // 12-hour format with AM/PM
-    //    datepicker: false,
-    //    ampm: true // enable AM/PM
-    //});
-    if ($('#time').data('xdsoft_datetimepicker')) {
-    $('#time').datetimepicker('destroy');
-    }
-
     $('#time').datetimepicker({
-    datepicker: false,
-    format: 'g:i A',     // ✅ correct 12-hour + AM/PM
-    step: 60,
-    validateOnBlur: false
+        className: 'appointment-picker appointment-time-picker',
+        datepicker: false,
+        format: 'g:i A',
+        formatTime: 'g:i A',
+        step: 60,
+        timeHeightInTimePicker: 40,
+        scrollInput: false,
+        validateOnBlur: false
+    });
+
+    $('#date-icon').on('click', function () {
+        $('#date').datetimepicker('show');
+    });
+    $('#time-icon').on('click', function () {
+        $('#time').datetimepicker('show');
     });
 
 </script>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}" translate="no">
 <?php
 $admin = Auth::guard('admin')->user();
 $role = \App\Models\Role::findorfail($admin->role);
@@ -12,6 +12,7 @@ $settings= \App\Models\Setting::first();
 ?>
 <head>
 	<meta charset="UTF-8">
+    <meta name="google" content="notranslate">
 	<meta name="keywords" content="Real estate, Property sale, Property buy">
 	<meta name="description" content="Rental X | #1 Realestate Website Provider in Cambodia.">
     <meta property="og:site_name" content="{{ env('APP_NAME') }}">
@@ -49,9 +50,6 @@ $settings= \App\Models\Setting::first();
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" integrity="sha512-nMNlpuaDPrqlEls3IX/Q56H36qvBASwb3ipuo3MxeWbsQB1881ox0cRv7UPTgBlriqoynt35KjEwgGUeUXIPnw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/25.3.2/build/css/intlTelInput.min.css" integrity="sha512-X3pJz9m4oT4uHCYS6UjxVdWk1yxSJJIJOJMIkf7TjPpb1BzugjiFyHu7WsXQvMMMZTnGUA9Q/GyxxCWNDZpdHA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<style>
-		.skiptranslate{
-			display: none !important;
-		}
 		body {
 		  top: 0px !important;
 		  position: static !important;
@@ -67,6 +65,11 @@ $settings= \App\Models\Setting::first();
 	</style>
 
 	@yield('style')
+	<link rel="stylesheet" href="{{ asset('main/css/admin-ui.css') }}?v={{ filemtime(public_path('main/css/admin-ui.css')) }}">
+    <link rel="stylesheet" href="{{ asset('main/css/table-pagination.css') }}?v={{ filemtime(public_path('main/css/table-pagination.css')) }}">
+    <link rel="stylesheet" href="{{ asset('main/css/table-fit.css') }}?v={{ filemtime(public_path('main/css/table-fit.css')) }}">
+    <link rel="stylesheet" href="{{ asset('main/css/dashboard-panels.css') }}?v={{ filemtime(public_path('main/css/dashboard-panels.css')) }}">
+    <link rel="stylesheet" href="{{ asset('main/css/dashboard-forms.css') }}?v={{ filemtime(public_path('main/css/dashboard-forms.css')) }}">
 	<!-- jQuery first, then Bootstrap JS -->
 	<!-- jQuery -->
 	<script src="{{ asset('main/vendor/jquery.min.js') }}"></script>
@@ -75,14 +78,17 @@ $settings= \App\Models\Setting::first();
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap-fileinput@5.5.4/js/fileinput.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/fontawesome-iconpicker@3.2.0/dist/js/fontawesome-iconpicker.min.js"></script>
 	
+@include('shared.ui-language')
+@include('shared.khmer-typography')
 </head>
 
-<body>
+<body class="dcx-admin">
+	<a class="adm-skip-link" href="#admin-content">{{ __('Skip to content') }}</a>
 	@if (session()->has('error'))
-      <script type="text/javascript">toastr.error('{{ session("error") }}');</script>
+      <script type="text/javascript">toastr.error('{{ __(session("error")) }}');</script>
     @endif
     @if (session()->has('success'))
-      <script type="text/javascript">toastr.success('{{ session("success") }}');</script>
+      <script type="text/javascript">toastr.success('{{ __(session("success")) }}');</script>
     @endif
     @if ($errors->any())
       @foreach ($errors->all() as $error)
@@ -104,206 +110,35 @@ $settings= \App\Models\Setting::first();
 			Dashboard Aside Menu
 		============================================== 
 		-->
-		<aside class="dash-aside-navbar">
+		<aside class="dash-aside-navbar" id="admin-sidebar" aria-label="{{ __('Administration navigation') }}">
 			<div class="position-relative">
 				<div class="logo d-md-block d-flex align-items-center justify-content-between plr bottom-line pb-30">
-					<a href="{{ route('admin.dashboard') }}">
+					<a href="{{ route('admin.dashboard') }}" class="adm-brand" aria-label="{{ __('Admin dashboard') }}">
 						<img src='{{ asset("main/images/logo/logo_mark.svg") }}' alt="" class="dashboard-brand-logo">
+						<span class="adm-brand-text">{{ __('Control center') }}<small>{{ __('ADMIN WORKSPACE') }}</small></span>
 					</a>
-					<button class="close-btn d-block d-md-none"><i class="fa-light fa-circle-xmark"></i></button>
+					<button class="close-btn d-block d-md-none" type="button" aria-label="{{ __('Close navigation') }}"><i class="fa-light fa-circle-xmark"></i></button>
 				</div>
-				<nav class="dasboard-main-nav pt-30 pb-30 bottom-line">
+				<div class="adm-nav-search"><i class="fa-regular fa-magnifying-glass" aria-hidden="true"></i><input id="admin-nav-filter" type="search" placeholder="{{ __('Find a menu…') }}" aria-label="{{ __('Filter admin navigation') }}" autocomplete="off"><kbd>/</kbd></div>
+                <nav class="dasboard-main-nav pt-30 pb-30 bottom-line" aria-label="{{ __('Admin menu') }}">
 					<ul class="style-none">
 						<li class="plr"><a href="{{ route('admin.dashboard') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.dashboard']) ? 'active' : '' }}">
 							<img src=" {{ Request::routeIs(['admin.dashboard']) ? asset('main/icon/icon_1_active.svg') : asset('main/icon/icon_1.svg') }}" alt="">
 							<span>{{ __('contents.dashboard') }}</span>
 						</a></li>
-						@if( in_array("Manage Users",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-users') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-users']) ? 'active' : '' }}">
-							<i  class="fa-regular fa-users {{ Request::routeIs(['admin.manage-users']) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.manageUsers') }}</span>
-						</a></li>
-						@endif
-						@if( in_array("Manage Admins",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-admins') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-admins']) ? 'active' : '' }}">
-							<i  class="fa-regular fa-users {{ Request::routeIs(['admin.manage-admins']) ? 'text-white' : '' }}"></i>
-							<span>Manage Admins</span>
-						</a></li>
-						@endif
-						<li class="plr"><a href="{{ route('admin.edit-profile') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.edit-profile']) ? 'active' : '' }}">
-							<img src=" {{ Request::routeIs(['admin.edit-profile']) ? asset('main/icon/icon_4_active.svg') : asset('main/icon/icon_4.svg') }}" alt="">
-							<span>{{ __('contents.accountSettings') }}</span>
-						</a></li>
-						@if( in_array("Manage Subscriptions",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-subscriptions') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-subscriptions']) ? 'active' : '' }}">
-							<i class="fa-regular fa-dollar {{ Request::routeIs(['admin.manage-subscriptions',]) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.manageSubscriptions') }}</span>
-						</a></li>
-						@endif
-						@if( in_array("Manage Payments", $permissions) )
-							<li class="plr">
-								{{-- UPDATED ROUTE NAME HERE --}}
-								<a href="{{ route('admin.manage-payments') }}" 
-								class="d-flex w-100 align-items-center {{ Request::routeIs('admin.manage-payments') ? 'active' : '' }}">
-									
-									<i class="fa-solid fa-money-bill-transfer {{ Request::routeIs('admin.manage-payments') ? 'text-white' : '' }}"></i>
-									
-									<span>Manage Payments</span>
 
-									@php
-										$pendingCount = \Illuminate\Support\Facades\DB::table('payments')->where('status', 'pending')->count();
-									@endphp
-
-									@if($pendingCount > 0)
-										<span class="ms-auto fw-bold text-white d-flex align-items-center justify-content-center shadow-sm" 
-											style="
-												background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%); 
-												box-shadow: 0 4px 10px rgba(255, 75, 43, 0.4); 
-												font-size: 0.75rem; 
-												padding: 2px 8px; 
-												border-radius: 20px; 
-												min-width: 22px; 
-												height: 22px;
-												border: 1px solid rgba(255,255,255,0.2);
-											">
-											{{ $pendingCount }}
-										</span>
-									@endif
-								</a>
-							</li>
-						@endif
-						@if( in_array("Manage Plans",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-plans') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-plans','admin.add-plan']) ? 'active' : '' }}">
-							<i class="fa-regular fa-dollar {{ Request::routeIs(['admin.manage-plans','admin.add-plan',]) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.managePlans') }}</span>
-						</a></li>
-						@endif
-						{{-- @if( in_array("Manage Pages",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-pages') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-pages','admin.edit-page','admin.edit-content']) ? 'active' : '' }}">
-							<i class="fa-regular fa-file {{ Request::routeIs(['admin.manage-plans','admin.add-plan',]) ? 'text-white' : '' }}"></i>
-							<span>Manage Pages</span>
-						</a></li>
-						@endif --}}
-						@if( in_array("Manage Appointments",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.view-appointments') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.view-appointments']) ? 'active' : '' }}">
-							<i class="fa-regular fa-clock {{ Request::routeIs(['admin.view-appointments']) ? 'text-white' : '' }}"></i>
-							<span>Appointments</span>
-						</a></li>
-						@endif
-						
-						<li class="bottom-line pt-30 lg-pt-20 mb-40 lg-mb-30"></li>
-						<li><div class="nav-title">Property Settings</div></li>
-						@if( in_array("Manage Rentals",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-rentals') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-rentals','admin.edit-rental',]) ? 'active' : ''  }}">
-							<i class="fa-regular fa-home {{ Request::routeIs(['admin.manage-rentals','admin.edit-rental',]) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.MRental') }}</span>
-						</a></li>
-						@endif
-						@if( in_array("Manage Other Rentals",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-other-rentals') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-other-rentals','admin.edit-other-rental',]) ? 'active' : ''  }}">
-							<i class="fa-regular fa-home {{ Request::routeIs(['admin.manage-other-rentals','admin.edit-other-rental',]) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.newOtherRentals') }}</span>
-						</a></li>
-						@endif
-						@if( in_array("Manage Aminities",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-aminities') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-aminities','admin.edit-aminity']) ? 'active' : ''  }}">
-							<i class="fa-regular fa-clipboard-list {{ Request::routeIs(['admin.manage-aminities','admin.edit-aminity']) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.aminity') }}</span>
-						</a></li>
-						@endif
-						@if( in_array("Manage Property Types",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-property-type') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-property-type','admin.edit-property-type']) ? 'active' : ''  }}">
-							<i class="fa-regular fa-city {{ Request::routeIs(['admin.manage-property-type','admin.edit-property-type']) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.propertyTypes') }}</span>
-							</a></li>
-						@endif
-						@if( in_array("Manage Rental Type",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-rental-type') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-rental-type','admin.edit-rental-type']) ? 'active' : ''  }}">
-							<i class="fa-regular fa-city {{ Request::routeIs(['admin.manage-rental-type','admin.edit-rental-type']) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.otherRentalType') }}</span>
-							</a>
-						</li>
-						@endif
-						@if( in_array("Manage Contract Types",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-contract-type') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-contract-type','admin.edit-contract-type']) ? 'active' : ''  }}">
-							<i class="fa-regular fa-file-signature {{ Request::routeIs(['admin.manage-contract-type','admin.edit-contract-type']) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.contractType') }}</span>
-						</a></li>
-						@endif
-						@if( in_array("Manage Provinces",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-province') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-province','admin.edit-province']) ? 'active' : ''  }}">
-							<i class="fa-regular fa-map-location-dot {{ Request::routeIs(['admin.manage-province','admin.edit-province']) ? 'text-white' : '' }}"></i>
-							<span>Manage Provinces</span>
-						</a></li>
-						@endif
-
-						@if( in_array("Manage Districts",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-districts') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-districts']) ? 'active' : ''  }}">
-							<i class="fa-regular fa-map-location-dot {{ Request::routeIs(['admin.manage-districts']) ? 'text-white' : '' }}"></i>
-							<span>Manage Districts</span>
-						</a></li>
-						@endif
-						@if( in_array("Manage Communes",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-communes') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-communes']) ? 'active' : ''  }}">
-							<i class="fa-regular fa-map-location-dot {{ Request::routeIs(['admin.manage-communes']) ? 'text-white' : '' }}"></i>
-							<span>Manage Communes</span>
-						</a></li>
-						@endif
-						@if( in_array("Manage Villages",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-villages') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-villages']) ? 'active' : ''  }}">
-							<i class="fa-regular fa-map-location-dot {{ Request::routeIs(['admin.manage-villages']) ? 'text-white' : '' }}"></i>
-							<span>Manage Villages</span>
-						</a></li>
-						@endif
-
-						
-						<li class="bottom-line pt-30 lg-pt-20 mb-40 lg-mb-30"></li>
-						<li><div class="nav-title">Others</div></li>
-						@if( in_array("Manage Downloads",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-downloads') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-downloads','admin.edit-download',]) ? 'active' : ''  }}">
-							<i class="fa-regular fa-download {{ Request::routeIs(['admin.manage-downloads','admin.edit-download',]) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.downloads2') }}</span>
-						</a></li>
-						@endif
-						{{-- @if( in_array("Manage Affiliates",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.affiliate-services') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.affiliate-services','admin.edit-affiliate-service',]) ? 'active' : ''  }}">
-							<i class="fa-regular fa-download {{ Request::routeIs(['admin.affiliate-services','admin.edit-affiliate-service',]) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.affiliates2') }}</span>
-						</a></li>
-						@endif --}}
-
-						<li class="bottom-line pt-30 lg-pt-20 mb-40 lg-mb-30"></li>
-						<li><div class="nav-title">Settings</div></li>
-						@if( in_array("Manage Settings",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.edit-settings') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.edit-settings']) ? 'active' : ''  }}">
-							<i class="fa-regular fa-gears {{ Request::routeIs(['admin.edit-settings',]) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.settings') }}</span>
-						</a></li>
-						@endif
-						@if( in_array("Manage Localization",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.edit-localization-settings') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.edit-localization-settings']) ? 'active' : ''  }}">
-							<i class="fa-regular fa-language {{ Request::routeIs(['admin.edit-localization-settings',]) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.localeSettings') }}</span>
-						</a></li>
-						@endif
-						@if( in_array("Manage Roles & Permissions",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-roles') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-roles','admin.add-role','admin.edit-role']) ? 'active' : ''  }}">
-							<i class="fa-regular fa-lock {{ Request::routeIs(['admin.manage-roles','admin.add-role','admin.edit-role']) ? 'text-white' : '' }}"></i>
-							<span>{{ __('contents.roleSettings') }}</span>
-						</a></li>
-						@endif
-						@if( in_array("Manage Testimonials",$permissions)  )
-						<li class="plr"><a href="{{ route('admin.manage-testimonials') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['admin.manage-testimonials','admin.edit-testimonial']) ? 'active' : ''  }}">
-							<i class="fa-regular fa-face-smile {{ Request::routeIs(['admin.manage-testimonials','admin.edit-testimonial']) ? 'text-white' : '' }}"></i>
-							<span>Manage Testimonials</span>
-						</a></li>
-						@endif
-						
-						
-					</ul>
+                        @foreach(config('admin_navigation') as $sidebarGroup => [$sidebarLabel, $sidebarMenus])
+                        <li class="bottom-line pt-30 lg-pt-20 mb-40 lg-mb-30" aria-hidden="true"></li>
+                        <li class="plr"><div class="nav-title">{{ strtoupper(__($sidebarLabel)) }}</div></li>
+                            @foreach($sidebarMenus as $sidebarMenu)
+                                @include('admin.partials.sidebar-menu', ['sidebarMenu' => $sidebarMenu])
+                            @endforeach
+                        @endforeach
+                    </ul>
 				</nav>
+                <p class="adm-nav-empty" hidden role="status">{{ __('No matching menus') }}</p>
 
-				<div class="plr pt-30">
+				<div class="plr pt-30 adm-sidebar-footer">
 					<a href="{{ route('admin.logout') }}" class="d-flex w-100 align-items-center logout-btn">
 						<div class="icon tran3s d-flex align-items-center justify-content-center rounded-circle"><img src=" {{ asset('main/icon/icon_41.svg') }}" alt=""></div>
 						<span>{{ __('contents.logout') }}</span>
@@ -326,23 +161,23 @@ $settings= \App\Models\Setting::first();
 						<h4 class="m0 d-none d-lg-block">@yield('title')</h4> --}}
 				<header class="dashboard-header">
   					<div class="d-flex align-items-center justify-content-between">
-							{{-- LEFT: page title --}}
-							<h4 class="m0 d-none d-lg-block">@yield('title')</h4>
+							<div class="adm-header-heading"><button class="adm-sidebar-toggle" type="button" aria-controls="admin-sidebar" aria-expanded="true" aria-label="{{ __('Collapse navigation') }}"><i class="fa-regular fa-bars" aria-hidden="true"></i></button><div><div class="adm-header-path"><a href="{{ route('admin.dashboard') }}">{{ __('Workspace') }}</a><span aria-hidden="true">/</span><span>{{ __('Administration') }}</span></div><h4 class="m0">@yield('title')</h4></div></div>
 							{{-- RIGHT: header actions --}}
-							<div class="d-flex align-items-center">
-						<button class="dash-mobile-nav-toggler d-block d-md-none me-auto">
+							<div class="d-flex align-items-center adm-header-actions">
+						<button class="dash-mobile-nav-toggler d-block d-md-none me-auto" type="button" aria-label="{{ __('Open navigation') }}" aria-controls="admin-sidebar" aria-expanded="false">
 							<span></span>
 						</button>
 						 {{-- <div class="search-form ms-auto">
 							<input id="route-search" type="text" placeholder="Search here..">
 							<button><img src="{{ asset('main/images/lazy.svg')}}" data-src="{{ asset('main/icon/icon_43.svg')}}" alt="" class="lazy-img m-auto"></button>
 						</div> --}}
-						<div class="px-5"></div>
+						<span class="adm-role-chip" title="{{ in_array($role->role, ['Local Administrator', 'Super Admin'], true) ? __($role->role) : $role->role }}"><i class="fa-regular fa-shield-check" aria-hidden="true"></i><span>{{ in_array($role->role, ['Local Administrator', 'Super Admin'], true) ? __($role->role) : $role->role }}</span></span>
+						<span class="adm-header-divider" aria-hidden="true"></span>
 						@php
 						  $unreadCount = auth('admin')->user()->unreadNotifications->count();
 						@endphp
 						<div class="profile-notification position-relative dropdown-center ms-3 ms-md-5 me-4">
-							<button class="noti-btn dropdown-toggle" type="button" id="notification-dropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+							<button class="noti-btn dropdown-toggle" type="button" aria-label="{{ __('Notifications') }}" id="notification-dropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
 								<img src="{{ asset('main/images/lazy.svg')}}" data-src="{{ asset('main/icon/icon_11.svg') }}" alt="" class="lazy-img">
 								@if($unreadCount > 0)
 								<div class="badge-pill"></div>
@@ -350,7 +185,7 @@ $settings= \App\Models\Setting::first();
 							</button>
 							<ul id="noti_panel" class="dropdown-menu" aria-labelledby="notification-dropdown">
 							    <li>
-							        <h4>Notifications</h4>
+							        <h4>{{ __('Notifications') }}</h4>
 
 							        <ul class="style-none notify-list">
 							            @forelse(auth('admin')->user()->notifications as $notification)
@@ -371,26 +206,16 @@ $settings= \App\Models\Setting::first();
 							                </li>
 							            @empty
 							                <li class="text-center p-3">
-							                    <em>No notifications found</em>
+							                    <em>{{ __('No notifications found') }}</em>
 							                </li>
 							            @endforelse
 							        </ul>
 							    </li>
 							</ul>
 						</div>
-						<div class="d-none d-md-block me-3">
-							<form method="POST" action="{{ route('switch.language') }}">
-								@csrf
-								<div class="short-filter d-flex align-items-center">
-									<select class="nice-select" name="locale" onchange="this.form.submit()">
-										<option value="en" <?= session('locale') === 'en' ? 'selected' : '' ?> >🇺🇸 English </option>
-										<option value="km" <?= session('locale') === 'km' ? 'selected' : '' ?> > 🇰🇭 ខ្មែរ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</option>
-									</select>
-								</div>
-							</form>
-						</div>
+						@include('shared.dashboard-language-toggle')
 						<div class="user-data position-relative">
-							<button class="user-avatar online position-relative rounded-circle dropdown-toggle" type="button" id="profile-dropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+							<button class="user-avatar online position-relative rounded-circle dropdown-toggle" type="button" aria-label="{{ __('Account menu') }}" id="profile-dropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
 								<img src="{{ asset('main/images/lazy.svg')}}" data-src=' {{ (!empty($admin->profile_picture))? asset("main/images/admin/$admin->profile_picture"): asset("main/images/admin/admin.png") }}' alt="" class="lazy-img" width="55" height="55">
 							</button>
 							<!-- /.user-avatar -->
@@ -407,9 +232,12 @@ $settings= \App\Models\Setting::first();
 						</div>
 						<!-- /.user-data -->
 					</div>
+                    </div>
 				</header>
 				<!-- End Header -->
+                <main id="admin-content" tabindex="-1">
 				@yield('content')
+                </main>
 			</div>
 		</div>
 		<!-- /.dashboard-body -->
@@ -417,8 +245,8 @@ $settings= \App\Models\Setting::first();
 
 
 
-		<button class="scroll-top">
-			<i class="bi bi-arrow-up-short"></i>
+		<button class="scroll-top" type="button" aria-label="{{ __('Back to top') }}" title="{{ __('Back to top') }}">
+			<i class="bi bi-arrow-up-short" aria-hidden="true"></i>
 		</button>
 
 
@@ -466,7 +294,7 @@ $settings= \App\Models\Setting::first();
 		<script type="text/javascript">
 			$(document).ready(function() {
 				$(document).keydown(function(event) {
-				    if (event.key === '/' || event.keyCode === 191) {
+				    if ($('#route-search').length && (event.key === '/' || event.keyCode === 191)) {
 				    		event.preventDefault();
 				        $('#route-search').focus();
 				    }
@@ -475,11 +303,12 @@ $settings= \App\Models\Setting::first();
 		</script>
 		<script type="text/javascript">
 			const suggestions = [
-				{ label: "Manage Amenities", url: "{{ route('admin.manage-aminities') }}" },
-				{ label: "Manage Plans", url: "{{ route('admin.manage-users') }}" },
-				{ label: "Manage Users", url: "{{ route('admin.manage-users') }}" },
+				{ label: @js(__('Manage Amenities')), url: "{{ route('admin.manage-aminities') }}" },
+				{ label: @js(__('Manage Plans')), url: "{{ route('admin.manage-users') }}" },
+				{ label: @js(__('Manage Users')), url: "{{ route('admin.manage-users') }}" },
 			];
 
+			if ($("#route-search").length) {
 			$("#route-search").autocomplete({
 				source: function (request, response) {
 				  // Filter suggestions based on user input
@@ -510,34 +339,15 @@ $settings= \App\Models\Setting::first();
 			  .appendTo(ul);
 			};
 
-		</script>
-		<div id="google_translate_element" style="display:none;"></div>
-		@if(session('locale') !== 'en')
-		<script type="text/javascript">
-		  function googleTranslateElementInit() {
-		    new google.translate.TranslateElement(
-		      { pageLanguage: "en", includedLanguages: "en,km" },
-		      "google_translate_element"
-		    );
-		  }
-
-		  function setLanguage(lang) {
-		    var select = document.querySelector(".goog-te-combo");
-		    if (select) {
-		      select.value = lang;
-		      select.dispatchEvent(new Event("change"));
-		    }
-		  }
-
-		  document.addEventListener("DOMContentLoaded", function () {
-		    var lang = "{{ session('locale') }}"; 
-		    setTimeout(() => setLanguage(lang), 1000);
-		  });
+            }
 		</script>
 
-		<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-		@endif
-
+		<script src="{{ asset('main/js/admin-ui.js') }}?v={{ filemtime(public_path('main/js/admin-ui.js')) }}" defer></script>
+        <script src="{{ asset('main/js/admin-permissions.js') }}?v={{ filemtime(public_path('main/js/admin-permissions.js')) }}" defer></script>
+        <script src="{{ asset('main/js/table-pagination.js') }}?v={{ filemtime(public_path('main/js/table-pagination.js')) }}" defer></script>
+        <script src="{{ asset('main/js/table-fit.js') }}?v={{ filemtime(public_path('main/js/table-fit.js')) }}" defer></script>
+        <script src="{{ asset('main/js/dashboard-panels.js') }}?v={{ filemtime(public_path('main/js/dashboard-panels.js')) }}" defer></script>
+		@include('shared.table-language')
 		@yield('script')
 	</div> <!-- /.main-page-wrapper -->
 </body>

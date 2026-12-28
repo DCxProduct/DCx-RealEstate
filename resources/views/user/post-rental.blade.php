@@ -102,7 +102,10 @@
 </style>
 @endsection
 @section('content')
-<h2 class="main-title d-block d-lg-none">{{ __('contents.newRental') }}</h2>
+<section class="dcx-form-panel">
+<div class="dcx-form-heading"><div class="dcx-form-heading-copy"><h1>@yield('title')</h1></div></div>
+<div class="dcx-form-content">
+
 <form method="post" enctype="multipart/form-data" action="{{ route('user.submit-rental') }}">
     @csrf
     
@@ -112,8 +115,8 @@
     </div>
 
     <div class="form-step active">
-        <div class="bg-white card-box border-20 p-3">
-            <h4 class="dash-title-three">Address & Location</h4>
+        <div class="bg-white card-box border-20 p-3 dcx-form-section">
+            <h4 class="dash-title-three">{{ __('Address & Location') }}</h4>
             <input type="hidden" name="latitude" id="latitude">
             <input type="hidden" name="longitude" id="longitude">
             <div class="row">
@@ -154,13 +157,13 @@
                     </div>
                 <div class="col-md-6 notranslate">
                     <div class="dash-input-wrapper mb-25">
-                        <label for="street">Street</label>
+                        <label for="street">{{ __('Street') }}</label>
                         <input type="text" name="street" value="{{ old('street') }}" id="street" placeholder="145/A, Ranchview">
                     </div>
                 </div>
                 <div class="col-md-6 notranslate">
                     <div class="dash-input-wrapper mb-25">
-                        <label for="home">Home</label>
+                        <label for="home">{{ __('Home') }}</label>
                         <input type="text" name="home" value="{{ old('home') }}" id="home" placeholder="145/A, Ranchview">
                     </div>
                 </div>
@@ -172,31 +175,31 @@
                 </div> --}}
                 <div class="col-12">
                     <div class="dash-input-wrapper mb-25">
-                        <label for="address">Address</label>
-                        <input type="text" name="address" value="{{ old('address') }}" id="address" placeholder="Address will auto-generate" readonly style="background-color: #f3f4f6; cursor: not-allowed;">
+                        <label for="address">{{ __('Address') }}</label>
+                        <input type="text" name="address" value="{{ old('address') }}" id="address" placeholder="{{ __('Address will auto-generate') }}" readonly style="background-color: #f3f4f6; cursor: not-allowed;">
                     </div>
                 </div>
             </div>
             <br>
-            <label class="d-none" id="map-label" >Drag and Drop the Marker to Select the Location:</label>
+            <label class="d-none" id="map-label" >{{ __('Drag and Drop the Marker to Select the Location:') }}</label>
             <div id="map"></div>
             <div class="grid">
-                <button type="button" class="btn-two btn-block w-100 next-step mt-3">Next</button>
+                <button type="button" class="btn-two btn-block w-100 next-step mt-3">{{ __('Next') }}</button>
             </div>
         </div>
     </div>
 
     <div class="form-step">
-        <div class="bg-white card-box border-20 mt-40">
+        <div class="bg-white card-box border-20 mt-40 dcx-form-section">
             <h4 class="dash-title-three">{{ __('contents.overview') }}</h4>
             <div class="row">
                 <div class="dash-input-wrapper mb-30">
                         <label for="title">{{ __('contents.propTitleEN') }}*</label>
-                        <input type="text" id="title" name="title" value="{{ old('title') }}"  placeholder="Your Property Name" data-error="{{ __('contents.propTitleEN') }}  is required" required>
+                        <input type="text" id="title" name="title" value="{{ old('title') }}"  placeholder="{{ __('Your Property Name') }}" data-error="{{ __('contents.propTitleEN') }}  is required" required>
                     </div>
                     <div class="dash-input-wrapper mb-30">
                         <label for="description">{{ __('contents.descEN') }}</label>
-                        <textarea id="description" name="description" class="size-lg" placeholder="Write about property..." data-error="{{ __('contents.descEN') }}  is required.">{{ old('description') }}</textarea>
+                        <textarea id="description" name="description" class="size-lg" placeholder="{{ __('Write about property...') }}" data-error="{{ __('contents.descEN') }}  is required.">{{ old('description') }}</textarea>
                     </div>
             </div>
             <div class="row align-items-end">
@@ -205,48 +208,48 @@
                 @if(empty($variations))
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
-                        <label for="price">Price*<span class="d-none" id="avrPrice"><br><small>{{ __('contents.avrPrice') }}</small></span></label>
-                        <input  name="price" id="price" type="number" min="0.01" step="0.01" placeholder="Your Price" value="{{ old('price') }}" required data-error="Price is required.">
+                        <label for="price">{{ __('Price*') }}<span class="d-none" id="avrPrice"><br><small>{{ __('contents.avrPrice') }}</small></span></label>
+                        <input  name="price" id="price" type="number" min="0.01" step="0.01" placeholder="{{ __('Your Price') }}" value="{{ old('price') }}" required data-error="Price is required.">
                     </div>
                     </div>
                 @endif
                 <div class="<?= (empty($variations))?'col-md-6':'col-md-12'; ?>">
                     <div class="dash-input-wrapper mb-30">
-                        <label for="contact">Contact No.*</label>
-                         <input type="tel" placeholder="Your Contact Number." id="contact" name="contact" style="width: 100% !important;" required="required" data-error="Contact No. is required" value="{{ old('contact') }}"  >
+                        <label for="contact">{{ __('Contact No.*') }}</label>
+                         <input type="tel" placeholder="{{ __('Your Contact Number.') }}" id="contact" name="contact" style="width: 100% !important;" required="required" data-error="Contact No. is required" value="{{ old('contact') }}"  >
                     </div>
                     </div>
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-two w-100 next-step mt-3">Next</button>
+                    <button type="button" class="btn btn-two w-100 next-step mt-3">{{ __('Next') }}</button>
                 </div>
             </div>
         </div>
     </div>
 
     <div class="form-step">
-        <div class="bg-white card-box border-20 mt-40">
-            <h4 class="dash-title-three">Photo*</h4>
+        <div class="bg-white card-box border-20 mt-40 dcx-form-section">
+            <h4 class="dash-title-three">{{ __('Photo*') }}</h4>
 
             <input type="hidden" name="cover_image" id="cover_image_input" value="">
             <input type="file" id="file-upload" name="gallery[]" multiple required data-error="At least 5 pictures are required." />
             
-            <small>Upload file .jpg, .png</small>
+            <small>{{ __('Upload file .jpg, .png') }}</small>
             
             <p id="file-error-msg" class="text-danger mt-2 fw-500" style="font-size: 0.9rem;">
-                * Please select at least 5 images to continue.
+                {{ __('* Please select at least 5 images to continue.') }}
             </p>
 
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" id="btn-next-photo" class="btn btn-two w-100 next-step mt-3" disabled>Next</button>
+                    <button type="button" id="btn-next-photo" class="btn btn-two w-100 next-step mt-3" disabled>{{ __('Next') }}</button>
                 </div>
             </div>
         </div>
@@ -266,7 +269,7 @@
                                 @if(in_array("ID", $variations))
                                 <div class="col-md-3">
                                     <div class="dash-input-wrapper mb-30">
-                                        <label>ID*</label>
+                                        <label>{{ __('ID*') }}</label>
                                         <input name="variations_id_%%INDEX%%" required>
                                     </div>
                                 </div>
@@ -274,7 +277,7 @@
                                 @if(in_array("Price", $variations))
                                 <div class="col-md-3">
                                     <div class="dash-input-wrapper mb-30">
-                                        <label>Price*</label>
+                                        <label>{{ __('Price*') }}</label>
                                         <input type="number" min="0" name="variations_price_%%INDEX%%" required>
                                     </div>
                                 </div>
@@ -282,7 +285,7 @@
                                 @if(in_array("Floor", $variations))
                                 <div class="col-md-3">
                                     <div class="dash-input-wrapper mb-30">
-                                        <label>Floor</label>
+                                        <label>{{ __('Floor') }}</label>
                                         <input type="number" min="0" name="variations_floor_%%INDEX%%">
                                     </div>
                                 </div>
@@ -290,7 +293,7 @@
                                 @if(in_array("Width", $variations))
                                 <div class="col-md-3">
                                     <div class="dash-input-wrapper mb-30">
-                                        <label>Width</label>
+                                        <label>{{ __('Width') }}</label>
                                         <input type="number" min="0" name="variations_width_%%INDEX%%">
                                     </div>
                                 </div>
@@ -298,7 +301,7 @@
                                 @if(in_array("Length", $variations))
                                 <div class="col-md-3">
                                     <div class="dash-input-wrapper mb-30">
-                                        <label>Length</label>
+                                        <label>{{ __('Length') }}</label>
                                         <input type="number" min="0" name="variations_length_%%INDEX%%">
                                     </div>
                                 </div>
@@ -306,7 +309,7 @@
                                 @if(in_array("Area", $variations))
                                 <div class="col-md-3">
                                     <div class="dash-input-wrapper mb-30">
-                                        <label>Area</label>
+                                        <label>{{ __('Area') }}</label>
                                         <input type="number" min="0" name="variations_area_%%INDEX%%">
                                     </div>
                                 </div>
@@ -314,7 +317,7 @@
                                 @if(in_array("Bedroom", $variations))
                                 <div class="col-md-3">
                                     <div class="dash-input-wrapper mb-30">
-                                        <label>Bedroom #</label>
+                                        <label>{{ __('Bedroom #') }}</label>
                                         <input type="number" min="0" name="variations_bedroom_%%INDEX%%">
                                     </div>
                                 </div>
@@ -322,7 +325,7 @@
                                 @if(in_array("Bathroom", $variations))
                                 <div class="col-md-3">
                                     <div class="dash-input-wrapper mb-30">
-                                        <label>Bathroom #</label>
+                                        <label>{{ __('Bathroom #') }}</label>
                                         <input type="number" min="0" name="variations_bathroom_%%INDEX%%">
                                     </div>
                                 </div>
@@ -330,7 +333,7 @@
                                 @if(in_array("Car Parking", $variations))
                                 <div class="col-md-3">
                                     <div class="dash-input-wrapper mb-30">
-                                        <label>Car Parking</label>
+                                        <label>{{ __('Car Parking') }}</label>
                                         <input type="number" min="0" name="variations_carParking_%%INDEX%%">
                                     </div>
                                 </div>
@@ -338,7 +341,7 @@
                                 @if(in_array("Motor Parking", $variations))
                                 <div class="col-md-3">
                                     <div class="dash-input-wrapper mb-30">
-                                        <label>Motor Parking</label>
+                                        <label>{{ __('Motor Parking') }}</label>
                                         <input type="number" min="0" name="variations_motorParking_%%INDEX%%">
                                     </div>
                                 </div>
@@ -346,8 +349,8 @@
                                 @if(in_array("Availability", $variations))
                                 <div class="col-md-3">
                                     <div class="dash-input-wrapper mb-30">
-                                        <label>Availability</label>
-                                            <input class="w-100" name="variations_Availability_%%INDEX%%" data-size="lg" value="active" type="checkbox" data-toggle="switchbutton" data-onlabel="<i class='fa-regular fa-check text-white'></i> Yes" data-offlabel="<i class='fa-regular fa-multiply text-danger'></i> No">
+                                        <label>{{ __('Availability') }}</label>
+                                            <input class="w-100" name="variations_Availability_%%INDEX%%" data-size="lg" value="active" type="checkbox" data-toggle="switchbutton" data-onlabel="<i class='fa-regular fa-check text-white'></i> {{ __('Yes') }}" data-offlabel="<i class='fa-regular fa-multiply text-danger'></i> {{ __('No') }}">
                                     </div>
                                 </div>
                                 @endif
@@ -358,7 +361,7 @@
             </div>
         </template>
 
-        <div class="bg-white card-box border-20 mt-40">
+        <div class="bg-white card-box border-20 mt-40 dcx-form-section">
             <h4 class="dash-title-three">{{ __('contents.variationHeading') }}</h4>
             <div class="price-div d-none" id="price-div">
                 <p>{{ __('contents.startingFrom') }}</p>
@@ -369,16 +372,16 @@
                 
             </div>
             <div class="d-grid mt-40">
-                <div class="btn btn-dark btn-lg" id="add-unit" ><i class="fa-regular fa-plus me-2"></i>Add Unit</div>
+                <div class="btn btn-dark btn-lg" id="add-unit" ><i class="fa-regular fa-plus me-2"></i>{{ __('Add Unit') }}</div>
             </div>
             <input type="hidden" name="variation_data" id="variation_data">
             
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-two w-100 next-step mt-3">Next</button>
+                    <button type="button" class="btn btn-two w-100 next-step mt-3">{{ __('Next') }}</button>
                 </div>
             </div>
         </div>
@@ -387,14 +390,14 @@
 
     @if(!empty($info))
     <div class="form-step">
-        <div class="bg-white card-box border-20 mt-40">
+        <div class="bg-white card-box border-20 mt-40 dcx-form-section">
             <h4 class="dash-title-three">{{ __('contents.Pinfo') }}</h4>
             <div class="row align-items-end">
                 @if(in_array("Container Truck Access",$info))
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
                         <label for="">{{ __('contents.containerAccess') }}</label>
-                        <input type="number"  min="0" name="info_container_access" value="{{ old('info_container_access') }}" placeholder="Enter the Number of Container">
+                        <input type="number"  min="0" name="info_container_access" value="{{ old('info_container_access') }}" placeholder="{{ __('Enter the Number of Container') }}">
                     </div>
                     </div>
                 @endif
@@ -402,7 +405,7 @@
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
                         <label for="">{{ __('contents.rooms') }}</label>
-                        <input type="number"  min="0" name="info_rooms" value="{{ old('info_rooms') }}" placeholder="Number of Rooms">
+                        <input type="number"  min="0" name="info_rooms" value="{{ old('info_rooms') }}" placeholder="{{ __('Number of Rooms') }}">
                     </div>
                     </div>
                 @endif
@@ -410,7 +413,7 @@
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
                         <label for="">{{ __('contents.storyNumber') }}</label>
-                        <input type="number"  min="0" name="info_story_number" value="{{ old('info_story_number') }}" placeholder="Enter the Number of Story">
+                        <input type="number"  min="0" name="info_story_number" value="{{ old('info_story_number') }}" placeholder="{{ __('Enter the Number of Story') }}">
                     </div>
                     </div>
                 @endif
@@ -418,7 +421,7 @@
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
                         <label for="">{{ __('contents.bedrooms') }}</label>
-                        <input type="number"  min="0" value="{{ old('info_bedrooms') }}" name="info_bedrooms" placeholder="Number of Bedrooms">
+                        <input type="number"  min="0" value="{{ old('info_bedrooms') }}" name="info_bedrooms" placeholder="{{ __('Number of Bedrooms') }}">
                     </div>
                     </div>
                 @endif
@@ -426,7 +429,7 @@
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
                         <label for="">{{ __('contents.bathrooms') }}</label>
-                        <input type="number" min="0" value="{{ old('info_bathrooms') }}" name="info_bathrooms" placeholder="Number of Bathrooms">
+                        <input type="number" min="0" value="{{ old('info_bathrooms') }}" name="info_bathrooms" placeholder="{{ __('Number of Bathrooms') }}">
                     </div>
                     </div>
                 @endif
@@ -434,7 +437,7 @@
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
                         <label for="">{{ __('contents.livingrooms') }}</label>
-                        <input type="number" min="0" value="{{ old('info_livingrooms') }}" name="info_livingrooms" placeholder="Number of Living rooms">
+                        <input type="number" min="0" value="{{ old('info_livingrooms') }}" name="info_livingrooms" placeholder="{{ __('Number of Living rooms') }}">
                     </div>
                     </div>
                 @endif
@@ -444,8 +447,8 @@
                         <label for="">{{ __('contents.kitchen') }}</label>
                         <select name="info_kitchen" class="nice-select">
                             <option value=" "> {{ __('contents.select') }}</option>
-                            <option>YES</option>
-                            <option>NO</option>
+                            <option>{{ __('YES') }}</option>
+                            <option>{{ __('NO') }}</option>
                         </select>
                     </div>
                     </div>
@@ -456,8 +459,8 @@
                         <label for="">{{ __('contents.balcony') }}</label>
                         <select name="info_balcony" class="nice-select">
                             <option value=" "> {{ __('contents.select') }}</option>
-                            <option>YES</option>
-                            <option>NO</option>
+                            <option>{{ __('YES') }}</option>
+                            <option>{{ __('NO') }}</option>
                         </select>
                     </div>
                     </div>
@@ -468,9 +471,9 @@
                         <label for="">{{ __('contents.furnished') }}</label>
                         <select name="info_furnished" class="nice-select">
                             <option value=" "> {{ __('contents.select') }}</option>
-                            <option>Fully Furnished</option>
-                            <option>Semi Furnished</option>
-                            <option>Unfurnished</option>
+                            <option>{{ __('Fully Furnished') }}</option>
+                            <option>{{ __('Semi Furnished') }}</option>
+                            <option>{{ __('Unfurnished') }}</option>
                         </select>
                     </div>
                     </div>
@@ -479,7 +482,7 @@
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
                         <label for="">{{ __('contents.carParking') }}</label>
-                        <input type="number" min="0" value="{{ old('info_car_parking') }}" name="info_car_parking" placeholder="Number of Cars">
+                        <input type="number" min="0" value="{{ old('info_car_parking') }}" name="info_car_parking" placeholder="{{ __('Number of Cars') }}">
                     </div>
                     </div>
                 @endif
@@ -487,7 +490,7 @@
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
                         <label for="">{{ __('contents.motorParking') }}</label>
-                        <input type="number" min="0" value="{{ old('info_motor_parking') }}" name="info_motor_parking" placeholder="Number of Motors">
+                        <input type="number" min="0" value="{{ old('info_motor_parking') }}" name="info_motor_parking" placeholder="{{ __('Number of Motors') }}">
                     </div>
                     </div>
                 @endif
@@ -499,7 +502,7 @@
                             id="building_width" 
                             value="{{ old('info_building_width') }}" 
                             name="info_building_width" 
-                            placeholder="Building Width in Meters">
+                            placeholder="{{ __('Building Width in Meters') }}">
                     </div>
                 </div>
                 @endif
@@ -512,7 +515,7 @@
                             id="building_length" 
                             value="{{ old('info_building_length') }}" 
                             name="info_building_length" 
-                            placeholder="Building Length in Meters">
+                            placeholder="{{ __('Building Length in Meters') }}">
                     </div>
                 </div>
                 @endif
@@ -525,7 +528,7 @@
                             id="building_area" 
                             value="{{ old('info_building_area') }}" 
                             name="info_building_area" 
-                            placeholder="Building Total Area in Meters">
+                            placeholder="{{ __('Building Total Area in Meters') }}">
                     </div>
                 </div>
                 @endif
@@ -537,7 +540,7 @@
                             id="land_width" 
                             value="{{ old('info_land_width') }}" 
                             name="info_land_width" 
-                            placeholder="Land Width in Meters">
+                            placeholder="{{ __('Land Width in Meters') }}">
                     </div>
                 </div>
                 @endif
@@ -550,7 +553,7 @@
                             id="land_length" 
                             value="{{ old('info_land_length') }}" 
                             name="info_land_length" 
-                            placeholder="Land Length in Meters">
+                            placeholder="{{ __('Land Length in Meters') }}">
                     </div>
                 </div>
                 @endif
@@ -563,7 +566,7 @@
                             id="land_area" 
                             value="{{ old('info_land_area') }}" 
                             name="info_land_area" 
-                            placeholder="Total Land Area in Meters">
+                            placeholder="{{ __('Total Land Area in Meters') }}">
                     </div>
                 </div>
                 @endif
@@ -573,11 +576,11 @@
                         <label for="">{{ __('contents.landZone') }}</label>
                         <select name="info_land_zone" class="nice-select">
                             <option value=" "> {{ __('contents.select') }}</option>
-                            <option>Residential</option>
-                            <option>Commercial</option>
-                            <option>Agriculture</option>
-                            <option>Development</option>
-                            <option>Industrial</option>
+                            <option>{{ __('Residential') }}</option>
+                            <option>{{ __('Commercial') }}</option>
+                            <option>{{ __('Agriculture') }}</option>
+                            <option>{{ __('Development') }}</option>
+                            <option>{{ __('Industrial') }}</option>
                         </select>
                     </div>
                     </div>
@@ -588,8 +591,8 @@
                         <label for="">{{ __('contents.accessRoad') }}</label>
                         <select name="info_access_road" class="nice-select">
                             <option value=" "> {{ __('contents.select') }}</option>
-                            <option>YES</option>
-                            <option>NO</option>
+                            <option>{{ __('YES') }}</option>
+                            <option>{{ __('NO') }}</option>
                         </select>
                     </div>
                     </div>
@@ -598,7 +601,7 @@
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
                         <label for="">{{ __('contents.spaceWidth') }}</label>
-                        <input type="number" min="0" value="{{ old('info_space_width') }}" name="info_space_width" placeholder="Space Width in Meters">
+                        <input type="number" min="0" value="{{ old('info_space_width') }}" name="info_space_width" placeholder="{{ __('Space Width in Meters') }}">
                     </div>
                     </div>
                 @endif
@@ -606,7 +609,7 @@
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
                         <label for="">{{ __('contents.spaceLength') }}</label>
-                        <input type="number" min="0" value="{{ old('info_space_length') }}" name="info_space_length" placeholder="Space Length in Meters">
+                        <input type="number" min="0" value="{{ old('info_space_length') }}" name="info_space_length" placeholder="{{ __('Space Length in Meters') }}">
                     </div>
                     </div>
                 @endif
@@ -614,7 +617,7 @@
                 <div class="col-md-6">
                     <div class="dash-input-wrapper mb-30">
                         <label for="">{{ __('contents.spaceArea') }}</label>
-                        <input type="number" min="0" value="{{ old('info_space_area') }}" name="info_space_area" placeholder="Space Area in SQM">
+                        <input type="number" min="0" value="{{ old('info_space_area') }}" name="info_space_area" placeholder="{{ __('Space Area in SQM') }}">
                     </div>
                     </div>
                 @endif
@@ -622,10 +625,10 @@
             
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-two w-100 next-step mt-3">Next</button>
+                    <button type="button" class="btn btn-two w-100 next-step mt-3">{{ __('Next') }}</button>
                 </div>
             </div>
         </div>
@@ -634,8 +637,8 @@
 
     @if(count($aminites) > 0 && $type->allow_amenities == 'yes' )
     <div class="form-step">
-        <div class="bg-white card-box border-20 mt-40">
-            <h4 class="dash-title-three m0 pb-5">Select Amenities</h4>
+        <div class="bg-white card-box border-20 mt-40 dcx-form-section">
+            <h4 class="dash-title-three m0 pb-5">{{ __('Select Amenities') }}</h4>
             <ul class="style-none d-flex flex-wrap filter-input">
                 @foreach($aminites as $aminity)
                 <li>
@@ -647,10 +650,10 @@
             
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-two w-100 next-step mt-3">Next</button>
+                    <button type="button" class="btn btn-two w-100 next-step mt-3">{{ __('Next') }}</button>
                 </div>
             </div>
         </div>
@@ -659,7 +662,7 @@
 
     @if(!empty($utilities))
     <div class="form-step">
-        <div class="bg-white card-box border-20 mt-40">
+        <div class="bg-white card-box border-20 mt-40 dcx-form-section">
             <h4 class="dash-title-three">{{ __('contents.PU') }}</h4>
             <div class="row align-items-end">
                 @if(in_array("Electricity (phase / Amperes)",$utilities))
@@ -670,8 +673,8 @@
                                 <label for="">{{ __('contents.Phase') }}</label>
                                 <select name="utilities_phase" class="nice-select">
                                     <option value=" "> {{ __('contents.select') }}</option>
-                                    <option>1 Ph</option>
-                                    <option>3 Ph</option>
+                                    <option>{{ __('1 Ph') }}</option>
+                                    <option>{{ __('3 Ph') }}</option>
                                 </select>
                             </div>
                             </div>
@@ -878,10 +881,10 @@
             
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-two w-100 next-step mt-3">Next</button>
+                    <button type="button" class="btn btn-two w-100 next-step mt-3">{{ __('Next') }}</button>
                 </div>
             </div>
         </div>
@@ -890,7 +893,7 @@
 
     
     <div class="form-step">
-        <div class="bg-white card-box border-20 mt-40">
+        <div class="bg-white card-box border-20 mt-40 dcx-form-section">
             <h4 class="dash-title-three">{{ __('contents.otherTerms') }}</h4>
             <div class="row align-items-end">
                 
@@ -917,7 +920,7 @@
                     <div class="dash-input-wrapper mb-30">
                         <label for="">{{ __('contents.minimumRentalContract') }}</label>
                         <select name="others_contract_type" class="nice-select">
-                            <option value=" "> Select Contract Period</option>
+                            <option value=" "> {{ __('Select Contract Period') }}</option>
                             @foreach($contract_types as $cType)
                             <option value="{{ $cType->id }}" {{ old('others_contract_type') == $cType->id ? 'selected' : '' }}>
                                 {{ $cType->{'title_' . app()->getLocale()} }}
@@ -932,16 +935,19 @@
             
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="submit" class="btn btn-two w-100 mt-3">Submit</button>
+                    <button type="submit" class="btn btn-two w-100 mt-3">{{ __('Submit') }}</button>
                 </div>
             </div>
         </div>
     </div>
 
 </form>
+
+</div>
+</section>
 @endsection
 @section('script')
 <script>
@@ -1057,8 +1063,8 @@
                 toastr.error("Please fill in all required fields in each unit.");
                 Swal.fire({
                     icon: 'error',
-                    title: 'Validation Error',
-                    text: 'Please fill in all required fields in each unit.',
+                    title: @js(__('Validation Error')),
+                    text: @js(__('Please fill in all required fields in each unit.')),
                 });
                 return false;
             }
@@ -1100,6 +1106,7 @@
                 url: `{{ route('getDistricts', [':provinceCode']) }}`.replace(':provinceCode', provinceCode),
                 type: "GET",
                 success: function (res) {
+                    if (String($('#province').val() || '') !== String(provinceCode)) return;
                     $.each(res, function (key, item) {
                          $('#district').append('<option value="' + item.code + '"><span class="notranslate">' + item.name + '</span></option>');
                     });
@@ -1122,6 +1129,7 @@
                 url: `{{ route('getCommunes', [':districtCode']) }}`.replace(':districtCode', districtCode),
                 type: "GET",
                 success: function (res) {
+                    if (String($('#district').val() || '') !== String(districtCode)) return;
                     $.each(res, function (key, item) {
                         $('#commune').append('<option value="' + item.code + '"><span class="notranslate">' + item.name + '</span></option>');
                     });
@@ -1161,6 +1169,7 @@
                 type: "GET",
                 dataType: "json",
                 success: function (res) {
+                    if (String($('#commune').val() || '') !== String(communeCode)) return;
                     if (res && res.length > 0) {
                         $.each(res, function (key, item) {
                             // Helper to get name
@@ -1198,16 +1207,7 @@
 
         if (lat && lng) {
             // Update Map directly using coordinates
-            const newLatLng = new google.maps.LatLng(lat, lng);
-            marker.setPosition(newLatLng);
-            map.setCenter(newLatLng);
-            map.setZoom(16); // Zoom in closer for Village
-            
-            // Fill hidden inputs
-            $('#latitude').val(lat);
-            $('#longitude').val(lng);
-            $('#map').show();
-            google.maps.event.trigger(map, 'resize');
+            setRentalLocation(lat, lng);
         } 
         else {
             // 2. Fallback: Geocode using the full string (e.g. "Phum 4, Toul Tom Pung 1...")
@@ -1309,95 +1309,7 @@
         $('#submit-btn').removeClass('disabled').removeAttr('disabled');
     });
 </script>
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= $settings->map_api_key; ?>&callback=initMap" async defer></script>
-<script>
-    let map, marker, geocoder;
-
-    function initMap() {
-        geocoder = new google.maps.Geocoder();
-
-        map = new google.maps.Map(document.getElementById('map'), {
-            zoom: 16,
-            center: { lat: 12.533911, lng: 103.453864 }, // Default center
-        });
-
-        marker = new google.maps.Marker({
-            position: map.getCenter(),
-            map: map,
-            draggable: true
-        });
-
-        google.maps.event.addListener(marker, 'dragend', function () {
-            const pos = marker.getPosition();
-            const lat = pos.lat();
-            const lng = pos.lng();
-
-            $('#latitude').val(lat);
-            $('#longitude').val(lng);
-
-            reverseGeocodeToAddress(lat, lng);
-        });
-    }
-
-    function reverseGeocodeToAddress(lat, lng) {
-        if (!geocoder) geocoder = new google.maps.Geocoder();
-
-        geocoder.geocode(
-            { location: { lat: parseFloat(lat), lng: parseFloat(lng) } },
-            function (results, status) {
-                if (status !== 'OK' || !results || !results.length) return;
-
-                const comps = results[0].address_components || [];
-                const country = comps.find(c => c.types.includes('country'));
-                if (!country || country.short_name !== 'KH') {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Invalid Location',
-                        text: 'Please select an address from Cambodia.'
-                    });
-                    return;
-                }
-                $('#address').val(results[0].formatted_address);
-            }
-        );
-    }
-
-    function geocodeIfCambodia(address) {
-        if (!geocoder) geocoder = new google.maps.Geocoder();
-
-        geocoder.geocode({ address }, function (results, status) {
-            if (status === 'OK') {
-                const location = results[0].geometry.location;
-                const country = results[0].address_components.find(component =>
-                    component.types.includes('country')
-                );
-                if (!country || country.short_name !== 'KH') {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Invalid Location',
-                        text: 'Please select an address from Cambodia.'
-                    });
-                    return;
-                }
-                map.setZoom(18);
-                map.setCenter(location);
-                marker.setPosition(location);
-
-                $('#latitude').val(location.lat());
-                $('#longitude').val(location.lng());
-                $('#map').show();
-                $('#address').val(results[0].formatted_address);
-
-            } else {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Geocoding Error',
-                    text: 'Geocoding failed: ' + status
-                });
-            }
-        });
-    }
-</script>
+@include('shared.rental-location-scripts')
 <script>
     $(document).ready(function() {
         // Select the input elements

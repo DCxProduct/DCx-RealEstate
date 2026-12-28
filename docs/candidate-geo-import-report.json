@@ -1,0 +1,46 @@
+{
+  "applied": true,
+  "source_records": 16435,
+  "skipped_inactive_or_parent": 7,
+  "levels": {
+    "provinces": {
+      "before": 25,
+      "inserted": 0,
+      "updated_names": 25,
+      "unchanged": 0,
+      "legacy_retained": 0,
+      "after": 25
+    },
+    "districts": {
+      "before": 203,
+      "inserted": 8,
+      "updated_names": 202,
+      "unchanged": 0,
+      "legacy_retained": 1,
+      "after": 211
+    },
+    "communes": {
+      "before": 1646,
+      "inserted": 60,
+      "updated_names": 1594,
+      "unchanged": 0,
+      "legacy_retained": 52,
+      "after": 1706
+    },
+    "villages": {
+      "before": 14370,
+      "inserted": 815,
+      "updated_names": 13724,
+      "unchanged": 0,
+      "legacy_retained": 646,
+      "after": 15185
+    }
+  },
+  "source": "UHS-AMS-Candidate geo_locations (read-only database export)",
+  "sha256": "2bbf51c2fd2ad4acb41df0925b3ae90503be5105798c130372b7eb0fbee1909f",
+  "verification": {
+    "schema_unchanged": true,
+    "non_geographic_data_unchanged": true,
+    "repeat_import_changes": 0
+  }
+}

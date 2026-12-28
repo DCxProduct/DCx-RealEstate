@@ -5,6 +5,8 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ValuationMapController;
+use App\Http\Controllers\ValuationAdminController;
 
 
 /*
@@ -12,22 +14,23 @@ use App\Http\Controllers\AdminController;
 | Main Routes                                                               |
 |---------------------------------------------------------------------------|
 */
-/*Route::post('/switch-language', function (Illuminate\Http\Request $request) {
-    $locale = $request->input('locale', 'en');
-    Session::put('locale', $locale);
-    return redirect()->back();
-})->name('switch.language');*/
 Route::post('/switch-language', function (Illuminate\Http\Request $request) {
-    $locale = $request->input('locale', 'en');
-    Session::put('locale', $locale);
+    $input = $request->validate(['locale' => ['required', 'string', Illuminate\Validation\Rule::in(['en', 'km'])]]);
+    $request->session()->put('locale', $input['locale']);
     return redirect()->back();
 })->name('switch.language');
 Route::get('/', [HomeController::class,'index'] )->name('main.home');
+Route::get('/land-price-map', [ValuationMapController::class, 'index'])->name('main.valuation-map');
+Route::get('/land-price-map/data', [ValuationMapController::class, 'data'])->name('main.valuation-map.data');
+Route::get('/land-price-map/parcels', [ValuationMapController::class, 'parcels'])->name('main.valuation-map.parcels');
+Route::get('/land-price-map/rentals', [ValuationMapController::class, 'rentals'])->name('main.valuation-map.rentals');
+Route::get('/land-price-map/rentals/search', [ValuationMapController::class, 'searchRentals'])->name('main.valuation-map.rentals.search');
+Route::get('/rental-location/area', [\App\Http\Controllers\RentalLocationController::class, 'area'])->name('main.rental-location.area');
 Route::get('/test', [HomeController::class,'test'] )->name('main.test');
 Route::get('/cron', [HomeController::class,'cronJobSubscription'] )->name('main.cron');
 Route::get('/user-stats', [HomeController::class,'userStats'] )->name('main.user-stats');
-Route::get('/revenue-chart', [HomeController::class,'revenueChart'] )->name('main.revenue-chart');
-// Route::get('/about', [HomeController::class,'about'] )->name('main.about');
+Route::get('/revenue-chart', [HomeController::class,'revenueChart'] )->name('main.revenue-chart')->middleware(['admin', 'admin.permission:Manage Subscriptions']);
+Route::get('/about', [HomeController::class,'about'] )->name('main.about');
 // Route::get('/google-redirect', function () {
 //     return abort(404);
 // })->name('google.redirect');
@@ -54,11 +57,8 @@ Route::get('/property/{property:slug}', [HomeController::class, 'ViewProperty'])
 Route::get('/rental/{rental:slug}', [HomeController::class, 'ViewRental'])->name('main.view-rental');
 Route::get('/switch-view/{view?}/{map?}', [HomeController::class, 'switchView'])->name('main.switch-view');
 
-Route::get('/pages/{page:slug}', [HomeController::class, 'ViewPage'])->name('main.view-page');
+Route::get('/pages/{slug}', [HomeController::class, 'staticPageRedirect'])->name('main.view-page');
 
-Route::get('/wishlist/{propertyId}/{type?}/add', [HomeController::class, 'addToWishlist'])->name('main.add-wishlist');
-Route::get('/wishlist/{propertyId}/{type?}/remove', [HomeController::class, 'removeFromWishlist'])->name('main.remove-wishlist');
-Route::get('/wishlist', [HomeController::class, 'getWishlist'])->name('main.wishlist');
 
 Route::get('/get-districts/{code}', [HomeController::class, 'getDistricts'])->name('getDistricts');
 Route::get('/get-communes/{code}', [HomeController::class, 'getCommunes'])->name('getCommunes');
@@ -74,7 +74,16 @@ Route::get('/get-average-price', [HomeController::class, 'getAveragePrice']);
 |---------------------------------------------------------------------------|
 */
 Route::group(['prefix' => 'user' ,'middleware' => ['auth', 'user']], function () {
+    Route::get('/valuations', [\App\Http\Controllers\UserValuationController::class, 'index'])->name('user.valuations.index');
+    Route::get('/valuations/create', [\App\Http\Controllers\UserValuationController::class, 'create'])->name('user.valuations.create');
+    Route::post('/valuations', [\App\Http\Controllers\UserValuationController::class, 'store'])->name('user.valuations.store');
+    Route::get('/valuations/{id}/edit', [\App\Http\Controllers\UserValuationController::class, 'edit'])->whereNumber('id')->name('user.valuations.edit');
+    Route::put('/valuations/{id}', [\App\Http\Controllers\UserValuationController::class, 'update'])->whereNumber('id')->name('user.valuations.update');
     Route::get('/dashboard',[UserController::class, 'dashboard'])->name('user.dashboard');
+    Route::get('/wishlist', [\App\Http\Controllers\WishlistController::class, 'index'])->name('user.wishlist');
+    Route::post('/wishlist/{propertyId}/{type}', [\App\Http\Controllers\WishlistController::class, 'store'])->whereNumber('propertyId')->whereIn('type', ['property', 'rental'])->name('user.wishlist.store');
+    Route::delete('/wishlist/{id}', [\App\Http\Controllers\WishlistController::class, 'destroy'])->whereNumber('id')->name('user.wishlist.destroy');
+
 
     Route::get('/membership',[UserController::class, 'membership'])->name('user.membership');
     Route::get('/my-subscriptions',[UserController::class, 'mySubscriptions'])->name('user.my-subscriptions');
@@ -104,9 +113,7 @@ Route::group(['prefix' => 'user' ,'middleware' => ['auth', 'user']], function ()
 
     Route::get('/view-appointments',[UserController::class, 'viewAppointments'])->name('user.view-appointments');
 
-    Route::get('/view-downloads',[UserController::class, 'viewDownloads'])->name('user.view-downloads');
 
-    Route::get('/view-affiliates',[UserController::class, 'viewAffiliates'])->name('user.view-affiliates');
 
     Route::get('/edit-profile',[UserController::class, 'editProfile'])->name('user.edit-profile');
     Route::post('/update-profile',[UserController::class, 'updateProfile'])->name('user.update-profile');
@@ -129,6 +136,7 @@ Route::group(['prefix' => 'user' ,'middleware' => ['auth', 'user']], function ()
 |---------------------------------------------------------------------------|
 */
 Route::group(['prefix' => 'admin' ,'middleware' => ['admin']], function () {
+    Route::get('/geo-locations', [\App\Http\Controllers\GeoLocationController::class, 'index'])->name('admin.geo-locations');
     Route::get('/notifications/{id}', [AdminController::class, 'viewNotifications'])
      ->name('admin.notification');
 
@@ -136,19 +144,49 @@ Route::group(['prefix' => 'admin' ,'middleware' => ['admin']], function () {
     Route::get('/edit-profile',[AdminController::class, 'editProfile'])->name('admin.edit-profile');
     Route::post('/update-profile',[AdminController::class, 'updateProfile'])->name('admin.update-profile');
     Route::get('/delete-profile-pic',[AdminController::class, 'deleteProfilePicture'])->name('admin.delete-profile-pic');
-    
-    Route::middleware(['admin.permission:Manage Pages'])->group(function () {
-        Route::get('/manage-pages',[AdminController::class, 'managePages'])->name('admin.manage-pages');
-        Route::get('/edit-page/{page:slug}',[AdminController::class, 'editPage'])->name('admin.edit-page');
-        Route::get('/edit-content/{lang}/{id}',[AdminController::class, 'editContent'])->name('admin.edit-content');
-        Route::post('/update-content', [AdminController::class,'updateContent'] )->name('admin.update-content');
-        Route::post('/update-page',[AdminController::class, 'updatePage'])->name('admin.update-page');
-        Route::get('/delete-page/{id}',[AdminController::class, 'deletePage'])->name('admin.delete-page');
-        Route::get('/activate-page/{id}',[AdminController::class, 'activatePage'])->name('admin.activate-page');
-        Route::get('/deactivate-page/{id}',[AdminController::class, 'deactivatePage'])->name('admin.deactivate-page');
-        Route::get('/add-page', [AdminController::class,'postPage'] )->name('admin.add-page');
-        Route::post('/submit-page', [AdminController::class,'submitPage'] )->name('admin.submit-page');
+
+    foreach (['valuations' => 'records', 'valuation-boundaries' => 'boundaries'] as $prefix => $kind) {
+        Route::middleware('admin.permission:'.($kind === 'records' ? 'Manage Valuations' : 'Manage Valuation Boundaries'))->group(function () use ($prefix, $kind) {
+            $base = '/valuations/'.$kind;
+            foreach ([
+                ['get', $base, 'index', 'index'],
+                ['get', $base.'/create', 'create', 'create'],
+                ['post', $base, 'store', 'store'],
+                ['get', $base.'/{id}', 'show', 'show'],
+                ['get', $base.'/{id}/edit', 'edit', 'edit'],
+                ['put', $base.'/{id}', 'update', 'update'],
+            ] as [$verb, $uri, $method, $name]) {
+                Route::$verb($uri, [ValuationAdminController::class, $method])->whereNumber('id')
+                    ->defaults('kind', $kind)->name('admin.'.$prefix.'.'.$name);
+            }
+            foreach (['submit' => 'post', 'archive' => 'delete', 'restore' => 'post'] as $action => $verb) {
+                Route::$verb($base.'/{id}/'.$action, [ValuationAdminController::class, 'action'])->whereNumber('id')
+                    ->defaults('kind', $kind)->defaults('operation', $action)->name('admin.'.$prefix.'.'.$action);
+            }
+        });
+    }
+    Route::middleware('admin.permission:Manage Valuation Imports')->group(function () {
+        Route::get('/valuation-imports', [ValuationAdminController::class, 'imports'])->name('admin.valuation-imports.index');
+        Route::get('/valuation-imports/create', [ValuationAdminController::class, 'createImport'])->name('admin.valuation-imports.create');
+        Route::get('/valuation-imports/template', [ValuationAdminController::class, 'template'])->name('admin.valuation-imports.template');
+        Route::post('/valuation-imports', [ValuationAdminController::class, 'stageImport'])->name('admin.valuation-imports.stage');
+        Route::get('/valuation-imports/{id}', [ValuationAdminController::class, 'showImport'])->whereNumber('id')->name('admin.valuation-imports.show');
+        Route::post('/valuation-imports/{id}/commit', [ValuationAdminController::class, 'commitImport'])->whereNumber('id')->name('admin.valuation-imports.commit');
+        Route::post('/valuation-imports/{id}/submit', [ValuationAdminController::class, 'batch'])->whereNumber('id')
+            ->defaults('operation', 'submit')->name('admin.valuation-imports.submit');
     });
+    foreach (['review' => 'Manage Valuation Reviews', 'publication' => 'Publish Valuations'] as $queue => $permission) {
+        Route::middleware('admin.permission:'.$permission)->group(function () use ($queue) {
+            Route::get('/valuation-'.$queue, [ValuationAdminController::class, 'queue'])->defaults('queue', $queue)->name('admin.valuation-'.$queue.'.index');
+            Route::post('/valuation-'.$queue.'/batches/{id}', [ValuationAdminController::class, 'batch'])->whereNumber('id')
+                ->defaults('operation', $queue === 'review' ? 'review' : 'publish')->name('admin.valuation-'.$queue.'.batch');
+            foreach ($queue === 'review' ? ['review', 'reject'] : ['publish', 'unpublish'] as $action) {
+                Route::post('/valuation-'.$queue.'/{id}/{kind}/'.$action, [ValuationAdminController::class, 'action'])
+                    ->whereIn('kind', ['records', 'boundaries'])->whereNumber('id')->defaults('operation', $action)
+                    ->name('admin.valuation-'.$queue.'.'.$action);
+            }
+        });
+    }
 
     Route::middleware(['admin.permission:Manage Users'])->group(function () {
         Route::get('/manage-users',[AdminController::class, 'manageUsers'])->name('admin.manage-users');
@@ -159,6 +197,7 @@ Route::group(['prefix' => 'admin' ,'middleware' => ['admin']], function () {
 
     Route::middleware(['admin.permission:Manage Admins'])->group(function () {
         Route::get('/manage-admins',[AdminController::class, 'manageAdmins'])->name('admin.manage-admins');
+        Route::get('/create-admin', [AdminController::class, 'manageAdmins'])->name('admin.create-admin');
         Route::get('/ban-admin/{id}',[AdminController::class, 'banAdmin'])->name('admin.ban-admin');
         Route::get('/unban-admin/{id}',[AdminController::class, 'unbanAdmin'])->name('admin.unban-admin');
         Route::post('/change-admin-password',[AdminController::class, 'changeAdminPassword'])->name('admin.change-admin-password');
@@ -174,24 +213,9 @@ Route::group(['prefix' => 'admin' ,'middleware' => ['admin']], function () {
         Route::get('/fail-subscription/{id}',[AdminController::class, 'failSubscription'])->name('admin.fail-subscription');
     });
 
-    Route::middleware(['admin.permission:Manage Downloads'])->group(function () {
-        Route::get('/manage-downloads',[AdminController::class, 'manageDownloads'])->name('admin.manage-downloads');
-        Route::post('/add-download',[AdminController::class, 'addDownload'])->name('admin.add-download');
-        Route::get('/edit-download/{id}',[AdminController::class, 'editDownload'])->name('admin.edit-download');
-        Route::post('/update-download',[AdminController::class, 'updateDownload'])->name('admin.update-download');
-        Route::get('/delete-download/{id}',[AdminController::class, 'deleteDownload'])->name('admin.delete-download');
-    });
-
-    Route::middleware(['admin.permission:Manage Affiliates'])->group(function () {
-        Route::get('/affiliate-services',[AdminController::class, 'manageAffiliate'])->name('admin.affiliate-services');
-        Route::post('/add-affiliate-service',[AdminController::class, 'addAffiliate'])->name('admin.add-affiliate-service');
-        Route::get('/edit-affiliate-service/{id}',[AdminController::class, 'editAffiliate'])->name('admin.edit-affiliate-service');
-        Route::post('/update-affiliate-service',[AdminController::class, 'updateAffiliate'])->name('admin.update-affiliate-service');
-        Route::get('/delete-affiliate-service/{id}',[AdminController::class, 'deleteAffiliate'])->name('admin.delete-affiliate-service');
-    });
-
     Route::middleware(['admin.permission:Manage Aminities'])->group(function () {
         Route::get('/manage-aminities',[AdminController::class, 'manageAminities'])->name('admin.manage-aminities');
+        Route::get('/create-aminity', [AdminController::class, 'manageAminities'])->name('admin.create-aminity');
         Route::post('/add-aminity',[AdminController::class, 'addAminity'])->name('admin.add-aminity');
         Route::get('/edit-aminities/{id}',[AdminController::class, 'editAminities'])->name('admin.edit-aminity');
         Route::post('/update-aminity',[AdminController::class, 'updateAminity'])->name('admin.update-aminity');
@@ -200,6 +224,7 @@ Route::group(['prefix' => 'admin' ,'middleware' => ['admin']], function () {
 
     Route::middleware(['admin.permission:Manage Property Types'])->group(function () {
         Route::get('/manage-property-type',[AdminController::class, 'managePropertyType'])->name('admin.manage-property-type');
+        Route::get('/create-property-type', [AdminController::class, 'managePropertyType'])->name('admin.create-property-type');
         Route::post('/add-property-type',[AdminController::class, 'addPropertyType'])->name('admin.add-property-type');
         Route::get('/edit-property-type/{id}',[AdminController::class, 'editPropertyType'])->name('admin.edit-property-type');
         Route::post('/update-property-type',[AdminController::class, 'updatePropertyType'])->name('admin.update-property-type');
@@ -208,50 +233,33 @@ Route::group(['prefix' => 'admin' ,'middleware' => ['admin']], function () {
 
     Route::middleware(['admin.permission:Manage Testimonials'])->group(function () {
         Route::get('/manage-testimonials',[AdminController::class, 'manageTestimonials'])->name('admin.manage-testimonials');
+        Route::get('/create-testimonial', [AdminController::class, 'manageTestimonials'])->name('admin.create-testimonial');
         Route::post('/add-testimonial',[AdminController::class, 'addTestimonial'])->name('admin.add-testimonial');
         Route::get('/edit-testimonial/{id}',[AdminController::class, 'editTestimonial'])->name('admin.edit-testimonial');
         Route::post('/update-testimonial',[AdminController::class, 'updateTestimonial'])->name('admin.update-testimonial');
         Route::get('/delete-testimonial/{id}',[AdminController::class, 'deleteTestimonial'])->name('admin.delete-testimonial');
     });
 
-    Route::middleware(['admin.permission:Manage Provinces'])->group(function () {
-        Route::get('/manage-province',[AdminController::class, 'manageProvince'])->name('admin.manage-province');
-        Route::get('/edit-province/{id}',[AdminController::class, 'editProvince'])->name('admin.edit-province');
-        Route::post('/update-province',[AdminController::class, 'updateProvince'])->name('admin.update-province');
-
-        Route::get('/manage-districts',[AdminController::class, 'manageDistricts'])->name('admin.manage-districts');
-        Route::get('/districts-template',[AdminController::class, 'districtsTemplate'])->name('admin.districts-template');
-        Route::post('/districts-template',[AdminController::class, 'postDistrictsTemplate'])->name('admin.post-districts-template');
-
-        Route::get('/manage-communes',[AdminController::class, 'manageCommunes'])->name('admin.manage-communes');
-        Route::get('/communes-template',[AdminController::class, 'communesTemplate'])->name('admin.communes-template');
-        Route::post('/communes-template',[AdminController::class, 'postCommunesTemplate'])->name('admin.post-communes-template');
-
-        Route::get('/manage-villages',[AdminController::class, 'manageVillages'])->name('admin.manage-villages');
-        Route::get('/villages-template',[AdminController::class, 'villagesTemplate'])->name('admin.villages-template');
-        Route::post('/villages-template',[AdminController::class, 'postVillagesTemplate'])->name('admin.post-villages-template');
-    });
-
-    Route::middleware(['admin.permission:Manage Districts'])->group(function () {
-        Route::get('/manage-districts',[AdminController::class, 'manageDistricts'])->name('admin.manage-districts');
-        Route::get('/districts-template',[AdminController::class, 'districtsTemplate'])->name('admin.districts-template');
-        Route::post('/districts-template',[AdminController::class, 'postDistrictsTemplate'])->name('admin.post-districts-template');
-    });
-
-    Route::middleware(['admin.permission:Manage Communes'])->group(function () {
-        Route::get('/manage-communes',[AdminController::class, 'manageCommunes'])->name('admin.manage-communes');
-        Route::get('/communes-template',[AdminController::class, 'communesTemplate'])->name('admin.communes-template');
-        Route::post('/communes-template',[AdminController::class, 'postCommunesTemplate'])->name('admin.post-communes-template');
-    });
-
-    Route::middleware(['admin.permission:Manage Villages'])->group(function () {
-        Route::get('/manage-villages',[AdminController::class, 'manageVillages'])->name('admin.manage-villages');
-        Route::get('/villages-template',[AdminController::class, 'villagesTemplate'])->name('admin.villages-template');
-        Route::post('/villages-template',[AdminController::class, 'postVillagesTemplate'])->name('admin.post-villages-template');
+    Route::get('/geo-locations/parents', [\App\Http\Controllers\GeoLocationController::class, 'parents'])->name('admin.geo-locations.parents');
+    foreach (['province'=>['Manage Provinces','manage-province'], 'district'=>['Manage Districts','manage-districts'],
+        'commune'=>['Manage Communes','manage-communes'], 'village'=>['Manage Villages','manage-villages']] as $geoType => [$geoPermission, $geoLegacyPath]) {
+        Route::middleware('admin.permission:'.$geoPermission)->group(function () use ($geoType, $geoLegacyPath) {
+            $controller = \App\Http\Controllers\GeoLocationController::class;
+            Route::get('/'.$geoLegacyPath, [$controller, 'legacyIndex'])->defaults('type', $geoType)->name('admin.'.$geoLegacyPath);
+            Route::get('/geo-locations/'.$geoType.'/create', [$controller, 'create'])->defaults('type', $geoType)->name('admin.geo.'.$geoType.'.create');
+            Route::post('/geo-locations/'.$geoType, [$controller, 'store'])->defaults('type', $geoType)->name('admin.geo.'.$geoType.'.store');
+            Route::get('/geo-locations/'.$geoType.'/{id}/edit', [$controller, 'edit'])->whereNumber('id')->defaults('type', $geoType)->name('admin.geo.'.$geoType.'.edit');
+            Route::put('/geo-locations/'.$geoType.'/{id}', [$controller, 'update'])->whereNumber('id')->defaults('type', $geoType)->name('admin.geo.'.$geoType.'.update');
+        });
+    }
+    Route::middleware('admin.permission:Manage Provinces')->group(function () {
+        Route::get('/edit-province/{id}', [\App\Http\Controllers\GeoLocationController::class, 'edit'])->whereNumber('id')->defaults('type', 'province')->name('admin.edit-province');
+        Route::post('/update-province', [\App\Http\Controllers\GeoLocationController::class, 'legacyUpdateProvince'])->name('admin.update-province');
     });
 
     Route::middleware(['admin.permission:Manage Rental Type'])->group(function () {
         Route::get('/manage-rental-type',[AdminController::class, 'manageRentalType'])->name('admin.manage-rental-type');
+        Route::get('/create-rental-type', [AdminController::class, 'manageRentalType'])->name('admin.create-rental-type');
         Route::post('/add-rental-type',[AdminController::class, 'addRentalType'])->name('admin.add-rental-type');
         Route::get('/edit-rental-type/{id}',[AdminController::class, 'editRentalType'])->name('admin.edit-rental-type');
         Route::post('/update-rental-type',[AdminController::class, 'updateRentalType'])->name('admin.update-rental-type');
@@ -260,6 +268,7 @@ Route::group(['prefix' => 'admin' ,'middleware' => ['admin']], function () {
 
     Route::middleware(['admin.permission:Manage Contract Types'])->group(function () {
         Route::get('/manage-contract-type',[AdminController::class, 'manageContractType'])->name('admin.manage-contract-type');
+        Route::get('/create-contract-type', [AdminController::class, 'manageContractType'])->name('admin.create-contract-type');
         Route::post('/add-contract-type',[AdminController::class, 'addContractType'])->name('admin.add-contract-type');
         Route::get('/edit-contract-type/{id}',[AdminController::class, 'editContractType'])->name('admin.edit-contract-type');
         Route::post('/update-contract-type',[AdminController::class, 'updateContractType'])->name('admin.update-contract-type');
@@ -316,12 +325,6 @@ Route::group(['prefix' => 'admin' ,'middleware' => ['admin']], function () {
         Route::get('/edit-settings',[AdminController::class, 'editSettings'])->name('admin.edit-settings');
         Route::post('/update-settings',[AdminController::class, 'updateSettings'])->name('admin.update-settings');
     });
-
-    Route::middleware(['admin.permission:Manage Localization'])->group(function () {
-        Route::get('/localization-settings',[AdminController::class, 'contentSettings'])->name('admin.edit-localization-settings');
-        Route::post('/localization-settings',[AdminController::class, 'updateContentSettings'])->name('admin.update-localization-settings');
-    });
-
 
     Route::middleware(['admin.permission:Manage Appointments'])->group(function () {
         Route::get('/view-appointments',[AdminController::class, 'viewAppointments'])->name('admin.view-appointments');

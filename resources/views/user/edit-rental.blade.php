@@ -109,6 +109,9 @@
 </style>
 @endsection
 @section('content')
+<section class="dcx-form-panel">
+<div class="dcx-form-heading"><div class="dcx-form-heading-copy"><h1>@yield('title')</h1></div></div>
+<div class="dcx-form-content">
 @php
 $village = "";
 if(!empty($property->village)){
@@ -129,7 +132,7 @@ $info = json_decode($type->info);
 $utilities = json_decode($type->utilities);
 $others = json_decode($type->other_terms);
 @endphp
-<h2 class="main-title d-block d-lg-none">{{ __('contents.newRental') }}</h2>
+
 <form method="post" enctype="multipart/form-data"  action="{{ route('user.update-rental') }}">
 	@csrf
 	<!-- Progress Bar -->
@@ -141,8 +144,8 @@ $others = json_decode($type->other_terms);
 
 	<!-- STEP 1: Address & Location -->
     <div class="form-step active">
-		<div class="bg-white card-box border-20">
-			<h4 class="dash-title-three">Address & Location</h4>
+		<div class="bg-white card-box border-20 dcx-form-section">
+			<h4 class="dash-title-three">{{ __('Address & Location') }}</h4>
 			<input type="hidden" name="latitude" id="latitude" value="{{ $property->latitude }}">
 			<input type="hidden" name="longitude" id="longitude" value="{{$property->longitude}}" >
 			<div class="row">
@@ -196,29 +199,29 @@ $others = json_decode($type->other_terms);
 		        </div>
 				<div class="col-md-6 notranslate">
 					<div class="dash-input-wrapper mb-25">
-						<label for="street">Street</label>
+						<label for="street">{{ __('Street') }}</label>
 						<input type="text" name="street" value="{{ old('street', $property->street) }}" id="street" placeholder="145/A, Ranchview">
 					</div>
 				</div>
 
 				<div class="col-md-6 notranslate">
 					<div class="dash-input-wrapper mb-25">
-						<label for="home">Home</label>
+						<label for="home">{{ __('Home') }}</label>
 						<input type="text" name="home" value="{{ old('home', $property->home) }}" id="home" placeholder="145/A, Ranchview">
 					</div>
 				</div>
 				<div class="col-12">
 		            <div class="dash-input-wrapper mb-25">
-		                <label for="">Address*</label>
+		                <label for="">{{ __('Address*') }}</label>
 		                <input type="text" name="address" value="{{ $property->address }}" id="address" placeholder="145/A, Ranchview" required data-error="Address is Required">
 		            </div>
 		        </div>
 			</div>
 			<br>
-			<label id="map-label" >Drag and Drop the Marker to Select the Location:</label>
+			<label id="map-label" >{{ __('Drag and Drop the Marker to Select the Location:') }}</label>
 			<div id="map"></div>
 			<div class="grid">
-                <button type="button" class="btn-two btn-block w-100 next-step mt-3">Next</button>
+                <button type="button" class="btn-two btn-block w-100 next-step mt-3">{{ __('Next') }}</button>
             </div>
 		</div>
 		<!-- /.card-box -->
@@ -226,41 +229,41 @@ $others = json_decode($type->other_terms);
 
 	<!-- STEP 2: Overview -->
     <div class="form-step">
-		<div class="bg-white card-box border-20 mt-40">
+		<div class="bg-white card-box border-20 mt-40 dcx-form-section">
 		    <h4 class="dash-title-three">{{ __('contents.overview') }}</h4>
 		    <div class="dash-input-wrapper mb-30">
 		        <label for="">{{ __('contents.propTitleEN') }}*</label>
-		        <input type="text" name="title" value="{{ $property->title_en }}"  placeholder="Your Property Name" required>
+		        <input type="text" name="title" value="{{ $property->title_en }}"  placeholder="{{ __('Your Property Name') }}" required>
 		    </div>
 		    <!-- /.dash-input-wrapper -->
 		    <div class="dash-input-wrapper mb-30">
 		        <label for="">{{ __('contents.descEN') }}</label>
-		        <textarea name="description" class="size-lg" placeholder="Write about property...">{!! $property->description_en !!}</textarea>
+		        <textarea name="description" class="size-lg" placeholder="{{ __('Write about property...') }}">{!! $property->description_en !!}</textarea>
 		    </div>
 		    <!-- /.dash-input-wrapper -->
 		    <div class="row align-items-end">
 		    	<input type="hidden" name="property_type" id="type" value="{{ $type->id }}">
 		        <div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
-						<label for="">Price*<span class="d-none" id="avrPrice"><br><small>{{ __('contents.avrPrice') }}</small></span></label>
-		                <input  name="price" id="price" type="number" min="0.01" step="0.01" placeholder="Your Price" value="{{ $property->price }}" required>
+						<label for="">{{ __('Price*') }}<span class="d-none" id="avrPrice"><br><small>{{ __('contents.avrPrice') }}</small></span></label>
+		                <input  name="price" id="price" type="number" min="0.01" step="0.01" placeholder="{{ __('Your Price') }}" value="{{ $property->price }}" required>
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
 		        <div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
-						<label for="">Contact No.*</label>
-		                <input  name="contact" type="tel" value="{{ $property->contact }}" placeholder="Your Contact Number." required>
+						<label for="">{{ __('Contact No.*') }}</label>
+		                <input  name="contact" type="tel" value="{{ $property->contact }}" placeholder="{{ __('Your Contact Number.') }}" required>
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
 		    </div>
 		    <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-two w-100 next-step mt-3">Next</button>
+                    <button type="button" class="btn btn-two w-100 next-step mt-3">{{ __('Next') }}</button>
                 </div>
             </div>
 		</div>
@@ -275,8 +278,8 @@ $others = json_decode($type->other_terms);
 			$videos = getMediaByType($property->id,'video');
 			@endphp
 		@endif
-		<div class="bg-white card-box border-20 mt-40">
-			<h4 class="dash-title-three">Photo</h4>
+		<div class="bg-white card-box border-20 mt-40 dcx-form-section">
+			<h4 class="dash-title-three">{{ __('Photo') }}</h4>
 			@php
 				$previewFiles = [];
 				$previewConfig = [];
@@ -304,32 +307,32 @@ $others = json_decode($type->other_terms);
 			{{-- 3. FILE INPUT --}}
 			<input type="file" id="file-upload" name="gallery[]" multiple />
 
-			<small>Upload file .jpg, .png</small>
+			<small>{{ __('Upload file .jpg, .png') }}</small>
 
 			{{-- 4. ERROR MESSAGE --}}
 			<p id="file-error-msg" class="text-danger mt-2 fw-500" style="font-size: 0.9rem;">
-				* Please select at least 5 images to continue.
+				{{ __('* Please select at least 5 images to continue.') }}
 			</p>
 
 			{{-- 5. NAVIGATION BUTTONS --}}
 			@if(!empty($variations) || !empty($info) || (isset($aminites) && count($aminites) > 0 && isset($type) && $type->allow_amenities == 'yes') || !empty($utilities) || !empty($others) )
 			<div class="row">
 				<div class="col-md-6">
-					<button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+					<button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
 				</div>
 				<div class="col-md-6">
 					{{-- ADDED ID HERE: btn-next-photo --}}
-					<button type="button" id="btn-next-photo" class="btn btn-two w-100 next-step mt-3" disabled>Next</button>
+					<button type="button" id="btn-next-photo" class="btn btn-two w-100 next-step mt-3" disabled>{{ __('Next') }}</button>
 				</div>
 			</div>
 			@else
 			<div class="row">
 				<div class="col-md-6">
-					<button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+					<button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
 				</div>
 				<div class="col-md-6">
 					{{-- ADDED ID HERE TOO --}}
-					<button type="submit" id="btn-submit-photo" class="btn btn-two w-100 mt-3" disabled>Submit</button>
+					<button type="submit" id="btn-submit-photo" class="btn btn-two w-100 mt-3" disabled>{{ __('Submit') }}</button>
 				</div>
 			</div>
 			@endif
@@ -351,7 +354,7 @@ $others = json_decode($type->other_terms);
 	                            @if(in_array("ID", $varitaions))
 	                            <div class="col-md-3">
 	                                <div class="dash-input-wrapper mb-30">
-	                                    <label>ID*</label>
+	                                    <label>{{ __('ID*') }}</label>
 	                                    <input name="variations_id_%%INDEX%%" required>
 	                                </div>
 	                            </div>
@@ -359,7 +362,7 @@ $others = json_decode($type->other_terms);
 	                            @if(in_array("Price", $varitaions))
 	                            <div class="col-md-3">
 	                                <div class="dash-input-wrapper mb-30">
-	                                    <label>Price*</label>
+	                                    <label>{{ __('Price*') }}</label>
 	                                    <input type="number" min="0" name="variations_price_%%INDEX%%" required>
 	                                </div>
 	                            </div>
@@ -367,7 +370,7 @@ $others = json_decode($type->other_terms);
 	                            @if(in_array("Floor", $varitaions))
 	                            <div class="col-md-3">
 	                                <div class="dash-input-wrapper mb-30">
-	                                    <label>Floor</label>
+	                                    <label>{{ __('Floor') }}</label>
 	                                    <input type="number" min="0" name="variations_floor_%%INDEX%%">
 	                                </div>
 	                            </div>
@@ -375,7 +378,7 @@ $others = json_decode($type->other_terms);
 	                            @if(in_array("Width", $varitaions))
 	                            <div class="col-md-3">
 	                                <div class="dash-input-wrapper mb-30">
-	                                    <label>Width</label>
+	                                    <label>{{ __('Width') }}</label>
 	                                    <input type="number" min="0" name="variations_width_%%INDEX%%">
 	                                </div>
 	                            </div>
@@ -383,7 +386,7 @@ $others = json_decode($type->other_terms);
 	                            @if(in_array("Length", $varitaions))
 	                            <div class="col-md-3">
 	                                <div class="dash-input-wrapper mb-30">
-	                                    <label>Length</label>
+	                                    <label>{{ __('Length') }}</label>
 	                                    <input type="number" min="0" name="variations_length_%%INDEX%%">
 	                                </div>
 	                            </div>
@@ -391,7 +394,7 @@ $others = json_decode($type->other_terms);
 	                            @if(in_array("Area", $varitaions))
 	                            <div class="col-md-3">
 	                                <div class="dash-input-wrapper mb-30">
-	                                    <label>Area</label>
+	                                    <label>{{ __('Area') }}</label>
 	                                    <input type="number" min="0" name="variations_area_%%INDEX%%">
 	                                </div>
 	                            </div>
@@ -399,7 +402,7 @@ $others = json_decode($type->other_terms);
 	                            @if(in_array("Bedroom", $varitaions))
 	                            <div class="col-md-3">
 	                                <div class="dash-input-wrapper mb-30">
-	                                    <label>Bedroom #</label>
+	                                    <label>{{ __('Bedroom #') }}</label>
 	                                    <input type="number" min="0" name="variations_bedroom_%%INDEX%%">
 	                                </div>
 	                            </div>
@@ -407,7 +410,7 @@ $others = json_decode($type->other_terms);
 	                            @if(in_array("Bathroom", $varitaions))
 	                            <div class="col-md-3">
 	                                <div class="dash-input-wrapper mb-30">
-	                                    <label>Bathroom #</label>
+	                                    <label>{{ __('Bathroom #') }}</label>
 	                                    <input type="number" min="0" name="variations_bathroom_%%INDEX%%">
 	                                </div>
 	                            </div>
@@ -415,7 +418,7 @@ $others = json_decode($type->other_terms);
 	                            @if(in_array("Car Parking", $varitaions))
 	                            <div class="col-md-3">
 	                                <div class="dash-input-wrapper mb-30">
-	                                    <label>Car Parking</label>
+	                                    <label>{{ __('Car Parking') }}</label>
 	                                    <input type="number" min="0" name="variations_carParking_%%INDEX%%">
 	                                </div>
 	                            </div>
@@ -423,7 +426,7 @@ $others = json_decode($type->other_terms);
 	                            @if(in_array("Motor Parking", $varitaions))
 	                            <div class="col-md-3">
 	                                <div class="dash-input-wrapper mb-30">
-	                                    <label>Motor Parking</label>
+	                                    <label>{{ __('Motor Parking') }}</label>
 	                                    <input type="number" min="0" name="variations_motorParking_%%INDEX%%">
 	                                </div>
 	                            </div>
@@ -431,9 +434,9 @@ $others = json_decode($type->other_terms);
 	                            @if(in_array("Availability", $varitaions))
 	                            <div class="col-md-3">
 	                                <div class="dash-input-wrapper mb-30">
-	                                    <label>Availability</label>
+	                                    <label>{{ __('Availability') }}</label>
 										<center>
-											<input data-size="lg" name="variations_Availability_%%INDEX%%" value="active" type="checkbox" data-toggle="switchbutton" data-onlabel="<i class='fa-regular fa-check text-white'></i> Yes" data-offlabel="<i class='fa-regular fa-multiply text-danger'></i> No">
+											<input data-size="lg" name="variations_Availability_%%INDEX%%" value="active" type="checkbox" data-toggle="switchbutton" data-onlabel="<i class='fa-regular fa-check text-white'></i> {{ __('Yes') }}" data-offlabel="<i class='fa-regular fa-multiply text-danger'></i> {{ __('No') }}">
 										</center>
 	                                </div>
 	                            </div>
@@ -444,7 +447,7 @@ $others = json_decode($type->other_terms);
 	            </div>
 	        </div>
 	    </template>
-		<div class="bg-white card-box border-20 mt-40">
+		<div class="bg-white card-box border-20 mt-40 dcx-form-section">
 			<h4 class="dash-title-three">{{ __('contents.variationHeading') }}</h4>
 			<div class="price-div d-none" id="price-div">
 				<p>{{ __('contents.startingFrom') }}</p>
@@ -455,25 +458,25 @@ $others = json_decode($type->other_terms);
 				
 		    </div>
 		    <div class="d-grid mt-40">
-		    	<div class="btn btn-dark btn-lg" id="add-unit" ><i class="fa-regular fa-plus me-2"></i>Add Unit</div>
+		    	<div class="btn btn-dark btn-lg" id="add-unit" ><i class="fa-regular fa-plus me-2"></i>{{ __('Add Unit') }}</div>
 		    </div>
 		    <input type="hidden" name="variation_data" id="variation_data">
 		    @if(!empty($info) || (count($aminites) > 0 && $type->allow_amenities == 'yes') || !empty($utilities) || !empty($others) )
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-two w-100 next-step mt-3">Next</button>
+                    <button type="button" class="btn btn-two w-100 next-step mt-3">{{ __('Next') }}</button>
                 </div>
             </div>
             @else
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="submit" class="btn btn-two w-100 mt-3">Submit</button>
+                    <button type="submit" class="btn btn-two w-100 mt-3">{{ __('Submit') }}</button>
                 </div>
             </div>
             @endif
@@ -483,14 +486,14 @@ $others = json_decode($type->other_terms);
 
 	@if(!empty($info))
 	<div class="form-step">
-		<div class="bg-white card-box border-20 mt-40">
+		<div class="bg-white card-box border-20 mt-40 dcx-form-section">
 			<h4 class="dash-title-three">{{ __('contents.Pinfo') }}</h4>
 			<div class="row align-items-end">
 				@if(in_array("Container Truck Access",$info))
 				<div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		                <label for="">{{ __('contents.containerAccess') }}</label>
-		            	<input type="number"  min="0" name="info_container_access" value="{{ !empty($prop_info->container_access)?$prop_info->container_access:'' }}" placeholder="Enter the Number of Container">
+		            	<input type="number"  min="0" name="info_container_access" value="{{ !empty($prop_info->container_access)?$prop_info->container_access:'' }}" placeholder="{{ __('Enter the Number of Container') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -499,7 +502,7 @@ $others = json_decode($type->other_terms);
 				<div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		                <label for="">{{ __('contents.rooms') }}</label>
-		            	<input type="number"  min="0" name="info_rooms" value="{{ !empty($prop_info->rooms)?$prop_info->rooms:'' }}" placeholder="Number of Rooms">
+		            	<input type="number"  min="0" name="info_rooms" value="{{ !empty($prop_info->rooms)?$prop_info->rooms:'' }}" placeholder="{{ __('Number of Rooms') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -508,7 +511,7 @@ $others = json_decode($type->other_terms);
 				<div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		                <label for="">{{ __('contents.storyNumber') }}</label>
-		            	<input type="number"  min="0" name="info_story_number" value="{{ !empty($prop_info->story_number)?$prop_info->story_number:'' }}" placeholder="Enter the Number of Story">
+		            	<input type="number"  min="0" name="info_story_number" value="{{ !empty($prop_info->story_number)?$prop_info->story_number:'' }}" placeholder="{{ __('Enter the Number of Story') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -517,7 +520,7 @@ $others = json_decode($type->other_terms);
 		        <div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		                <label for="">{{ __('contents.bedrooms') }}</label>
-		                <input type="number"  min="0" value="{{ !empty($prop_info->bedrooms)?$prop_info->bedrooms:'' }}" name="info_bedrooms" placeholder="Number of Bedrooms">
+		                <input type="number"  min="0" value="{{ !empty($prop_info->bedrooms)?$prop_info->bedrooms:'' }}" name="info_bedrooms" placeholder="{{ __('Number of Bedrooms') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -526,7 +529,7 @@ $others = json_decode($type->other_terms);
 		        <div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		                <label for="">{{ __('contents.bathrooms') }}</label>
-		                <input type="number" min="0" value="{{ !empty($prop_info->bathrooms)?$prop_info->bathrooms:'' }}" name="info_bathrooms" placeholder="Number of Bathrooms">
+		                <input type="number" min="0" value="{{ !empty($prop_info->bathrooms)?$prop_info->bathrooms:'' }}" name="info_bathrooms" placeholder="{{ __('Number of Bathrooms') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -535,7 +538,7 @@ $others = json_decode($type->other_terms);
 		        <div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		                <label for="">{{ __('contents.livingrooms') }}</label>
-		                <input type="number" min="0" value="{{ !empty($prop_info->livingrooms)?$prop_info->livingrooms:'' }}"  name="info_livingrooms" placeholder="Number of Living rooms">
+		                <input type="number" min="0" value="{{ !empty($prop_info->livingrooms)?$prop_info->livingrooms:'' }}"  name="info_livingrooms" placeholder="{{ __('Number of Living rooms') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -584,7 +587,7 @@ $others = json_decode($type->other_terms);
 		        <div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		                <label for="">{{ __('contents.carParking') }}</label>
-		                <input type="number" min="0" value="{{ !empty($prop_info->car_parking)?$prop_info->car_parking:'' }}" name="info_car_parking" placeholder="Number of Cars">
+		                <input type="number" min="0" value="{{ !empty($prop_info->car_parking)?$prop_info->car_parking:'' }}" name="info_car_parking" placeholder="{{ __('Number of Cars') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -593,7 +596,7 @@ $others = json_decode($type->other_terms);
 		        <div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		                <label for="">{{ __('contents.motorParking') }}</label>
-		                <input type="number" min="0" value="{{ !empty($prop_info->motor_parking)?$prop_info->motor_parking:'' }}" name="info_motor_parking" placeholder="Number of Motors">
+		                <input type="number" min="0" value="{{ !empty($prop_info->motor_parking)?$prop_info->motor_parking:'' }}" name="info_motor_parking" placeholder="{{ __('Number of Motors') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -606,7 +609,7 @@ $others = json_decode($type->other_terms);
 							id="edit_building_width" 
 							value="{{ !empty($prop_info->building_width) ? $prop_info->building_width : '' }}" 
 							name="info_building_width" 
-							placeholder="Building Width in Meters">
+							placeholder="{{ __('Building Width in Meters') }}">
 					</div>
 				</div>
 				@endif
@@ -619,7 +622,7 @@ $others = json_decode($type->other_terms);
 							id="edit_building_length" 
 							value="{{ !empty($prop_info->building_length) ? $prop_info->building_length : '' }}" 
 							name="info_building_length" 
-							placeholder="Building Length in Meters">
+							placeholder="{{ __('Building Length in Meters') }}">
 					</div>
 				</div>
 				@endif
@@ -632,7 +635,7 @@ $others = json_decode($type->other_terms);
 							id="edit_building_area" 
 							value="{{ !empty($prop_info->building_area) ? $prop_info->building_area : '' }}" 
 							name="info_building_area" 
-							placeholder="Building Total Area in Meters">
+							placeholder="{{ __('Building Total Area in Meters') }}">
 					</div>
 				</div>
 				@endif
@@ -644,7 +647,7 @@ $others = json_decode($type->other_terms);
 							id="edit_land_width" 
 							value="{{ !empty($prop_info->land_width) ? $prop_info->land_width : '' }}" 
 							name="info_land_width" 
-							placeholder="Land Width in Meters">
+							placeholder="{{ __('Land Width in Meters') }}">
 					</div>
 					</div>
 				@endif
@@ -657,7 +660,7 @@ $others = json_decode($type->other_terms);
 							id="edit_land_length" 
 							value="{{ !empty($prop_info->land_length) ? $prop_info->land_length : '' }}" 
 							name="info_land_length" 
-							placeholder="Land Length in Meters">
+							placeholder="{{ __('Land Length in Meters') }}">
 					</div>
 					</div>
 				@endif
@@ -670,7 +673,7 @@ $others = json_decode($type->other_terms);
 							id="edit_land_area" 
 							value="{{ !empty($prop_info->land_area) ? $prop_info->land_area : '' }}" 
 							name="info_land_area" 
-							placeholder="Land Total Area in Meters">
+							placeholder="{{ __('Land Total Area in Meters') }}">
 					</div>
 					</div>
 				@endif
@@ -707,7 +710,7 @@ $others = json_decode($type->other_terms);
 		        <div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		                <label for="">{{ __('contents.spaceWidth') }}</label>
-		                <input type="number" min="0" value="{{ !empty($prop_info->space_width)?$prop_info->space_width:'' }}" name="info_space_width" placeholder="Space Width in Meters">
+		                <input type="number" min="0" value="{{ !empty($prop_info->space_width)?$prop_info->space_width:'' }}" name="info_space_width" placeholder="{{ __('Space Width in Meters') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -716,7 +719,7 @@ $others = json_decode($type->other_terms);
 		        <div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		                <label for="">{{ __('contents.spaceLength') }}</label>
-		                <input type="number" min="0" value="{{ !empty($prop_info->space_length)?$prop_info->space_length:'' }}" name="info_space_length" placeholder="Space Length in Meters">
+		                <input type="number" min="0" value="{{ !empty($prop_info->space_length)?$prop_info->space_length:'' }}" name="info_space_length" placeholder="{{ __('Space Length in Meters') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -725,7 +728,7 @@ $others = json_decode($type->other_terms);
 		        <div class="col-md-6">
 		            <div class="dash-input-wrapper mb-30">
 		                <label for="">{{ __('contents.spaceArea') }}</label>
-		                <input type="number" min="0" value="{{ !empty($prop_info->space_area)?$prop_info->space_area:'' }}" name="info_space_area" placeholder="Space Area in SQM">
+		                <input type="number" min="0" value="{{ !empty($prop_info->space_area)?$prop_info->space_area:'' }}" name="info_space_area" placeholder="{{ __('Space Area in SQM') }}">
 		            </div>
 		            <!-- /.dash-input-wrapper -->
 		        </div>
@@ -734,19 +737,19 @@ $others = json_decode($type->other_terms);
 		    @if((count($aminites) > 0 && $type->allow_amenities == 'yes') || !empty($utilities) || !empty($others) )
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-two w-100 next-step mt-3">Next</button>
+                    <button type="button" class="btn btn-two w-100 next-step mt-3">{{ __('Next') }}</button>
                 </div>
             </div>
             @else
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="submit" class="btn btn-two w-100 mt-3">Submit</button>
+                    <button type="submit" class="btn btn-two w-100 mt-3">{{ __('Submit') }}</button>
                 </div>
             </div>
             @endif
@@ -757,8 +760,8 @@ $others = json_decode($type->other_terms);
 
 	@if(count($aminites) > 0 && $type->allow_amenities == 'yes' )
 	<div class="form-step">
-		<div class="bg-white card-box border-20 mt-40">
-			<h4 class="dash-title-three m0 pb-5">Select Amenities</h4>
+		<div class="bg-white card-box border-20 mt-40 dcx-form-section">
+			<h4 class="dash-title-three m0 pb-5">{{ __('Select Amenities') }}</h4>
 			<ul class="style-none d-flex flex-wrap filter-input">
 				@php 
 				if(!empty($property->amenities)){
@@ -777,19 +780,19 @@ $others = json_decode($type->other_terms);
 			@if(!empty($utilities) || !empty($others) )
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-two w-100 next-step mt-3">Next</button>
+                    <button type="button" class="btn btn-two w-100 next-step mt-3">{{ __('Next') }}</button>
                 </div>
             </div>
             @else
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="submit" class="btn btn-two w-100 mt-3">Submit</button>
+                    <button type="submit" class="btn btn-two w-100 mt-3">{{ __('Submit') }}</button>
                 </div>
             </div>
             @endif
@@ -800,7 +803,7 @@ $others = json_decode($type->other_terms);
 
 	@if(!empty($utilities))
 	<div class="form-step">
-		<div class="bg-white card-box border-20 mt-40">
+		<div class="bg-white card-box border-20 mt-40 dcx-form-section">
 			<h4 class="dash-title-three">{{ __('contents.PU') }}</h4>
 			<div class="row align-items-end">
 				@if(in_array("Electricity (phase / Amperes)",$utilities))
@@ -1024,19 +1027,19 @@ $others = json_decode($type->other_terms);
 		    @if(!empty($others) )
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-two w-100 next-step mt-3">Next</button>
+                    <button type="button" class="btn btn-two w-100 next-step mt-3">{{ __('Next') }}</button>
                 </div>
             </div>
             @else
             <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="submit" class="btn btn-two w-100 mt-3">Submit</button>
+                    <button type="submit" class="btn btn-two w-100 mt-3">{{ __('Submit') }}</button>
                 </div>
             </div>
             @endif
@@ -1047,7 +1050,7 @@ $others = json_decode($type->other_terms);
 
 	@if(!empty($others))
 	<div class="form-step">
-		<div class="bg-white card-box border-20 mt-40">
+		<div class="bg-white card-box border-20 mt-40 dcx-form-section">
 			<h4 class="dash-title-three">{{ __('contents.otherTerms') }}</h4>
 			<div class="row align-items-end">
 				@if(in_array("Minimum Deposit",$others))
@@ -1076,7 +1079,7 @@ $others = json_decode($type->other_terms);
 			            <div class="dash-input-wrapper mb-30">
 			                <label for="">{{ __('contents.minimumRentalContract') }}</label>
 			                <select name="others_contract_type" class="nice-select">
-			                	<option value=" "> Select Contract Period</option>
+			                	<option value=" "> {{ __('Select Contract Period') }}</option>
 			                	@foreach($contract_types as $cType)
 								<option value="{{ $cType->id }}" <?= (!empty($prop_others->contract_type) && $prop_others->contract_type == $cType->id)?'selected':''; ?> >{{ $cType->{'title_' . app()->getLocale()} }}</option>
 								@endforeach
@@ -1089,10 +1092,10 @@ $others = json_decode($type->other_terms);
 		    </div>
 		    <div class="row">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-one w-100 prev-step mt-3">Previous</button>
+                    <button type="button" class="btn btn-one w-100 prev-step mt-3">{{ __('Previous') }}</button>
                 </div>
                 <div class="col-md-6">
-                    <button type="submit" class="btn btn-two w-100 mt-3">Submit</button>
+                    <button type="submit" class="btn btn-two w-100 mt-3">{{ __('Submit') }}</button>
                 </div>
             </div>
 		</div>
@@ -1101,6 +1104,9 @@ $others = json_decode($type->other_terms);
 	<!-- /.card-box -->
 	
 </form>
+
+</div>
+</section>
 @endsection
 @section('script')
 <script>
@@ -1250,8 +1256,8 @@ $others = json_decode($type->other_terms);
             if (!valid) {
                 e.preventDefault();
                 Swal.fire({
-                    title: "Missing Info",
-                    text: "Please fill in all required fields (ID and Price).",
+                    title: @js(__('Missing Info')),
+                    text: @js(__('Please fill in all required fields (ID and Price).')),
                     icon: "error"
                 });
                 return false;
@@ -1296,6 +1302,7 @@ $others = json_decode($type->other_terms);
                 url: `{{ route('getDistricts', [':provinceCode']) }}`.replace(':provinceCode', provinceCode),
                 type: "GET",
                 success: function (res) {
+                    if (String($('#province').val() || '') !== String(provinceCode)) return;
                     $.each(res, function (key, item) {
                          $('#district').append('<option value="' + item.code + '"><span class="notranslate">' + item.name + '</span></option>');
                     });
@@ -1318,6 +1325,7 @@ $others = json_decode($type->other_terms);
                 url: `{{ route('getCommunes', [':districtCode']) }}`.replace(':districtCode', districtCode),
                 type: "GET",
                 success: function (res) {
+                    if (String($('#district').val() || '') !== String(districtCode)) return;
                     $.each(res, function (key, item) {
                         $('#commune').append('<option value="' + item.code + '"><span class="notranslate">' + item.name + '</span></option>');
                     });
@@ -1345,6 +1353,7 @@ $others = json_decode($type->other_terms);
                 url: `{{ route('getVillages', [':communeCode']) }}`.replace(':communeCode', communeCode),
                 type: "GET",
                 success: function (res) {
+                    if (String($('#commune').val() || '') !== String(communeCode)) return;
                     $.each(res, function (key, item) {
                         $('#village').append('<option value="' + item.code + '"><span class="notranslate">' + item.name + '</span></option>');
                     });
@@ -1414,102 +1423,7 @@ $others = json_decode($type->other_terms);
         $('#submit-btn').removeClass('disabled').removeAttr('disabled');
     });
 </script>
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= $settings->map_api_key; ?>&callback=initMap" async defer></script>
-<script>
-	let map, marker;
-
-	function initMap() {
-	    const lat = parseFloat($('#latitude').val()) || 12.533911;
-	    const lng = parseFloat($('#longitude').val()) || 103.453864;
-	    const center = { lat, lng };
-
-	    map = new google.maps.Map(document.getElementById('map'), {
-	        zoom: 28,
-	        center: center
-	    });
-
-	    marker = new google.maps.Marker({
-	        position: center,
-	        map: map,
-	        draggable: true
-	    });
-
-	    google.maps.event.addListener(marker, 'dragend', function() {
-	        const position = marker.getPosition();
-	        $('#latitude').val(position.lat());
-	        $('#longitude').val(position.lng());
-	    });
-	}
-
-
-	function geocodeIfCambodia(address) {
-	    const geocoder = new google.maps.Geocoder();
-	    geocoder.geocode({ address }, function (results, status) {
-	        if (status === 'OK') {
-	            const location = results[0].geometry.location;
-	            const country = results[0].address_components.find(component => component.types.includes('country'));
-
-	            if (!country || country.short_name !== 'KH') {
-	                Swal.fire({
-	                    icon: 'error',
-	                    title: 'Invalid Location',
-	                    text: 'Please select an address from Cambodia.'
-	                });
-	                return;
-	            }
-
-	            map.setZoom(26);
-	            map.setCenter(location);
-	            marker.setPosition(location);
-	            $('#latitude').val(location.lat());
-	            $('#longitude').val(location.lng());
-	            $('#map').show();
-	        } else {
-	            Swal.fire({
-	                icon: 'error',
-	                title: 'Geocoding Error',
-	                text: 'Geocoding failed: ' + status
-	            });
-	        }
-	    });
-	}
-
-	/*$('#refresh-map').click(function() {
-		$('#map-label').removeClass('d-none').show();
-		$('#submit-btn').removeClass('disabled').removeAttr('disabled');
-	    const address = $('#address').val().trim();
-	    const city = $('#city').val().trim();
-	    const state = $('#state').val().trim();
-
-	    if (!address) {
-	        Swal.fire({
-	            icon: 'error',
-	            title: 'Validation Error',
-	            text: 'Address is empty'
-	        });
-	        return;
-	    }
-	    if (!city) {
-	        Swal.fire({
-	            icon: 'error',
-	            title: 'Validation Error',
-	            text: 'City is empty'
-	        });
-	        return;
-	    }
-	    if (!state) {
-	        Swal.fire({
-	            icon: 'error',
-	            title: 'Validation Error',
-	            text: 'State is empty'
-	        });
-	        return;
-	    }
-
-	    const fullAddress = `${address}, ${city}, ${state}`;
-	    geocodeAddress(fullAddress);
-	});*/
-</script>
+@include('shared.rental-location-scripts')
 <script>
     $(document).ready(function() {
         $("#file-upload").fileinput({

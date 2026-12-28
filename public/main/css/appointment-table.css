@@ -1,0 +1,121 @@
+/* Shared presentation for admin and member appointment lists. */
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel { padding: 26px; min-width: 0; overflow: visible; container: appointments / inline-size; }
+.appointments-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.appointments-panel-heading h2 { display: flex; align-items: center; gap: 10px; margin: 0; color: #1c3b4d; font-size: 20px; font-weight: 650; letter-spacing: -.3px; }
+.appointments-panel-heading p { margin: 6px 0 0; color: #8094a1; font-size: 12px; line-height: 1.6; }
+.appointments-count { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 24px; padding: 2px 8px; border-radius: 7px; background: #eaf5f3; color: #167d76; font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.appointments-order-note { color: #8497a3; font-size: 11px; white-space: nowrap; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel table.appointments-table { table-layout: fixed; width: 100% !important; min-width: 0; margin-bottom: 0; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointments-table thead th { padding: 13px 9px !important; white-space: normal; overflow-wrap: anywhere; font-size: 10px; color: #78909e; background: #f5f8fa; letter-spacing: .04em; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointments-table tbody td { padding: 16px 9px !important; min-width: 0; overflow-wrap: anywhere; vertical-align: middle; font-size: 12px; line-height: 1.6; color: #526f80; border-bottom: 1px solid #edf2f5 !important; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointments-table tbody tr:last-child td { border-bottom: 0 !important; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointments-table tbody tr:hover td { background: #f9fcfb; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointments-table .appointment-row-number { color: #93a4af; font-size: 12px; font-variant-numeric: tabular-nums; }
+.appointments-table .appointment-person { min-width: 0; }
+.appointment-person-name { display: block; color: #294a5d; font-weight: 500; }
+.appointments-table .appointment-email { display: inline-block; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: 12px; color: #638391; }
+.appointments-table .appointment-contact { white-space: normal; font-variant-numeric: tabular-nums; }
+.appointments-table .appointment-contact a { color: #638391; font-size: 12px; }
+.appointments-table :is(.appointment-email, .appointment-contact a):hover { color: #117f78; text-decoration: underline; }
+.appointments-table :is(.appointment-date, .appointment-time) { white-space: normal; font-variant-numeric: tabular-nums; }
+.appointment-time > span { display: inline-block; padding: 4px 6px; white-space: nowrap; border-radius: 6px; background: #f3f7f9; color: #638091; font-size: 12px; }
+.appointments-table .appointment-submitted { white-space: normal; font-variant-numeric: tabular-nums; }
+.appointment-submitted time { display: block; }
+.appointment-submitted time > span { display: block; color: #526f80; font-size: 12px; }
+.appointment-submitted time > small { display: block; margin-top: 3px; color: #8a9da8; font-size: 11px; }
+.appointment-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointment-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #dce7ec;
+    border-radius: 9px;
+    background: #fff;
+    color: #58798b;
+    line-height: 1;
+    text-decoration: none;
+    transition: background .15s, border-color .15s, color .15s;
+}
+.appointment-action svg { display: block; width: 16px; height: 16px; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointment-action-message { background: #edf7f5; border-color: #d8ece7; color: #168077; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointment-action:hover { border-color: #a7cec6; background: #e2f2ee; color: #106e66; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointment-action:focus-visible { outline: 2px solid #168077; outline-offset: 3px; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointment-action-unavailable { color: #a3b0ba; background: #f7f9fa; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .dataTables_wrapper { min-width: 0; max-width: 100%; overflow: visible; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .dataTables_wrapper .appointments-table-top {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    margin: 0 0 18px; padding: 0 0 18px; border-bottom: 1px solid #edf1f4;
+}
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointments-table-top > .appointments-search { flex: 1 1 220px; width: auto; min-width: 0; max-width: 340px; padding: 0; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointments-table-top > .appointments-export { flex: 0 1 auto; width: auto; min-width: 0; max-width: 100%; margin-left: auto; padding: 0; }
+.appointments-panel .appointments-search .dataTables_filter { float: none; text-align: left; }
+.appointments-panel .appointments-search .dataTables_filter label { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; }
+.appointments-panel .appointments-search .dataTables_filter input { flex: 1; min-width: 0; width: 100%; max-width: 100%; margin-left: 0; }
+.appointments-panel .appointments-export .dt-buttons:not(.adm-export-menu) { display: flex; flex-wrap: wrap; gap: 5px; }
+.appointments-panel .appointments-export .dt-buttons > .btn { margin: 0; }
+.appointments-panel .appointments-export .adm-export-menu { left: auto !important; right: 0 !important; top: calc(100% + 6px) !important; transform: none !important; max-width: calc(100vw - 32px); }
+.appointments-table-content { min-width: 0; max-width: 100%; }
+.appointments-table-footer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: 'info length pages'; align-items: center; gap: 14px 20px; margin-top: 20px; padding-top: 18px; border-top: 0; }
+.appointments-table-footer > div { min-width: 0; }
+.appointments-length { grid-area: length; justify-self: center; }
+.appointments-info { grid-area: info; justify-self: start; }
+.appointments-pagination { grid-area: pages; justify-self: end; max-width: 100%; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointments-table-footer :is(.dataTables_length, .dataTables_info, .dataTables_paginate) { float: none; margin: 0 !important; padding: 0; color: #718a99; font-size: 12px; }
+.appointments-table-footer .dataTables_length label { display: flex; align-items: center; gap: 8px; margin: 0; white-space: nowrap; }
+.appointments-table-footer .dataTables_length select { width: 65px; height: 36px; margin: 0; padding: 5px 8px; border: 1px solid #dce7ec; border-radius: 9px; background: #fff; color: #365c70; }
+.appointments-table-footer .dataTables_info { display: flex; align-items: center; min-height: 36px; }
+.appointments-table-footer .dataTables_paginate, .appointments-table-footer .dataTables_paginate > span { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; }
+:is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointments-table-footer .dataTables_paginate .paginate_button { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; margin: 0; padding: 6px 10px !important; line-height: 1.2; box-sizing: border-box; }
+@container appointments (max-width: 760px) {
+    :is(.dcx-admin, .dcx-ui-member) .appointments-panel table.appointments-table { display: block; }
+    .appointments-table colgroup { display: none; }
+    .appointments-table thead { display: block; margin: 0 0 14px; }
+    .appointments-table thead::before { content: 'Sort by'; display: block; margin: 0 0 8px; color: #8a9da8; font-size: 11px; }
+    .appointments-table thead tr { display: flex; flex-wrap: wrap; gap: 6px; }
+    :is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointments-table thead th {
+        display: block; width: auto !important; max-width: 100%; padding: 8px 23px 8px 10px !important;
+        border: 1px solid #e2ebef !important; border-radius: 7px; font-size: 9px; white-space: normal;
+    }
+    :is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointments-table thead th.sorting_disabled { display: none; }
+    :is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointments-table thead th[aria-sort] { background-color: #eaf5f2; color: #147c73; border-color: #c5e1d9 !important; }
+    .appointments-table tbody { display: block; width: 100%; }
+    .appointments-table tbody > tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 16px; padding: 18px; margin-bottom: 14px; border: 1px solid #e2ebef; border-radius: 13px; background: #fff; }
+    :is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointments-table tbody > tr > td {
+        display: block; width: auto; min-width: 0; padding: 0 !important; border: 0 !important; background: transparent !important;
+    }
+    .appointments-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 5px; color: #8a9da8; font-size: 10px; font-weight: 400; }
+    .appointments-table td.appointment-row-number { grid-column: 1 / -1; }
+    .appointments-table td.appointment-row-number::before { display: inline; margin-right: 4px; }
+    .appointments-table-member .appointment-person { grid-column: 1 / -1; }
+    .appointments-table td[colspan] { grid-column: 1 / -1; }
+    .appointments-panel .appointments-table-footer { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'info' 'length' 'pages'; gap: 12px; }
+    .appointments-panel :is(.appointments-info, .appointments-length, .appointments-pagination) { justify-self: center; text-align: center; }
+    .appointments-panel .appointments-pagination .dataTables_paginate { justify-content: center; }
+}
+@media (max-width: 767px) {
+    :is(.dcx-admin, .dcx-ui-member) .appointments-panel { padding: 18px; }
+    .appointments-panel-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+    .appointments-panel-heading h2 { font-size: 18px; }
+    :is(.dcx-admin, .dcx-ui-member) .appointments-panel .appointment-action { width: 42px; height: 42px; flex-basis: 42px; }
+}
+.swal2-popup.booking-confirmation.appointment-message { width: 480px; }
+.booking-confirmation.appointment-message .swal2-icon { border-color: #d7ebe7; background: #f2f9f7; }
+.booking-confirmation.appointment-message .swal2-html-container {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border: 1px solid #e4ecef;
+    border-radius: 12px;
+    background: #f7fafb;
+    color: #526f80;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: left;
+    white-space: pre-wrap;
+    max-height: min(40vh, 320px);
+    overflow: auto;
+}
+@media (prefers-reduced-motion: reduce) { .appointments-panel .appointment-action { transition: none; } }

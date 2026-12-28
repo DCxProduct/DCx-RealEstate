@@ -1,5 +1,5 @@
 @extends('layouts.user')
-@section('title') Pay with QR @endsection
+@section('title') {{ __('Pay with QR') }} @endsection
 
 @section('content')
 
@@ -48,7 +48,7 @@
                 <span class="arrow-icon" style="font-size: 1.5rem; line-height: 1;">&#8592;</span> 
                 
                 {{-- Text --}}
-                <span style="font-size: 1.1rem; font-weight: 700;">Back</span>
+                <span style="font-size: 1.1rem; font-weight: 700;">{{ __('Back') }}</span>
             </a>
         </div>
 
@@ -56,9 +56,9 @@
         
         {{-- 2. CENTERED INFO: Scan to Pay + Price + Plan --}}
         <div class="text-center">
-            <h3 class="mb-2 ">Scan to Pay</h3>
+            <h3 class="mb-2 ">{{ __('Scan to Pay') }}</h3>
             <h2 class="text-success fw-bold" style="font-size: 2.5rem;">${{ $price }}</h2>
-            <p class="text-muted">Plan: {{ $plan->{'title_'.app()->getLocale()} ?? $plan->title }}</p>
+            <p class="text-muted">{{ __('Plan:') }} {{ $plan->{'title_'.app()->getLocale()} ?? $plan->title }}</p>
         </div>
 
         <hr>
@@ -79,7 +79,7 @@
                  onclick="zoomImage(this.src)"
                  alt="ABA QR" 
                  style="width: 100%; max-width: 300px; border-radius: 10px; border: 1px solid #ddd; cursor: pointer;"
-                 title="Click to Zoom">
+                 title="{{ __('Click to Zoom') }}">
         </div>
 
         <div id="qr-acleda" class="my-4 justify-content-center flex-column align-items-center" style="display: none;">
@@ -87,16 +87,16 @@
                  onclick="zoomImage(this.src)"
                  alt="ACLEDA QR" 
                  style="width: 100%; max-width: 300px; border-radius: 10px; border: 1px solid #ddd; cursor: pointer;"
-                 title="Click to Zoom">
+                 title="{{ __('Click to Zoom') }}">
         </div>
 
         <div class="text-start bg-light p-3 rounded">
-            <strong>Instructions:</strong>
+            <strong>{{ __('Instructions:') }}</strong>
             <ul class="mb-0 ps-3">
-                <li>Select the ABA / ACLEDA Bank above.</li>
-                <li>Scan the QR code.</li>
-                <li>Input Amount: <strong>${{ $price }}</strong></li>
-                <li>After completing the payment, please upload the invoice as proof of confirmation.</li>
+                <li>{{ __('Select the ABA / ACLEDA Bank above.') }}</li>
+                <li>{{ __('Scan the QR code.') }}</li>
+                <li>{{ __('Input Amount:') }} <strong>${{ $price }}</strong></li>
+                <li>{{ __('After completing the payment, please upload the invoice as proof of confirmation.') }}</li>
             </ul>
         </div>
 
@@ -106,12 +106,12 @@
             <input type="hidden" name="amount" value="{{ $price }}">
 
             <div class="text-start mt-4">
-                <label class="form-label fw-bold">Upload Payment Invoice:</label>
+                <label class="form-label fw-bold">{{ __('Upload Payment Invoice:') }}</label>
                 <input type="file" class="form-control form-control-lg" name="payment_slip" accept="image/*" required>
             </div>
 
             <hr>
-            <button type="submit" class="btn btn-custom-blue w-100 sm fw-bold mb-2">Confirm Payment</button>
+            <button type="submit" class="btn btn-custom-blue w-100 sm fw-bold mb-2">{{ __('Confirm Payment') }}</button>
         </form>
     </div>
 </div>

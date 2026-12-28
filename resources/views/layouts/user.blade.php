@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}" translate="no">
 <?php $user = Auth::user();
 $settings = \App\Models\Setting::first(); ?>
 
 <head>
 	<meta charset="UTF-8">
+    <meta name="google" content="notranslate">
 	<meta name="keywords" content="Real estate, Property sale, Property buy">
 	<meta name="description" content="Rental X | #1 Realestate Website Provider in Cambodia.">
 	<meta property="og:site_name" content="{{ env('APP_NAME') }}">
@@ -58,10 +59,6 @@ $settings = \App\Models\Setting::first(); ?>
 			word-wrap: break-word;
 		}
 
-		.skiptranslate {
-			display: none !important;
-		}
-
 		body {
 			top: 0px !important;
 			position: static !important;
@@ -83,17 +80,27 @@ $settings = \App\Models\Setting::first(); ?>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.2/dist/sweetalert2.all.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap-fileinput@5.5.4/js/fileinput.min.js"></script>
+	<link rel="stylesheet" href="{{ asset('main/css/frontend-ui.css') }}?v={{ filemtime(public_path('main/css/frontend-ui.css')) }}">
+    <link rel="stylesheet" href="{{ asset('main/css/admin-ui.css') }}?v={{ filemtime(public_path('main/css/admin-ui.css')) }}">
+    <link rel="stylesheet" href="{{ asset('main/css/member-ui.css') }}?v={{ filemtime(public_path('main/css/member-ui.css')) }}">
+    <link rel="stylesheet" href="{{ asset('main/css/table-pagination.css') }}?v={{ filemtime(public_path('main/css/table-pagination.css')) }}">
+    <link rel="stylesheet" href="{{ asset('main/css/table-fit.css') }}?v={{ filemtime(public_path('main/css/table-fit.css')) }}">
+    <link rel="stylesheet" href="{{ asset('main/css/dashboard-panels.css') }}?v={{ filemtime(public_path('main/css/dashboard-panels.css')) }}">
+    <link rel="stylesheet" href="{{ asset('main/css/dashboard-forms.css') }}?v={{ filemtime(public_path('main/css/dashboard-forms.css')) }}">
+@include('shared.ui-language')
+@include('shared.khmer-typography')
 </head>
 
-<body>
+<body class="dcx-ui dcx-ui-member">
+    <a class="adm-skip-link" href="#member-content">{{ __('contents.workspace_skip') }}</a>
 	@if (session()->has('error'))
 	<script type="text/javascript">
-		toastr.error('{{ session("error") }}');
+		toastr.error('{{ __(session("error")) }}');
 	</script>
 	@endif
 	@if (session()->has('success'))
 	<script type="text/javascript">
-		toastr.success('{{ session("success") }}');
+		toastr.success('{{ __(session("success")) }}');
 	</script>
 	@endif
 	@if ($errors->any())
@@ -118,75 +125,62 @@ $settings = \App\Models\Setting::first(); ?>
 			Dashboard Aside Menu
 		============================================== 
 		-->
-		<aside class="dash-aside-navbar">
+		<aside class="dash-aside-navbar" id="member-sidebar" aria-label="{{ __('contents.workspace_navigation') }}">
 			<div class="position-relative">
 				<div class="logo d-md-block d-flex align-items-center justify-content-between plr bottom-line pb-30">
-					<a href="{{ route('user.dashboard') }}">
-						<img src='{{ asset("main/images/logo/logo_mark.svg") }}' alt="" class="dashboard-brand-logo">
-					</a>
-					<button class="close-btn d-block d-md-none"><i class="fa-light fa-circle-xmark"></i></button>
+					<a href="{{ route('user.dashboard') }}" class="adm-brand" aria-label="{{ __('contents.dashboard') }}">
+                        <img src='{{ asset("main/images/logo/logo_mark.svg") }}' alt="" class="dashboard-brand-logo">
+                        <span class="adm-brand-text">{{ __('contents.workspace_title') }}<small>{{ __('contents.workspace_member') }}</small></span>
+                    </a>
+					<button type="button" class="close-btn d-block d-md-none" aria-label="{{ __('contents.workspace_close') }}"><i class="fa-light fa-circle-xmark"></i></button>
 				</div>
-				<nav class="dasboard-main-nav pt-30 pb-30 bottom-line">
+				<div class="adm-nav-search"><i class="fa-regular fa-magnifying-glass" aria-hidden="true"></i><input id="member-nav-filter" type="search" placeholder="{{ __('contents.workspace_find') }}" aria-label="{{ __('contents.workspace_find') }}" autocomplete="off"><kbd>/</kbd></div>
+                <nav class="dasboard-main-nav pt-30 pb-30 bottom-line">
 					<ul class="style-none">
 						<li class="plr"><a href="{{ route('user.dashboard') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.dashboard']) ? 'active' : '' }}">
 								<img src=" {{ Request::routeIs(['user.dashboard']) ? asset('main/icon/icon_1_active.svg') : asset('main/icon/icon_1.svg') }}" alt="">
 								<span>{{ __('contents.dashboard')}}</span>
 							</a></li>
-						<li class="plr"><a href="{{ route('user.edit-profile') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.edit-profile']) ? 'active' : '' }}">
-								<img src=" {{ Request::routeIs(['user.edit-profile']) ? asset('main/icon/icon_4_active.svg') : asset('main/icon/icon_4.svg') }}" alt="">
-								<span>{{ __('contents.accountSettings')}}</span>
-						<li class="plr"><a href="{{ route('user.membership') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.membership','user.my-subscriptions']) ? 'active' : '' }}">
-								<img src=" {{ Request::routeIs(['user.membership','user.my-subscriptions']) ? asset('main/icon/icon_5_active.svg') : asset('main/icon/icon_5.svg') }}" alt="">
-								<span>{{ __('contents.membership')}}</span>
-							</a></li>
+
 						<li class="bottom-line pt-30 lg-pt-20 mb-40 lg-mb-30"></li>
 						<li>
 							<div class="nav-title">{{ __('contents.rentals') }}</div>
 						</li>
-						<li class="plr"><a href="{{ route('user.manage-rentals') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.manage-rentals']) ? 'active' : '' }}">
-								<img src=" {{ Request::routeIs(['user.manage-rentals']) ? asset('main/icon/icon_6_active.svg') : asset('main/icon/icon_6.svg') }}" alt="">
+						<li class="plr"><a href="{{ route('user.membership') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.membership','user.my-subscriptions']) ? 'active' : '' }}">
+								<img src=" {{ Request::routeIs(['user.membership','user.my-subscriptions']) ? asset('main/icon/icon_5_active.svg') : asset('main/icon/icon_5.svg') }}" alt="">
+								<span>{{ __('contents.membership')}}</span>
+							</a></li>
+						<li class="plr"><a href="{{ route('user.manage-rentals') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.manage-rentals','user.edit-rental','user.post-rental','user.post-new-rental']) ? 'active' : '' }}">
+								<img src=" {{ Request::routeIs(['user.manage-rentals','user.edit-rental','user.post-rental','user.post-new-rental']) ? asset('main/icon/icon_6_active.svg') : asset('main/icon/icon_6.svg') }}" alt="">
 								<span>{{ __('contents.myRentals')}}</span>
 							</a></li>
-						<li class="plr"><a href="{{ route('user.post-rental') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.post-rental']) ? 'active' : '' }}">
-								<img src=" {{ Request::routeIs(['user.post-rental']) ? asset('main/icon/icon_7_active.svg') : asset('main/icon/icon_7.svg') }}" alt="">
-								<span>{{ __('contents.newRental') }}</span>
-							</a></li>
-						<li class="plr"><a href="{{ route('user.manage-other-rentals') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.manage-other-rentals']) ? 'active' : '' }}">
-								<img src=" {{ Request::routeIs(['user.manage-other-rentals']) ? asset('main/icon/icon_6_active.svg') : asset('main/icon/icon_6.svg') }}" alt="">
+
+						<li class="plr"><a href="{{ route('user.manage-other-rentals') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.manage-other-rentals','user.edit-other-rental','user.post-other-rental','user.post-new-other-rental']) ? 'active' : '' }}">
+								<img src=" {{ Request::routeIs(['user.manage-other-rentals','user.edit-other-rental','user.post-other-rental','user.post-new-other-rental']) ? asset('main/icon/icon_6_active.svg') : asset('main/icon/icon_6.svg') }}" alt="">
 								<span>{{ __('contents.newOtherRentals')}}</span>
 							</a></li>
-						<li class="plr"><a href="{{ route('user.post-other-rental') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.post-other-rental']) ? 'active' : '' }}">
-								<img src=" {{ Request::routeIs(['user.post-other-rental']) ? asset('main/icon/icon_7_active.svg') : asset('main/icon/icon_7.svg') }}" alt="">
-								<span>{{ __('contents.addOtherRentals') }}</span>
-							</a></li>
-						<li class="plr"><a href="{{ route('main.wishlist') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['main.wishlist']) ? 'active' : '' }}">
-								<img src=" {{ Request::routeIs(['main.wishlist']) ? asset('main/icon/icon_8_active.svg') : asset('main/icon/icon_8.svg') }}" alt="">
-								<span>{{ __('contents.wishlist') }}</span>
-							</a></li>
+
+                        <li class="plr"><a href="{{ route('user.valuations.index') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.valuations.index','user.valuations.create','user.valuations.edit']) ? 'active' : '' }}"><i class="fa-regular fa-map-location-dot" aria-hidden="true"></i><span>{{ __('user_valuation.title') }}</span></a></li>
+
 						<li class="plr"><a href="{{ route('user.view-appointments') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.view-appointments']) ? 'active' : '' }}">
 								<i class="fa-regular fa-clock {{ Request::routeIs(['user.view-appointments']) ? 'text-white' : '' }}"></i>
 								<span>{{ __('contents.appointments') }}</span>
 							</a></li>
-
-						<li class="bottom-line pt-30 lg-pt-20 mb-40 lg-mb-30"></li>
-						<li>
-							<div class="nav-title">{{__('contents.others')}}</div>
-						</li>
-						<li class="plr"><a href="{{ route('user.view-downloads') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.view-downloads']) ? 'active' : '' }}">
-								<i class="fa-regular fa-download {{ Request::routeIs(['user.view-downloads']) ? 'text-white' : '' }}"></i>
-								<span>{{ __('contents.downloads') }}</span>
+						<li class="plr"><a href="{{ route('user.wishlist') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.wishlist']) ? 'active' : '' }}">
+								<img src=" {{ Request::routeIs(['user.wishlist']) ? asset('main/icon/icon_8_active.svg') : asset('main/icon/icon_8.svg') }}" alt="">
+								<span>{{ __('contents.wishlist') }}</span>
 							</a></li>
-						{{-- <li class="plr"><a href="{{ route('user.view-affiliates') }}" class="d-flex w-100 align-items-center {{ Request::routeIs(['user.view-affiliates']) ? 'active' : '' }}">
-						<i class="fa-regular fa-handshake {{ Request::routeIs(['user.view-affiliates']) ? 'text-white' : '' }}"></i>
-						<span>{{ __('contents.affiliates') }}</span>
-						</a></li> --}}
+
+
 
 					</ul>
-				</nav>
+				<p class="adm-nav-empty" hidden>{{ __('contents.workspace_no_menu') }}</p>
+                </nav>
 				<!-- /.dasboard-main-nav -->
 
-				<div class="plr pt-30">
-					<a href="{{ route('user.logout') }}" class="d-flex w-100 align-items-center logout-btn">
+				<div class="plr pt-30 adm-sidebar-footer">
+					<a class="member-website-link" href="{{ route('main.home') }}" title="{{ __('contents.workspace_view_website') }}" aria-label="{{ __('contents.workspace_view_website') }}"><i class="fa-regular fa-arrow-up-right-from-square" aria-hidden="true"></i><span>{{ __('contents.workspace_view_website') }}</span></a>
+					<a href="{{ route('user.logout') }}" class="d-flex w-100 align-items-center logout-btn" aria-label="{{ __('contents.logout') }}">
 						<div class="icon tran3s d-flex align-items-center justify-content-center rounded-circle"><img src=" {{ asset('main/icon/icon_41.svg') }}" alt=""></div>
 						<span>{{ __('contents.logout') }}</span>
 					</a>
@@ -203,28 +197,19 @@ $settings = \App\Models\Setting::first(); ?>
 		<div class="dashboard-body">
 			<div class="position-relative">
 				<!-- ************************ Header **************************** -->
-				{{-- <header class="dashboard-header">
-					<div class="d-flex align-items-center justify-content-end">
-						<h4 class="m0 d-none d-lg-block">@yield('title')</h4> --}}
-				<header class="dashboard-header">
-					<div class="d-flex align-items-center justify-content-between">
-						{{-- LEFT: page title --}}
-						<h4 class="m0 d-none d-lg-block">@yield('title')</h4>
-						{{-- RIGHT: header actions --}}
-						<div class="d-flex align-items-center">
-							<button class="dash-mobile-nav-toggler d-block d-md-none me-auto">
-								<span></span>
-							</button>
-							{{-- <form action="#" class="search-form ms-auto">
-							<input id="route-search" type="text" placeholder="Search here..">
-							<button><img src="{{ asset('main/images/lazy.svg')}}" data-src="{{ asset('main/icon/icon_43.svg')}}" alt="" class="lazy-img m-auto"></button>
-							</form> --}}
-							<div class="px-5"></div>
+                <header class="dashboard-header">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="adm-header-heading">
+                            <button class="adm-sidebar-toggle" type="button" aria-controls="member-sidebar" aria-expanded="true" aria-label="{{ __('contents.workspace_toggle') }}"><i class="fa-regular fa-bars" aria-hidden="true"></i></button>
+                            <button class="dash-mobile-nav-toggler d-block d-md-none" type="button" aria-controls="member-sidebar" aria-expanded="false" aria-label="{{ __('contents.workspace_toggle') }}"><span></span></button>
+                            <div><div class="adm-header-path"><a href="{{ route('main.home') }}">{{ __('contents.home') }}</a><span aria-hidden="true">/</span><span>{{ __('contents.workspace_title') }}</span></div><h4 class="m0">@yield('title')</h4></div>
+                        </div>
+                        <div class="member-header-actions d-flex align-items-center">
 							@php
 							$unreadCount = auth()->user()->unreadNotifications->count();
 							@endphp
 							<div class="profile-notification position-relative dropdown-center ms-3 ms-md-5 me-4">
-								<button class="noti-btn dropdown-toggle" type="button" id="notification-dropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+								<button class="noti-btn dropdown-toggle" type="button" id="notification-dropdown" aria-label="{{ __('contents.workspace_notifications') }}" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
 									<img src="{{ asset('main/images/lazy.svg')}}" data-src="{{ asset('main/icon/icon_11.svg') }}" alt="" class="lazy-img">
 									@if($unreadCount > 0)
 									<div class="badge-pill"></div>
@@ -232,7 +217,7 @@ $settings = \App\Models\Setting::first(); ?>
 								</button>
 								<ul id="noti_panel" class="dropdown-menu" aria-labelledby="notification-dropdown">
 									<li>
-										<h4>Notifications</h4>
+										<h4>{{ __('Notifications') }}</h4>
 
 										<ul class="style-none notify-list">
 											@forelse(auth()->user()->notifications as $notification)
@@ -253,27 +238,17 @@ $settings = \App\Models\Setting::first(); ?>
 											</li>
 											@empty
 											<li class="text-center p-3">
-												<em>No notifications found</em>
+												<em>{{ __('No notifications found') }}</em>
 											</li>
 											@endforelse
 										</ul>
 									</li>
 								</ul>
 							</div>
-							<div class="d-none d-md-block me-3">
-								<form method="POST" action="{{ route('switch.language') }}">
-									@csrf
-									<div class="short-filter d-flex align-items-center">
-										<select class="nice-select" name="locale" onchange="this.form.submit()">
-											<option value="en" <?= session('locale') === 'en' ? 'selected' : '' ?>>🇺🇸 English </option>
-											<option value="km" <?= session('locale') === 'km' ? 'selected' : '' ?>> 🇰🇭 ខ្មែរ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</option>
-										</select>
-									</div>
-								</form>
-							</div>
+							@include('shared.dashboard-language-toggle')
 
 							<div class="user-data position-relative">
-								<button class="user-avatar online position-relative rounded-circle dropdown-toggle" type="button" id="profile-dropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+								<button class="user-avatar online position-relative rounded-circle dropdown-toggle" type="button" id="profile-dropdown" aria-label="{{ __('contents.myProfile') }}" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
 									<img src="{{ asset('main/images/lazy.svg')}}" data-src=' {{ (!empty($user->profile_picture))? asset("main/images/user/$user->profile_picture"): asset("main/images/user/user.png") }}' alt="" class="lazy-img" width="55" height="55">
 								</button>
 								<!-- /.user-avatar -->
@@ -290,9 +265,12 @@ $settings = \App\Models\Setting::first(); ?>
 							</div>
 							<!-- /.user-data -->
 						</div>
-				</header>
-				<!-- End Header -->
-				@yield('content')
+                    </div>
+                </header>
+                <!-- End Header -->
+                <main id="member-content" tabindex="-1">
+                    @yield('content')
+                </main>
 			</div>
 		</div>
 		<!-- /.dashboard-body -->
@@ -346,112 +324,15 @@ $settings = \App\Models\Setting::first(); ?>
 		<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 		<!-- Custom JS ()If any -->
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.full.min.js" integrity="sha512-RtZU3AyMVArmHLiW0suEZ9McadTdegwbgtiQl5Qqo9kunkVg1ofwueXD8/8wv3Af8jkME3DDe3yLfR8HSJfT2g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+		@include('shared.table-language')
 		@yield('script')
-		<script type="text/javascript">
-			$(document).ready(function() {
-				$(document).keydown(function(event) {
-					if (event.key === '/' || event.keyCode === 191) {
-						event.preventDefault();
-						$('#route-search').focus();
-					}
-				});
-			});
-		</script>
-		<script type="text/javascript">
-			const suggestions = [{
-					label: "{{ __('contents.dashboard')}} ",
-					url: "{{ route('user.dashboard') }}"
-				},
-				{
-					label: "{{ __('contents.accountSettings')}}",
-					url: "{{ route('user.edit-profile') }}"
-				},
-				{
-					label: "{{ __('contents.membership')}}",
-					url: "{{ route('user.membership') }}"
-				},
-				{
-					label: "{{ __('contents.myRentals')}}",
-					url: "{{ route('user.manage-rentals') }}"
-				},
-				{
-					label: "{{ __('contents.newRental')}}",
-					url: "{{ route('user.post-rental') }}"
-				},
-				{
-					label: "{{ __('contents.wishlist')}}",
-					url: "{{ route('main.wishlist') }}"
-				},
-				{
-					label: "{{ __('contents.downloads')}}",
-					url: "{{ route('user.view-downloads') }}"
-				},
-				{
-					label: "{{ __('contents.affiliates')}}",
-					url: "{{ route('user.view-affiliates') }}"
-				},
-			];
-
-			$("#route-search").autocomplete({
-				source: function(request, response) {
-					// Filter suggestions based on user input
-					const results = $.map(suggestions, function(item) {
-						if (item.label.toLowerCase().includes(request.term.toLowerCase())) {
-							return item;
-						}
-					});
-					response(results);
-				},
-				minLength: 1,
-				focus: function(event, ui) {
-					// Prevent value update when navigating with keyboard
-					event.preventDefault();
-					$("#search-input").val(ui.item.label);
-				},
-				select: function(event, ui) {
-					// Redirect to the URL when a suggestion is selected
-					window.location.href = ui.item.url;
-					return false;
-				}
-			}).data("ui-autocomplete")._renderItem = function(ul, item) {
-				// Render suggestions with links
-				return $("<li>")
-					.append(
-						`<div><a href="${item.url}" target="_self">${item.label}</a></div>`
-					)
-					.appendTo(ul);
-			};
-		</script>
 	</div> <!-- /.main-page-wrapper -->
-	<div id="google_translate_element" style="display:none;"></div>
-	@if(session('locale') !== 'en')
-	<script type="text/javascript">
-		function googleTranslateElementInit() {
-			new google.translate.TranslateElement({
-					pageLanguage: "en",
-					includedLanguages: "en,km"
-				},
-				"google_translate_element"
-			);
-		}
 
-		function setLanguage(lang) {
-			var select = document.querySelector(".goog-te-combo");
-			if (select) {
-				select.value = lang;
-				select.dispatchEvent(new Event("change"));
-			}
-		}
-
-		document.addEventListener("DOMContentLoaded", function() {
-			var lang = "{{ session('locale') }}";
-			setTimeout(() => setLanguage(lang), 1000);
-		});
-	</script>
-
-	<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-	@endif
-
+	<script src="{{ asset('main/js/frontend-ui.js') }}"></script>
+    <script src="{{ asset('main/js/member-ui.js') }}?v={{ filemtime(public_path('main/js/member-ui.js')) }}"></script>
+    <script src="{{ asset('main/js/table-pagination.js') }}?v={{ filemtime(public_path('main/js/table-pagination.js')) }}" defer></script>
+    <script src="{{ asset('main/js/table-fit.js') }}?v={{ filemtime(public_path('main/js/table-fit.js')) }}" defer></script>
+    <script src="{{ asset('main/js/dashboard-panels.js') }}?v={{ filemtime(public_path('main/js/dashboard-panels.js')) }}" defer></script>
 </body>
 
 

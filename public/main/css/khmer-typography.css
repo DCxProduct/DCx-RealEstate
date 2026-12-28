@@ -1,0 +1,24 @@
+/* Locally hosted Khmer UI font. License: ../fonts/kantumruy-pro/OFL.txt. */
+@font-face{
+    font-family:"Kantumruy Pro";
+    src:url("../fonts/kantumruy-pro/KantumruyPro-Variable.ttf") format("truetype");
+    font-style:normal;
+    font-weight:100 700;
+    font-display:swap;
+}
+
+/* Override the theme's serif and Latin-only text fonts, preserving icon fonts. */
+html[lang="km"] :is(body,div,span,h1,h2,h3,h4,h5,h6,p,a,button,input,select,textarea,option,label,legend,table,th,td,li,dt,dd,small,strong,b,em,blockquote,figcaption):not(.bi):not(.fa):not(.fas):not(.far):not(.fab):not(.fal):not(.fat):not(.fad):not([class^="fa-"]):not([class*=" fa-"]):not([class^="icon-"]):not([class*=" icon-"]){
+    font-family:"Kantumruy Pro","Noto Sans Khmer",Arial,sans-serif!important;
+    letter-spacing:normal!important;
+}
+html[lang="km"] body{line-height:1.8}
+html[lang="km"] :is(h1,h2,h3,h4,h5,h6){font-weight:600;line-height:1.6}
+html[lang="km"] :is(input,textarea)::placeholder{font-family:inherit;letter-spacing:normal}
+html[lang="km"] :is(button,input,select,textarea){line-height:1.7}
+html[lang="km"] .custom-site-header .nav-item .nav-link{font-size:15px;font-weight:500;line-height:1.8}
+html[lang="km"] .custom-site-header :is(.custom-header-btn,.custom-login-btn,.custom-post-btn){font-size:15px;font-weight:500;line-height:1.8}
+html[lang="km"] .home-flow-banner .home-flow-search-title{font-size:clamp(28px,2.3vw,40px);font-weight:600;line-height:1.65;text-wrap:balance}
+html[lang="km"] .home-flow-banner :is(.home-flow-search-label,.home-flow-mode-tabs button,.home-flow-search-field label){line-height:1.7}
+html[lang="km"] :is(.adm-nav-search,.adm-nav-search input,.adm-brand-text small,.adm-eyebrow,.nav-title){letter-spacing:normal}
+@media(max-width:575px){html[lang="km"] .home-flow-banner .home-flow-search-title{font-size:25px;line-height:1.65}}

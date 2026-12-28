@@ -1,0 +1,34 @@
+/* Shared listing chooser for the admin and member dashboards. */
+body:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-dialog{width:calc(100% - 32px);max-width:520px;margin:16px auto;min-height:calc(100% - 32px)}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-content{max-height:calc(100dvh - 32px);overflow:hidden;border:1px solid #dfe8ee;border-radius:16px;box-shadow:0 24px 80px #102d3d26}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-header{display:flex;align-items:flex-start;gap:16px;padding:24px 24px 20px;border-bottom:1px solid #edf1f5}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-header>div{min-width:0;flex:1}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-title{margin:0 0 7px;color:#182f43;font-size:21px;line-height:1.4;font-weight:650;letter-spacing:-.025em}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-header p{margin:0;color:#718695;font-size:12px;line-height:1.8}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-modal-close{display:grid;place-items:center;flex-shrink:0;width:31px;height:31px;margin:-2px -2px 0 0;padding:7px;border:1px solid #e2eaf0;border-radius:8px;background:#f7fafb;color:#678393}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-modal-close:hover{background:#eef4f6;color:#284c5e}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-modal-close svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-body{padding:21px 24px;overflow-y:auto}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-modal-options{display:grid;gap:12px}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-modal-option{position:relative;min-width:0}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-modal-option>input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;padding:0;opacity:0}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-modal-option>label{display:flex;align-items:center;gap:14px;min-height:94px;width:100%;margin:0;padding:17px 16px;border:1px solid #dfe8ed;border-radius:11px;background:#fff;color:#284c5e;cursor:pointer;transition:border-color .15s,background-color .15s,box-shadow .15s}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-modal-option>label:hover{border-color:#9ac9c3;background:#f9fcfb}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-option-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:10px;background:#f0f5f7;color:#54798a;font-size:20px}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-option-copy{display:block;flex:1;min-width:0}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-option-copy strong{display:block;margin-bottom:4px;color:#284759;font-size:14px;font-weight:600;line-height:1.5}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-option-copy>span{display:block;color:#7d929f;font-size:11px;line-height:1.7}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-option-check{display:grid;place-items:center;flex:0 0 18px;width:18px;height:18px;border:1.5px solid #cbd9e1;border-radius:50%;background:#fff;font-size:9px;color:transparent}
+:is(.dcx-admin,.dcx-ui-member) #listingModal input:checked+label{border-color:#0f766e;background:#f1f9f6;box-shadow:0 0 0 1px #0f766e}
+:is(.dcx-admin,.dcx-ui-member) #listingModal input:checked+label .listing-option-icon{background:#dcefea;color:#0f766e}
+:is(.dcx-admin,.dcx-ui-member) #listingModal input:checked+label .listing-option-copy strong{color:#0b655e}
+:is(.dcx-admin,.dcx-ui-member) #listingModal input:checked+label .listing-option-check{border-color:#0f766e;background:#0f766e;color:#fff}
+:is(.dcx-admin,.dcx-ui-member) #listingModal input:focus-visible+label{outline:3px solid #75beb4;outline-offset:3px}
+:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-footer{display:block;margin:0;padding:18px 24px 22px;border-top:1px solid #edf1f5;background:#fbfcfd}
+:is(.dcx-admin,.dcx-ui-member) #listingModal #next{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:43px;margin:0;padding:10px 18px;border:1px solid #0f766e;border-radius:9px;background:#0f766e;color:#fff;font-size:13px;font-weight:600;line-height:1.6;text-transform:none}
+:is(.dcx-admin,.dcx-ui-member) #listingModal #next:hover:not(:disabled){background:#0b5e58;border-color:#0b5e58}
+:is(.dcx-admin,.dcx-ui-member) #listingModal #next:disabled{opacity:.45;cursor:not-allowed}
+:is(.dcx-admin,.dcx-ui-member) #listingModal :is(button,input):focus-visible{outline:2px solid #56bbb6;outline-offset:3px}
+html[lang=km] :is(.dcx-admin,.dcx-ui-member) #listingModal :is(.modal-title,.listing-option-copy strong){letter-spacing:0;line-height:1.7}
+@media(max-width:575px){body:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-dialog{width:calc(100% - 24px);margin:12px auto;min-height:calc(100% - 24px)}:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-content{max-height:calc(100dvh - 24px);border-radius:14px}:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-header{padding:22px 20px 18px}:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-title{font-size:19px}:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-body{padding:18px 20px}:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-modal-option>label{gap:11px;padding:15px 12px}:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-option-icon{flex-basis:36px;width:36px;height:36px;font-size:18px}:is(.dcx-admin,.dcx-ui-member) #listingModal .listing-option-copy strong{font-size:13px}:is(.dcx-admin,.dcx-ui-member) #listingModal .modal-footer{padding:17px 20px 20px}}
+@media(prefers-reduced-motion:reduce){:is(.dcx-admin,.dcx-ui-member) #listingModal *{transition:none!important}}

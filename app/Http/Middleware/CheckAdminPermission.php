@@ -16,9 +16,9 @@ class CheckAdminPermission
             abort(403, 'Access denied.');
         }
 
-        $permissions = json_decode($admin->roleRelation->permissions, true);
+        $permission = \App\Support\AdminAccess::routePermission($request->route()?->getName());
 
-        if (!is_array($permissions) || !in_array($requiredPermission, $permissions)) {
+        if ($permission === null || !\App\Support\AdminAccess::allows($admin, ...$permission)) {
             return redirect()->route('admin.dashboard')->with('error','You do not have permission to access this route.');
             // abort(403, 'You do not have permission to access this route.');
         }

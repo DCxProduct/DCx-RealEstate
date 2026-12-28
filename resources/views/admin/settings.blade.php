@@ -1,143 +1,148 @@
 @extends('layouts.admin')
-@section('title') Manage Settings @endsection
+@section('title') {{ __('Manage Settings') }} @endsection
 @section('content')
+<section class="dcx-form-panel">
+<div class="dcx-form-heading"><div class="dcx-form-heading-copy"><h1>@yield('title')</h1></div></div>
+<div class="dcx-form-content">
 <div class="row">
 	<form enctype="multipart/form-data" method="post" action="{{ route('admin.update-settings') }}">
+<fieldset class="adm-authorized-fields" @disabled(!\App\Support\AdminAccess::allowsRoute(auth('admin')->user(), 'admin.update-settings'))>
 		<div class="col-md-12 mb-5">
-			<div class="bg-white card-box border-20 mb-5">
-				<h6><i class="fa-regular fa-envelope"></i> SMTP Settings</h6><hr>
+			<div class="bg-white card-box border-20 mb-5 dcx-form-section">
+				<h6><i class="fa-regular fa-envelope"></i> {{ __('SMTP Settings') }}</h6><hr>
 				@csrf
 				<div class="row">
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Mail Host:</label>
+							<label>{{ __('Mail Host:') }}</label>
 							<input class="form-control" name="smtp_host" value="{{ $settings->smtp_host }}" required>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Mail Port:</label>
+							<label>{{ __('Mail Port:') }}</label>
 							<input class="form-control" name="smtp_port" value="{{ $settings->smtp_port }}" required>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Mail Username:</label>
+							<label>{{ __('Mail Username:') }}</label>
 							<input class="form-control" name="smtp_username" value="{{ $settings->smtp_username }}" required>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Mail Password:</label>
+							<label>{{ __('Mail Password:') }}</label>
 							<input class="form-control" name="smtp_password" value="{{ $settings->smtp_password }}" required>
 						</div>
 					</div>
 					<div class="col-md-12">
 						<div class="dash-input-wrapper mb-30">
-							<label>Support Email:</label>
+							<label>{{ __('Support Email:') }}</label>
 							<input class="form-control" name="support_email" value="{{ $settings->support_email }}" required>
 						</div>
 					</div>
 				</div>
 			</div>
 			<br>
-			<div class="bg-white card-box border-20 mt-5">
-				<h6><i class="fa-regular fa-coins"></i> Currency Settings</h6><hr>
+			<div class="bg-white card-box border-20 mt-5 dcx-form-section">
+				<h6><i class="fa-regular fa-coins"></i> {{ __('Currency Settings') }}</h6><hr>
 				<div class="row">
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Currency Symbol:</label>
+							<label>{{ __('Currency Symbol:') }}</label>
 							<input class="form-control" name="currency_symbol" value="{{ $settings->currency_symbol }}" required>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Currency Code:</label>
+							<label>{{ __('Currency Code:') }}</label>
 							<input class="form-control" name="currency_code" value="{{ $settings->currency_code }}" required>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Stripe Publishable KEY:</label>
+							<label>{{ __('Stripe Publishable KEY:') }}</label>
 							<input class="form-control" name="stripe_publishable_key" value="{{ $settings->stripe_publishable_key }}" required>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Stripe Secret Key Code:</label>
+							<label>{{ __('Stripe Secret Key Code:') }}</label>
 							<input class="form-control" name="stripe_secret_key" value="{{ $settings->stripe_secret_key }}" required>
 						</div>
 					</div>
 				</div>
 			</div>
 			<br>
-			<div class="bg-white card-box border-20 mt-5">
-				<h6><i class="fa-regular fa-map-marker"></i> Google Maps Settings</h6><hr>
+			<div class="bg-white card-box border-20 mt-5 dcx-form-section">
+				<h6><i class="fa-regular fa-map-marker"></i> {{ __('Google Maps Settings') }}</h6><hr>
 				<div class="row">
 					<div class="col-md-12">
 						<div class="dash-input-wrapper mb-30">
-							<label>Google Maps API Key:</label>
+							<label>{{ __('Google Maps API Key:') }}</label>
 							<input class="form-control" name="map_api_key" value="{{ $settings->map_api_key }}" required>
 						</div>
 					</div>
 				</div>
 			</div>
 			<br>
-			<div class="bg-white card-box border-20 mt-5">
-				<h6><i class="fa-regular fa-users"></i> Scoial Media Handels</h6><hr>
+			<div class="bg-white card-box border-20 mt-5 dcx-form-section">
+				<h6><i class="fa-regular fa-users"></i> {{ __('Scoial Media Handels') }}</h6><hr>
 				<div class="row">
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Facebook Handel:</label>
+							<label>{{ __('Facebook Handel:') }}</label>
 							<input class="form-control" name="facebook_link" value="{{ $settings->facebook_link }}" required>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Whatsapp Handel:</label>
+							<label>{{ __('Whatsapp Handel:') }}</label>
 							<input class="form-control" name="whatsapp_link" value="{{ $settings->whatsapp_link }}" required>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Twitter Handel:</label>
+							<label>{{ __('Twitter Handel:') }}</label>
 							<input class="form-control" name="twitter_link" value="{{ $settings->twitter_link }}" required>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Instagram Handel:</label>
+							<label>{{ __('Instagram Handel:') }}</label>
 							<input class="form-control" name="instagram_link" value="{{ $settings->instagram_link }}" required>
 						</div>
 					</div>
 				</div>
 			</div>
 			<br>
-			<div class="bg-white card-box border-20 mt-5">
-				<h6><i class="fa-regular fa-buildings"></i> Property Settings</h6><hr>
+			<div class="bg-white card-box border-20 mt-5 dcx-form-section">
+				<h6><i class="fa-regular fa-buildings"></i> {{ __('Property Settings') }}</h6><hr>
 				<div class="row">
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Verified Property Settings:</label>
-							<input type="checkbox" data-toggle="switchbutton" data-onlabel="Yes" data-offlabel="No" {{ ($settings->verified_properties_only =='yes')?'checked':'' }}>
+							<label>{{ __('rental_review.setting') }}</label>
+							<input type="checkbox" name="verified_properties_only" data-toggle="switchbutton" data-onlabel="{{ __('Yes') }}" data-offlabel="{{ __('No') }}" {{ ($settings->verified_properties_only =='yes')?'checked':'' }}>
+							<small class="d-block mt-2">{{ __('rental_review.hint') }}</small>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Number of Properties shown per page:</label>
+							<label>{{ __('Number of Properties shown per page:') }}</label>
 							<input class="form-control" type="number" name="per_page_results" value="{{ $settings->per_page_results }}" required>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Average Price Radius (Meters):</label>
+							<label>{{ __('Average Price Radius (Meters):') }}</label>
 							<input class="form-control" type="number" min="1" step="0.01" name="average_price_radius" value="{{ $settings->average_price_radius }}" required>
 						</div>
 					</div>
 				</div>
 			</div>
 			{{-- <br>
-			<div class="bg-white card-box border-20 mt-5">
+			<div class="bg-white card-box border-20 mt-5 dcx-form-section">
 				<h6><i class="fa-regular fa-buildings"></i> Telegram API Settings</h6><hr>
 				<div class="row">
 					<div class="col-md-6">
@@ -155,23 +160,21 @@
 				</div>
 			</div> --}}
 			<br>
-			<div class="bg-white card-box border-20 mt-5">
-				<h6><i class="fa-regular fa-buildings"></i> Telegram API Settings</h6><hr>
+			<div class="bg-white card-box border-20 mt-5 dcx-form-section">
+				<h6><i class="fa-regular fa-buildings"></i> {{ __('Telegram API Settings') }}</h6><hr>
 				<template id="bot-template">
 				    <div class="bg-blue border-20 mt-20 position-relative bot-block">
-				        <button type="button" class="close-btn" style="position:absolute;top:10px;right:10px;">
-				            <i class="fa fa-times"></i>
-				        </button>
+				        <button type="button" class="close-btn adm-remove-button" style="position:absolute;top:10px;right:10px;" aria-label="{{ __('Remove bot') }}"><i class="bi bi-x-lg" aria-hidden="true"></i> {{ __('Remove') }}</button>
 				        <div class="row">
 				            <div class="col-md-6">
 				                <div class="dash-input-wrapper mb-30">
-				                    <label>Bot Token*</label>
+				                    <label>{{ __('Bot Token*') }}</label>
 				                    <input type="text" name="bots_bot_token_%%INDEX%%" required>
 				                </div>
 				            </div>
 				            <div class="col-md-6">
 				                <div class="dash-input-wrapper mb-30">
-				                    <label>Chat ID*</label>
+				                    <label>{{ __('Chat ID*') }}</label>
 				                    <input type="text" name="bots_chat_id_%%INDEX%%" required>
 				                </div>
 				            </div>
@@ -180,12 +183,12 @@
 				</template>
 				<div class="row align-items-end" id="bots_div"></div>
 			    <div class="d-grid mt-40">
-			        <div class="btn btn-dark btn-lg" id="add-bot"><i class="fa-regular fa-plus me-2"></i>Add Bot</div>
+			        <div class="btn btn-dark btn-lg" id="add-bot"><i class="fa-regular fa-plus me-2"></i>{{ __('Add Bot') }}</div>
 			    </div>
 			    <input type="hidden" name="bots_data" id="bots_data">
 			</div>
 			{{-- <br>
-			<div class="bg-white card-box border-20 mt-5">
+			<div class="bg-white card-box border-20 mt-5 dcx-form-section">
 				<h6><i class="fa-brands fa-facebook fa-lg me-2"></i> Facebook API Settings</h6><hr>
 				<template id="group-template">
 					<div class="bg-blue border-20 mt-20 position-relative group-block">
@@ -245,12 +248,12 @@
 					$footer_logo = $settings->footer_logo;
 				}
 			@endphp
-			<div class="bg-white card-box border-20 mt-5">
-				<h6><i class="fa-regular fa-brush"></i> CMS Settings (Height:200px)</h6><hr>
+			<div class="bg-white card-box border-20 mt-5 dcx-form-section">
+				<h6><i class="fa-regular fa-brush"></i> {{ __('CMS Settings (Height:200px)') }}</h6><hr>
 				<div class="row">
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Homepage Header Banner:</label>
+							<label>{{ __('Homepage Header Banner:') }}</label>
 							<input type="file" style="padding-top: 14px !important;" class="form-control" name="header_image" >
 							<br>
 							<img style="height: 200px !important;" src='{{ asset("uploads/media/$header_image") }}' class="img-fluid">
@@ -258,7 +261,7 @@
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Homepage App Image:</label>
+							<label>{{ __('Homepage App Image:') }}</label>
 							<input type="file" style="padding-top: 14px !important;" class="form-control" name="app_image" >
 							<br>
 							<img style="height: 200px !important;" src='{{ asset("uploads/media/$app_image") }}' class="img-fluid">
@@ -266,7 +269,7 @@
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Find Property Header Banner:</label>
+							<label>{{ __('Find Property Header Banner:') }}</label>
 							<input type="file" style="padding-top: 14px !important;" class="form-control" name="banner_image" >
 							<br>
 							<img style="height: 200px !important;" src='{{ asset("uploads/media/$banner_image") }}' class="img-fluid">
@@ -274,7 +277,7 @@
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Find Property Ad Image:</label>
+							<label>{{ __('Find Property Ad Image:') }}</label>
 							<input type="file" style="padding-top: 14px !important;" class="form-control" name="ad_image">
 							<br>
 							<img style="height: 200px !important;" src='{{ asset("uploads/media/$ad_image") }}' class="img-fluid">
@@ -282,7 +285,7 @@
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Website Header Logo:</label>
+							<label>{{ __('Website Header Logo:') }}</label>
 							<input type="file" style="padding-top: 14px !important;" class="form-control" name="header_logo">
 							<br>
 							<img style="height: 200px !important;" src='{{ asset("uploads/media/$header_logo") }}' class="img-fluid">
@@ -290,7 +293,7 @@
 					</div>
 					<div class="col-md-6">
 						<div class="dash-input-wrapper mb-30">
-							<label>Website Footer Logo:</label>
+							<label>{{ __('Website Footer Logo:') }}</label>
 							<input type="file" style="padding-top: 14px !important;" class="form-control" name="footer_logo">
 							<br>
 							<img style="height: 200px !important;" src='{{ asset("uploads/media/$footer_logo") }}' class="img-fluid">
@@ -298,7 +301,7 @@
 					</div>
 					<div class="col-md-12">
 						<div class="dash-input-wrapper mb-30">
-							<label>Website Footer Image:</label>
+							<label>{{ __('Website Footer Image:') }}</label>
 							<input type="file" style="padding-top: 14px !important;" class="form-control" name="footer_image">
 							<br>
 							<img src='{{ asset("uploads/media/$footer_image") }}' class="img-fluid">
@@ -312,7 +315,7 @@
 					</div> --}}
 					<div class="col-md-8">
 						<div class="dash-input-wrapper mb-30">
-							<label>Website Footer Business Address:</label>
+							<label>{{ __('Website Footer Business Address:') }}</label>
 							<input class="form-control" name="business_address" value="{{ $settings->business_address }}" required>
 						</div>
 					</div>
@@ -323,12 +326,18 @@
 			<div class="form-group">
 				<label>&nbsp;</label>
 				<div class="d-grid">
-					<button type="submit" class="btn btn-two btn-block"><i class="fa-thin fa-save text-white"></i>&nbsp;&nbsp;Update Settings</button>
+                    @adminRoute('admin.update-settings')
+                        <button type="submit" class="btn btn-two btn-block"><i class="fa-thin fa-save text-white"></i>&nbsp;&nbsp;Update Settings</button>
+                    @endadminRoute
 				</div>
 			</div>
 		</div>
-	</form>
+	</fieldset>
+</form>
 </div>
+
+</div>
+</section>
 @endsection
 @section('script')
 <script>
@@ -393,8 +402,8 @@
             if (!valid) {
                 e.preventDefault();
                 Swal.fire({
-                    title: "Missing Info",
-                    text: "Please fill in all required fields (Bot Token and Chat ID).",
+                    title: @js(__('Missing Info')),
+                    text: @js(__('Please fill in all required fields (Bot Token and Chat ID).')),
                     icon: "error"
                 });
                 return false;
@@ -411,6 +420,7 @@ let groupIndex = 0;
 function addGroup(data = {}) {
     groupIndex++;
     let template = $('#group-template').html();
+    if (!template) return;
     let rendered = template.replaceAll('%%INDEX%%', groupIndex);
     let $group = $(rendered);
 
@@ -571,8 +581,8 @@ $(document).on('click', '.close-group-btn', function () {
             if (!valid) {
                 e.preventDefault();
                 Swal.fire({
-                    title: "Missing Info",
-                    text: "Please fill in all required fields for Telegram and Facebook.",
+                    title: @js(__('Missing Info')),
+                    text: @js(__('Please fill in all required fields for Telegram and Facebook.')),
                     icon: "error"
                 });
                 return false;

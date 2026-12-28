@@ -2,6 +2,7 @@
 @section('title') {{ $rental->{'title_'.app()->getLocale()} }} @endsection
 
 @section('style')
+@include('shared.rental-detail-map-styles')
 <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
 <style type="text/css">
     .my-gallery {
@@ -37,6 +38,7 @@
 @endsection
 
 @section('content')
+@include('shared.rental-review-preview', ['listing' => $rental])
 @php
 // 1. Get all images
 $gallery = getMediaByType($rental->id, 'image', 'rental');
@@ -64,7 +66,7 @@ $full_address .= ", " . ($commune->{'name_'.app()->getLocale()} ?? '') .
 ", " . ($district->{'name_'.app()->getLocale()} ?? '') .
 ", " . ($province->{'name_'.app()->getLocale()} ?? '') . ", Cambodia";
 
-$prop_info = json_decode($rental->Info);
+$prop_info = json_decode($rental->info);
 $prop_others = json_decode($rental->others);
 
 $user = ($rental->user_type == 'admin')
@@ -79,24 +81,21 @@ $user = ($rental->user_type == 'admin')
             <div class="col-lg-6">
                 <h3 class="property-titlee">{{ $rental->{'title_'.app()->getLocale() } }}</h3>
                 <div class="d-flex flex-wrap mt-10">
-                    <div class="list-type text-uppercase border-20 mt-15 me-3">FOR RENT</div>
+                    <div class="list-type text-uppercase border-20 mt-15 me-3">{{ __('FOR RENT') }}</div>
                     <div class="address mt-15"><i class="bi bi-geo-alt"></i> {{ $full_address }}</div>
                 </div>
             </div>
             <div class="col-lg-6 text-lg-end">
                 <div class="d-inline-block md-mt-40">
                     <div class="price color-dark fw-500">
-                        Price: {{$settings->currency_symbol." ".number_format($rental->price)." ".$settings->currency_code }}
+                        {{ __('Price:') }} {{$settings->currency_symbol." ".number_format($rental->price)." ".$settings->currency_code }}
                     </div>
                     <ul class="style-none d-flex align-items-center action-btns">
                         <li id="shareButton" style="cursor:pointer;" class="me-auto fw-500 color-dark">
-                            <i class="fa-sharp fa-regular fa-share-nodes me-2"></i> Share
+                            <i class="fa-sharp fa-regular fa-share-nodes me-2"></i> {{ __('Share') }}
                         </li>
                         <li>
-                            <a href="{{ route('main.add-wishlist',[$rental->id,'rental']) }}"
-                                class="d-flex align-items-center justify-content-center rounded-circle tran3s">
-                                <i class="fa-light fa-heart"></i>
-                            </a>
+                            @include('shared.wishlist-button', ['listingId' => $rental->id, 'listingType' => 'rental', 'wishlistClass' => 'd-flex align-items-center justify-content-center rounded-circle tran3s', 'wishlistIcon' => 'fa-light fa-heart'])
                         </li>
                     </ul>
                 </div>
@@ -111,7 +110,7 @@ $user = ($rental->user_type == 'admin')
                         <div class="position-relative z-1 overflow-hidden border-20">
 
                             <div class="img-fancy-btn border-10 fw-500 fs-16 color-dark">
-                                See all {{ count($gallery) }} Photos
+                                {{ __('See all') }} {{ count($gallery) }} {{ __('Photos') }}
                                 @foreach($gallery as $img)
                                 <a href='{{ asset("uploads/media/$img") }}'
                                     class="d-block"
@@ -221,7 +220,7 @@ $user = ($rental->user_type == 'admin')
             <div class="col-xl-8">
 
                 <div class="property-overview bg-white shadow4 border-20 p-40 mb-50">
-                    <h4 class="mb-20">Overview</h4>
+                    <h4 class="mb-20">{{ __('Overview') }}</h4>
                     <p style="text-align: justify;" class="fs-20 lh-lg">{!! $rental->{'description_'.app()->getLocale() } !!}</p>
                 </div>
 
@@ -230,7 +229,7 @@ $user = ($rental->user_type == 'admin')
                 <div class="review-panel-one bg-white shadow4 border-20 p-40 mb-50 mt-50">
                     <div class="position-relative z-1">
                         <div class="d-sm-flex justify-content-between align-items-center mb-10">
-                            <h4 class="m0 xs-pb-30">Reviews</h4>
+                            <h4 class="m0 xs-pb-30">{{ __('Reviews') }}</h4>
                         </div>
 
                         <div class="review-wrapper mb-35">
@@ -301,7 +300,7 @@ $user = ($rental->user_type == 'admin')
 
                         @if($hidden == true)
                         <div class="load-more-review text-uppercase w-100 border-15 tran3s">
-                            VIEW ALL {{ count($ratings) }} REVIEWS <i class="bi bi-arrow-up-right"></i>
+                            {{ __('VIEW ALL') }} {{ count($ratings) }} {{ __('REVIEWS') }} <i class="bi bi-arrow-up-right"></i>
                         </div>
                         @endif
                     </div>
@@ -312,13 +311,13 @@ $user = ($rental->user_type == 'admin')
                 @if(empty(auth()->user()))
 
                 <div class="review-form bg-white shadow4 border-20 p-40 mb-50">
-                    <h4 class="mb-20">Leave A Review</h4>
+                    <h4 class="mb-20">{{ __('Leave A Review') }}</h4>
                     <p class="fs-20 lh-lg pb-15">
                         <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal"
                             class="color-dark fw-500 text-decoration-underline">
-                            Sign in
+                            {{ __('Sign in') }}
                         </a>
-                        to post your review or signup if you don't have any account.
+                        {{ __('to post your review or signup if you don\'t have any account.') }}
                     </p>
                 </div>
 
@@ -326,7 +325,7 @@ $user = ($rental->user_type == 'admin')
 
                 <div class="review-form bg-white shadow4 border-20 p-40 mb-50">
 
-                    <h4 class="mb-20">Leave A Review</h4>
+                    <h4 class="mb-20">{{ __('Leave A Review') }}</h4>
 
                     @php
                     $user_comments = \App\Models\Rating::where('property_id',$rental->id)
@@ -338,7 +337,7 @@ $user = ($rental->user_type == 'admin')
                     @if($user_comments > 0)
 
                     <p class="fs-20 lh-lg pb-15">
-                        You have already shared your thoughts. Thank you.
+                        {{ __('You have already shared your thoughts. Thank you.') }}
                     </p>
 
                     @else
@@ -353,7 +352,7 @@ $user = ($rental->user_type == 'admin')
 
                             {{-- STAR RATING --}}
                             <div class="col-12 mb-30">
-                                <div class="label mb-2">Ratings*</div>
+                                <div class="label mb-2">{{ __('Ratings*') }}</div>
 
                                 <div class="star-rating d-flex flex-row-reverse justify-content-end">
 
@@ -377,13 +376,13 @@ $user = ($rental->user_type == 'admin')
 
                             {{-- COMMENTS --}}
                             <div class="col-12">
-                                <div class="label">Comments*</div>
+                                <div class="label">{{ __('Comments*') }}</div>
                                 <div class="input-box-two mb-30">
-                                    <textarea name="comments" placeholder="Write your review here..." required></textarea>
+                                    <textarea name="comments" placeholder="{{ __('Write your review here...') }}" required></textarea>
                                 </div>
                             </div>
                         </div>
-                        <button class="btn-five text-uppercase sm">Post Review</button>
+                        <button class="btn-five text-uppercase sm">{{ __('Post Review') }}</button>
                     </form>
                     @endif
                 </div>
@@ -414,7 +413,7 @@ $user = ($rental->user_type == 'admin')
                 {{-- VIDEOS --}}
                 @if(count($videos) > 0)
                 <div class="property-video-tour mb-50">
-                    <h4 class="mb-40">Video Tour</h4>
+                    <h4 class="mb-40">{{ __('Video Tour') }}</h4>
                     <div class="bg-white shadow4 border-20 p-15">
                         @foreach($videos as $v)
                         <video class="video-js" controls preload="auto" width="800" height="400"
@@ -430,17 +429,11 @@ $user = ($rental->user_type == 'admin')
 
                 {{-- MAIN LOCATION --}}
                 <div class="property-location mb-50">
-                    <h4 class="mb-40">Location</h4>
+                    <h4 class="mb-40">{{ __('Location') }}</h4>
                     <div class="bg-white shadow4 border-20 p-30">
                         <div class="map-banner overflow-hidden border-15">
                             <div class="gmap_canvas h-100 w-100">
-                                <div class="google-map-home h-100"
-                                    id="location-map-main"
-                                    data-map-lat="{{ $rental->latitude }}"
-                                    data-map-lng="{{ $rental->longitude }}"
-                                    data-icon-path="{{ asset('main/images/map/map.svg') }}"
-                                    data-map-title="{{ $rental->{'title_'.app()->getLocale()} }}"
-                                    data-map-zoom="18"></div>
+                                @include('shared.rental-detail-map', ['listing' => $rental, 'mapId' => 'location-map-main'])
                             </div>
                         </div>
                     </div>
@@ -458,12 +451,12 @@ $user = ($rental->user_type == 'admin')
                             class="rounded-circle avatar ms-auto me-auto"
                             style="width:100px; height:100px; object-fit:cover;">
                         <div class="mt-25">
-                            <h6 class="name">{{ $user->name ?? 'User' }}</h6>
+                            <h6 class="name">{{ $user->name ?? __('User') }}</h6>
                         </div>
                         <div class="divider-line mt-40 mb-45 pt-20">
                             <ul class="style-none text-start">
-                                @if(!empty($user->email))<li>Email: <span><a href="mailto:{{ $user->email }}">{{ $user->email }}</a></span></li>@endif
-                                @if(!empty($user->phone))<li>Phone: <span><a href="tel:{{ $user->phone }}">{{ $user->phone }}</a></span></li>@endif
+                                @if(!empty($user->email))<li>{{ __('Email:') }} <span><a href="mailto:{{ $user->email }}">{{ $user->email }}</a></span></li>@endif
+                                @if(!empty($user->phone))<li>{{ __('Phone:') }} <span><a href="tel:{{ $user->phone }}">{{ $user->phone }}</a></span></li>@endif
                             </ul>
                         </div>
                     </div>
@@ -475,7 +468,7 @@ $user = ($rental->user_type == 'admin')
                     {{-- Featured Listing (ONE) --}}
                     @if(count($featured_rentals) > 0)
                     <div class="feature-listing bg-white border-20 p-30">
-                        <h5 class="mb-40">Featured Listing</h5>
+                        <h5 class="mb-40">{{ __('Featured Listing') }}</h5>
                         <div id="F-listing" class="carousel slide" data-bs-ride="carousel">
                             <div class="carousel-indicators">
                                 @for($i=0; $i< count($featured_rentals); $i++)
@@ -500,7 +493,7 @@ $user = ($rental->user_type == 'admin')
                                     <div class="listing-card-one style-three border-10">
                                         <div class="img-gallery">
                                             <div class="position-relative border-10 overflow-hidden">
-                                                <div class="tag bg-white text-dark fw-500 border-20">{{ $f_type->{'title_'.app()->getLocale()} ?? 'Rental' }}</div>
+                                                <div class="tag bg-white text-dark fw-500 border-20">{{ $f_type->{'title_'.app()->getLocale()} ?? __('Rental') }}</div>
                                                 <img src='{{ asset("uploads/media/$f_display") }}' class="w-100 border-10" style="height:200px; object-fit:cover;">
                                                 <div class="img-slider-btn">
                                                     {{ count($f_list) }} <i class="fa-regular fa-image"></i>
@@ -535,8 +528,8 @@ $user = ($rental->user_type == 'admin')
 <script>
     document.getElementById('shareButton')?.addEventListener('click', async () => {
         const shareData = {
-            title: 'Check out this Rental!',
-            text: 'I found this amazing Product for Rent. Take a look!',
+            title: @js(__('Check out this Rental!')),
+            text: @js(__('I found this amazing Product for Rent. Take a look!')),
             url: window.location.href,
         };
 
@@ -553,110 +546,7 @@ $user = ($rental->user_type == 'admin')
     });
 </script>
 
-<script type="text/javascript">
-    "use strict";
-
-    function gMapHome() {
-        if ($('.google-map-home').length) {
-            $('.google-map-home').each(function() {
-                var Self = $(this);
-                var mapName = Self.attr('id');
-                var mapLat = Self.data('map-lat');
-                var mapLng = Self.data('map-lng');
-                var iconPath = Self.data('icon-path');
-                var mapZoom = Self.data('map-zoom') || 18;
-                var mapTitle = Self.data('map-title');
-
-                var styles = [{
-                        featureType: "administrative",
-                        elementType: "labels.text.fill",
-                        stylers: [{
-                            color: "#444444"
-                        }]
-                    },
-                    {
-                        featureType: "landscape",
-                        elementType: "all",
-                        stylers: [{
-                            color: "#f2f2f2"
-                        }]
-                    },
-                    {
-                        featureType: "poi",
-                        elementType: "all",
-                        stylers: [{
-                            visibility: "off"
-                        }]
-                    },
-                    {
-                        featureType: "road",
-                        elementType: "all",
-                        stylers: [{
-                            saturation: -100
-                        }, {
-                            lightness: 45
-                        }]
-                    },
-                    {
-                        featureType: "road.highway",
-                        elementType: "all",
-                        stylers: [{
-                            visibility: "simplified"
-                        }]
-                    },
-                    {
-                        featureType: "road.arterial",
-                        elementType: "labels.icon",
-                        stylers: [{
-                            visibility: "off"
-                        }]
-                    },
-                    {
-                        featureType: "transit",
-                        elementType: "all",
-                        stylers: [{
-                            visibility: "off"
-                        }]
-                    },
-                    {
-                        featureType: "water",
-                        elementType: "all",
-                        stylers: [{
-                            color: "#cbf0ff"
-                        }, {
-                            visibility: "on"
-                        }]
-                    }
-                ];
-
-                var map = new GMaps({
-                    div: '#' + mapName,
-                    scrollwheel: false,
-                    lat: mapLat,
-                    lng: mapLng,
-                    styles: styles,
-                    zoom: mapZoom
-                });
-
-                map.addMarker({
-                    icon: iconPath,
-                    lat: mapLat,
-                    lng: mapLng,
-                    title: mapTitle,
-                    infoWindow: {
-                        content: '<img src="{{ asset("uploads/media/$first_image") }}" width="280" class="border-20 mb-10" alt="...">' +
-                            '<h5>{{ $rental->{"title_".app()->getLocale()} }}</h5>' +
-                            '<p>{{ $full_address }}</p>'
-                    }
-                });
-            });
-        }
-    }
-
-    $(document).ready(function() {
-        gMapHome();
-    });
-</script>
+@include('shared.rental-detail-map-scripts')
 
 <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
 @endsection

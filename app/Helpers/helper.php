@@ -98,8 +98,9 @@ if (!function_exists('identifyInputType')) {
             return "email";
         }
 
-        // Check if it's a phone number (10-15 digits with optional + at the start)
-        $phoneRegex = '/^\+?[0-9]{10,15}$/';
+        // Cambodian local numbers have 9 or 10 digits including the leading zero.
+        // Retain the existing 10-15 digit international number support.
+        $phoneRegex = '/^(?:0[0-9]{8,9}|\+?[0-9]{10,15})$/D';
         if (preg_match($phoneRegex, $input)) {
             return "phone";
         }
@@ -139,7 +140,7 @@ if (!function_exists('sendNotification')) {
      * @param string|null $url
      * @return void
      */
-    function sendNotification($recipients, string $message, string $url = null)
+    function sendNotification($recipients, string $message, ?string $url = null)
     {
         $notification = new GenericNotification($message, $url);
 
